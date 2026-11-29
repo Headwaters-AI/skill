@@ -27,9 +27,10 @@ Headwaters has three tools for working in causal space:
 **In practice** (details in each section below):
 
 - **Ask before you spend.** Choices, decisions, chat, refine and compile are paid; make none until the user has approved a budget and the data to send.
+- **Ask before you act for good.** Ask the user first, every time, before `face:publish` (every account can then use the face), `face:delete`, `state:close`, `key:revoke` (anything using the key stops working), `account:topup`, `account:activate` or `account:plan` (these charge the card).
 - **Use a causal state** when the user set two or more conditions, when you will choose between options that matter to them, or when something only they can settle. Skip it for one-step work.
-- **At a fork, ask `choices`.** When the next moves are not obvious and nothing lists them, choices narrows that open space to the few that are viable, usually two to seven, strongest first, as a face sees them. One call, a fraction of a cent. When the options are already known, a decision ranks them; when they are not, choices finds them. Use it before you commit to a path: what to try next, how to read an ambiguous request, what to ask the user. Leave out `--question` and the face proposes the question it would ask.
-- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. Even a weakly fitting face gives one view worth having: use it, and say how well it fits. A close ranking means the choice is the user's.
+- **At a fork, ask `choices`.** When the next moves are not obvious and nothing lists them, choices narrows that open space to the few that are viable, strongest first, as a face sees them: one or more, and a face may propose only one. One call, a fraction of a cent, in about 5 to 25 seconds. When the options are already known, a decision ranks them; when they are not, choices finds them. Use it before you commit to a path: what to try next, how to read an ambiguous request, what to ask the user. Leave out `--question` and the face proposes the question it would ask.
+- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. For choices, even a weakly fitting face gives one view worth having: use it, and say how well it fits. To refine a state, make or pick a face that fits well instead: a weak one splits a goal along the wrong lines. A close ranking means the choice is the user's.
 - **Farm out simple work, and keep what you learn.** When a task has many small pieces, ask `@head~dispatcher` which model each should go to and send them with `maestro:chat --decoder`, keeping the hard parts for yourself. When a model's work needs fixing, or does better than expected, write it down as a lesson and compile it into your own dispatcher, so the next dispatch knows.
 - **Run `--help`** before a flag you have not used.
 
@@ -46,15 +47,16 @@ state ─▶ [ face ▸ Maestro ] ─why code ─▶ decoder ─▶ choices · d
 | --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`face`](#face)       | mask                     | `face:create`, `face:list`, `face:compile`, `face:import`, `face:publish`, `face:share`, `face:edit`, `face:delete`                                                               |
 | [`maestro`](#maestro) | inference                | `maestro:choices`, `maestro:decide`, `maestro:chat`                                                                                                                               |
-| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:close` |
-| [`account`](#account) | sign-in, plan and credit | `account:register`, `account:login`, `account:whoami`, `account:balance`, `account:topup`, `account:usage`, `account:plan`, `account:connect`, `account:show`                     |
+| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
+| `group`               | faces that work together | `group:create`, `group:add`, `group:remove`, `group:members`, `group:list`, `group:get`, `group:edit`, `group:delete`                                                             |
+| [`account`](#account) | sign-in, plan and credit | `account:register`, `account:login`, `account:whoami`, `account:balance`, `account:topup`, `account:usage`, `account:subscription`, `account:activate`, `account:plan`, `account:connect`, `account:show` |
 | [`key`](#key)         | API keys                 | `key:create`, `key:list`, `key:edit`, `key:revoke`                                                                                                                                |
+| `models`              | the models you can name  | `models:list` (with prices; `--kind decision` or `--kind chat`)                                                                                                                   |
+| `media`               | kinds of writing         | `media:list`: every medium a document can be compiled as                                                                                                                          |
 | `config`              | local settings for `hwai`  | `config:set`, `config:show`, `config:clear`                                                                                                                                       |
 
 
-Every command takes `--help`, and `--json` for machine-readable output. The full manual is in `references/CLI.md`.
-
-> TODO (#2082): generate `references/CLI.md` from `hwai --help` for every command, with a script run at each CLI release, so the manual can never drift from the CLI.
+Every command takes `--help`, and `--json` for machine-readable output. `hwai <topic> --help` lists a topic's commands, and `hwai <topic>:<command> --help` gives every flag.
 
 
 ## Causal state (`hwai state:*`)
@@ -69,12 +71,12 @@ It keeps you from the usual failures of long work:
 - **asking too much or too little:** a premise waits on the human only when only they can settle it;
 - **stopping at the wrong time:** the last line says act, wait or ask.
 
-Reading and writing it is free, and its output is short. It works alongside your harness's own todo list: use the todo list for steps, and the state for what has to be true.
+Reading and writing it is free, and its output is short. A state expires 30 days after it was last used. It works alongside your harness's own todo list: use the todo list for steps, and the state for what has to be true.
 
 **When to use one.** A task is worth a state when any of these is true, even if it looks small:
 
 - the user set two or more conditions the result must meet (a diet, a time limit, a budget, a deadline);
-- you will choose between options, and the choice matters to the user (a job offer, a vendor, a design, a menu): put the options under an OR premise, the user's conditions beside them, and let tests and the user's answers settle it;
+- you will choose between options, and the choice matters to the user (a job offer, a vendor, a design, a menu): put the options under an OR premise, the user's conditions beside them, and let tests and the user's answers settle it. `state:choices` marks the OR premise refined for you; when you add the options by hand with `--or`, mark it yourself once they are all in, with `state:edit "<the OR premise>" --refinement complete`, or the state goes on asking for the test to pass on every option;
 - something can be settled only by the user;
 - you will want to check the result against the conditions before you call it done.
 
@@ -85,14 +87,36 @@ A one-step task with a single right answer does not need one.
 ```bash
 hwai state:create --use
 hwai state:add "the dinner is planned" "Dinner for six on Friday" --role goal --said "<their words>"
-hwai state:add "the guests" "Six; one vegan, one with a nut allergy"            --and "the dinner is planned"
-hwai state:add "the menu" "Starter, main and dessert everyone can eat"          --and "the dinner is planned" --on "the guests"
-hwai state:add "every dish is vegan and nut-free" "true if no dish has animal products or nuts" --role test --on "the menu"
-hwai state:choices "the menu" --face @owner~home-cook --question "Which menu?" --rank   # candidates under "the menu"
-hwai state:edit "every dish is vegan and nut-free" --status verified --tested "<the candidate you used>" --evidence "<what you checked>"
+hwai state:add "the guests" "Six; one vegan, one with a nut allergy" --and "the dinner is planned" --said "<their words>"
+hwai state:add "the menu" "Starter, main and dessert everyone can eat" --and "the dinner is planned" --on "the guests"
+hwai state:add "every dish is vegan and nut-free" "true if no dish has animal products or nuts" --role test --and "the dinner is planned" --on "the menu"
+hwai state:choices "the menu" --face @owner~home-cook --question "Which menu?" --rank   # candidates under "the menu", ranked
+hwai state:get
 ```
 
-`--and` and `--or` take the parent's key. `--role test` marks a test, so don't start its key with "test:". Record a run with `--tested "<candidate>"` when the test reads an OR candidate; a test that reads a plain premise is recorded with `--status` and `--evidence` alone. **The face sees only the premise and what it reads through `--on`,** so link the facts it needs (here, the guests) before you ask `state:choices`. Read each candidate's description, not just its name: if a name comes back generic, rename it to what it is with `state:edit "<name>" --key "<what it is>"`.
+After `state:choices --rank`, `state:get` prints the tree (the candidates are the face's own, and differ from run to run):
+
+```
+[ ] 1 the dinner is planned (not refined)  AND
+[x]   1.1 the guests (axiom)
+[ ]   1.2 the menu  OR
+[ ]     1.2.1 curry, quinoa salad, sorbet (p 0.71, next to try)
+[ ]     1.2.2 pie, garlic bread, brownies (p 0.21)
+[ ]   1.3 test: every dish is vegan and nut-free (not run)
+
+Open. Next to try: 1.2.1 (p 0.71). Proved when 1 is refined and 1.3 passes on 1.2.1.
+```
+
+Check the candidate, record the run, then mark the goal refined once its children are all there:
+
+```bash
+hwai state:edit "every dish is vegan and nut-free" --status verified --tested "curry, quinoa salad, sorbet" --evidence "<what you checked>"
+hwai state:edit "the dinner is planned" --refinement complete    # the last line now reads: Proved.
+```
+
+A face may propose a single candidate. `--rank` then stops with exit code 1 and charges nothing for the ranking: the candidate is written, and one candidate needs no ranking, so test it as it is.
+
+`--and` and `--or` take the parent's key. Give a test an `--and` parent too, or it shows as a root of its own. A fact the user stated is an axiom only when it is added with `--said` carrying their words; adding `--said` later links the words but does not make it one. Never use `--origin human` without `--said` carrying the human's own words: the box would count as something they said when they did not. `--role test` marks a test, so don't start its key with "test:". Record a run with `--tested "<candidate>"` when the test reads an OR candidate; a test that reads a plain premise is recorded with `--status` and `--evidence` alone. **The face sees only the premise and what it reads through `--on`,** so link the facts it needs (here, the guests) before you ask `state:choices`. Read each candidate's description, not just its name: if a name comes back generic, rename it to what it is with `state:edit "<name>" --key "<what it is>"`.
 
 ### Premises
 
@@ -128,7 +152,7 @@ Probabilities rank OR candidates so you know what to try first. They never estab
 
 A premise with children stays open until its refinement is complete, even when every child is proved. Changing a goal's value sets its refinement back to incomplete.
 
-Let `hwai state:refine` judge completeness where you can (`-r` refines a whole branch). Mark `--refinement complete` by hand only when you have checked that the children are enough, and expect `state:get` to list it as marked by hand.
+Let `hwai state:refine` judge completeness where you can (`-r` refines a whole branch, billing every level). Mark `--refinement complete` by hand only when you have checked that the children are enough, and expect `state:get` to list it as marked by hand.
 
 ### Discerning
 
@@ -143,23 +167,12 @@ Discerning is the process of completely refining a goal and then verifying a nec
 ```bash
 hwai state:create --use                                  # a new state, used by every hwai call in this directory
 hwai state:add "the dinner is planned" "A dinner for six on Friday" --role goal --said "<their words>"
-hwai state:refine "the dinner is planned" --face @owner~face -r
+hwai state:refine "the dinner is planned" --face @owner~face   # one level: a few billed calls
 hwai state:get                                           # the tree, and what to do next
 hwai state:edit "<test>" --status verified --tested <candidate> --evidence "<what the run showed>"
 ```
 
-Example output:
-
-```
-[ ] 1 the dinner is planned  AND
-[x]   1.1 the guests and their needs (axiom)
-[ ]   1.2 the menu  OR
-[ ]     1.2.1 curry, quinoa salad, sorbet (p 0.71, next to try)
-[ ]     1.2.2 pie, garlic bread, brownies (p 0.21)
-[ ]   1.3 test: each guest can eat each dish (not run)
-
-Open. Next to try: 1.2.1 (p 0.71). Proved when 1.3 passes on 1.2.1.
-```
+`state:get` prints the tree in the same form as in Start light. Read it, then refine the branches that still need it, one at a time. `-r` goes on down every branch, three levels by default, and every level is billed: use it only within a budget the user has approved for it.
 
 ### Halting
 
@@ -225,16 +238,9 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 `hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`.
 
-> TODO (#2091): `state:hud` and its hooks ship with the next CLI release. Until then, the hooks show the state at session start and on each stop.
-
 ### Handing a state to Maestro
 
-Every Maestro model takes a state as its input. You can hand it one in two ways:
-
-- **as text:** query the state for what the call needs, and send that, in any format including JSON;
-- **by id:** create the state with `hwai state:create`, note its id (`fs_…`), and pass the id. The endpoint then reads the state for you, taking what the call needs.
-
-> TODO: today only `POST /v1/choices` takes a state id (`state_id`), and the `maestro:*` commands take text only. Inside a causal state, `state:choices` and `state:decide` read the state for you.
+Inside a causal state, `state:choices`, `state:decide` and `state:refine` read the state for you. Outside one, hand Maestro the situation as text: query the state for what the call needs and send that, in any format including JSON (`maestro:choices` and `maestro:decide` take `--state` or `--state-file`). Over HTTP, `POST /v1/choices` also takes a state's id (`fs_…`) as `state_id`, and reads the state itself.
 
 ## Maestro
 
@@ -255,8 +261,8 @@ In the CLI, `maestro:choices` and `maestro:decide` take the state as `--state` o
 For example:
 
 ```
-@zerocool~redteam:maestro-1/gpt-6-astra
-(@zerocool~redteam | @acidburn~worldspacedev):maestro-1/gpt-6-astra
+@zerocool~redteam:maestro-1/glm-5-3-flash
+(@zerocool~redteam | @acidburn~worldspacedev):maestro-1/glm-5-3-flash
 ```
 
 Your own faces can be written without the owner (`@redteam:maestro-1/…`); another account's face needs it (`@zerocool~redteam`). When code names a face, find out whose it is (`hwai account:whoami` gives your username; `hwai face:list` shows yours) or ask, and write the owner in if it is not yours. If you cannot ask now, put the question where the user will see it (your reply, or a questions file), not only in a code comment. The second form composes faces with `|`. Check the live docs for the current composition syntax before relying on it.
@@ -268,8 +274,8 @@ Use `maestro-1-fast` (`--fast`) when latency matters more than cost. It is the s
 
 | decoder  | models                                                                          | CLI example                               | you send                                                                                                                                 | you get back                                                                                                                                     |
 | -------- | ------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| choices  | `choices`                                                                       | `hwai maestro:choices`                      | a state as text (`--state`, up to 3,000 tokens), optionally a question. Over HTTP, a causal state id instead                             | up to `max_choices` options, strongest first, each a short name and a sentence. Without a question, the face proposes the question it would ask. |
-| decision | `jev-latest`, `clef`, `clef-flash`, `gpt-6-luna`                                | `hwai maestro:decide --decoder jev-latest`  | a state as text (`--state`) and typed questions: `--type noul` (yes or no; `predicate` on `/v1/decisions`), `choice` or `score` (graded) | a probability for each option, level or yes, plus the top answer                                                                                 |
+| choices  | `choices`                                                                       | `hwai maestro:choices`                      | a state as text (`--state`, up to 3,000 tokens), optionally a question. Over HTTP: `state`, or a causal state's id as `state_id`; the question is `instructions`; the cap is `max_choices` | one or more options, up to `max_choices`, strongest first, each a short name and a sentence. A face may propose only one. Without a question, the face proposes the question it would ask. |
+| decision | `jev-latest`, `clef`, `clef-flash`, `gpt-6-luna`                                | `hwai maestro:decide --decoder jev-latest`  | a state as text (`--state`) and typed questions, at most 10 with a face: `--type noul` (yes or no; `predicate` on `/v1/decisions`), `choice` or `score` (graded) | a probability for each option, level or yes, plus the top answer                                                                                 |
 | chat     | `gpt-*`, `claude-*`, `grok-*`, `gemini-*`, `qwen-*`, `glm-*`, `deepseek-*`, ... | `hwai maestro:chat --decoder glm-5-3-flash` | a state as a conversation (`--message`, `--system`)                                                                                      | the chat model's reply, in that API's standard shape                                                                                             |
 
 
@@ -288,6 +294,8 @@ hwai maestro:chat    --face @owner~face --decoder <chat model> --message "<…>"
 ```
 
 Run `hwai <topic>:<command> --help` before using a flag you have not seen.
+
+**How long calls take,** roughly: state reads and writes about a second; choices 5 to 25 seconds; a decision 5 to 40 seconds; a chat reply from a small model under 10 seconds; refine half a minute to a few minutes a level, more with `-r`; a small compile with `--rush` about a minute.
 
 **Write the state for a person.** Could a smart person, shown only this state and this question, answer quickly? If not, fix the state before the wording. Give what a person would look at (who said what, names rather than raw IDs), keep every part relevant, ask one judgement per question, and name options by what they are.
 
@@ -346,7 +354,7 @@ hwai face:list --for "<…>" --public                        # including publish
 hwai face:list --public --search "<words>" --sort usage    # most-used published faces that match
 ```
 
-Fit scores rarely go much above 0.7: a face made for the task scores about 0.55 to 0.7, a general one about 0.45 to 0.5. A score near the top of that range is a good match, not a loose one. If the best fit is weak, make one. Each branch of a causal state has its own task, so its best face can differ from the root's.
+Fit scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. If the best fit is near the unrelated range, make a face before you refine with it. Each branch of a causal state has its own task, so its best face can differ from the root's.
 
 ### Make one
 
@@ -356,12 +364,12 @@ hwai face:create --name "Home Cook" --alias home-cook \
   --specialty "Planning and cooking meals for groups of guests"
 hwai face:compile home-cook --file notes.md --medium essay
 hwai face:compile home-cook --file interview.txt --kind thread --face-speaker "Sam"
-hwai face:import  home-cook --url "https://www.youtube.com/watch?v=VIDEO_ID"
+hwai face:import  home-cook --url "https://www.youtube.com/watch?v=VIDEO_ID" --medium lecture
 ```
 
 - **Description and specialty** are what `face:list --for` matches a task against. Write them as what the face is good for.
 - **A face is only as good as its sources.** Give it writing where the judgement shows and/or the taste is evident: how the author decides, what they weigh, what they refuse, what they favor. For lessons, write each as a situation and what you learned from it.
-- **A document** is one author's own writing. Every word is read as theirs.
+- **A document** is one author's own writing. Every word is read as theirs. It needs a `--medium`: `hwai media:list` names them all. Ask the user which one when you do not know.
 - **A thread** is a conversation, interview or transcript. Name the one speaker who is the face; the others are read as context. Never pass a multi-speaker transcript as a document.
 - **More sources sharpen a face,** and you can compile again at any time.
 - **Compiling** is billed per source token and takes a while. `--rush` starts it as soon as possible, at a higher rate charged only if it starts ahead of its scheduled start. A face runs at most three compiles at once; others wait their turn.
@@ -389,7 +397,6 @@ Sign-up, keys, plans and cost are in `references/ACCOUNT.md`.
 | `references/API.md`        | building with the HTTP API: docs, auth, hosts, error codes                                     |
 | `references/ACCOUNT.md`    | sign-up, keys, plans, spending caps and cost                                                   |
 | `references/QUICKSTART.md` | from nothing to a first answer: install, sign up or in, a key, your own face, a first question |
-| `references/CLI.md`        | every `hwai` command and flag (not yet written: use `hwai <topic> --help`)                         |
 | `references/SETUP.md`      | installing `hwai`, keys, and the plugin hooks for Claude Code and Codex                          |
 | `references/STATES.md`     | the causal state in full: reading the tree, refinement, every `state:` command                 |
 | `references/FACES.md`      | distilling, compiling, finding, combining and sharing faces                                    |

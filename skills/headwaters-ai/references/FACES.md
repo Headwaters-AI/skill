@@ -11,7 +11,7 @@ hwai face:list --public --search "<words>" --sort usage  # the most used publish
 hwai face:list --system                                  # the curated system faces
 ```
 
-`--for` ranks faces by how well their description and specialty fit the task, with a fit score beside each. A weak best fit is the sign to make a face. `--limit N` shows more than the top 10.
+`--for` ranks faces by how well their description and specialty fit the task, with a fit score beside each. The scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. A weak best fit still gives one view worth having for choices; to refine a state, make or pick a face that fits well. `--limit N` shows more than the top 10.
 
 Each branch of a causal state has its own task, so its best face can differ from the root's.
 
@@ -35,7 +35,7 @@ hwai face:compile home-cook --file notes.md --medium essay
 hwai face:compile home-cook --file interview.txt --kind thread --face-speaker "Sam"
 ```
 
-- **A document** (the default kind) is one author's own writing. Every word in it is read as theirs. Say what kind of writing it is with `--medium` (essay, email, speech, journal entry, script and the rest; `other` when nothing fits). `--perspective first-person|third-person` says whose voice it is in.
+- **A document** (the default kind) is one author's own writing. Every word in it is read as theirs. Say what kind of writing it is with `--medium`, spelled as `hwai media:list` names it (essay, email, speech, journal entry, script and the rest; `other` when nothing fits). A document cannot be compiled or imported without one. `--perspective first-person|third-person` says whose voice it is in.
 - **A thread** is a conversation, interview or transcript. Name the face's speaker with `--face-speaker`; the other speakers are read as context, never as the face.
 - **Never pass a multi-speaker transcript as a document.** Every word would be read as one author's.
 - **More sources sharpen a face,** and a face can be compiled again with new ones at any time. For a dispatcher or any face of lessons, add each new lesson document and compile again.
@@ -45,14 +45,12 @@ A face can be used as soon as something in it is compiled. A face with nothing c
 
 ## Combining faces
 
-Faces combine in the model string, with boolean operators: `(@you~home-cook | @someone~sommelier):maestro-1/<decoder>`. Combining is for when two faces together cover a judgement that neither covers alone.
-
-> TODO (#2081): the operators and their meaning are under review, and a set form may replace them. Update this section once #2081 settles the syntax.
+Faces combine in the model string, with boolean operators: `(@you~home-cook | @someone~sommelier):maestro-1/<decoder>`. Combining is for when two faces together cover a judgement that neither covers alone. Check the live docs for the current composition syntax before relying on it.
 
 ## Sharing
 
 ```
-hwai face:publish home-cook     # list it in the public catalog, for everyone
+hwai face:publish home-cook     # list it in the public catalog, for everyone (ask the user first)
 hwai face:share home-cook ...   # give it to chosen accounts
 ```
 

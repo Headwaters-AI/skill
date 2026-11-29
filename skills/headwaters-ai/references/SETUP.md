@@ -16,17 +16,15 @@ hwai key:create          # a key for programs
 
 For a new user, `QUICKSTART.md` walks through signing up, the plans and payment step by step.
 
-Or set `HEADWATERS_API_KEY` in the environment that runs the agent. `HEADWATERS_BASE_URL` points the CLI at another API host; it defaults to the live API.
+The user runs `account:register` and `account:login` themselves: each asks for the password without showing it. Never put a password on a command line.
 
-> TODO (#2082, #2080): the package, the config directory and the default API host are set by the `hwai` CLI as built, and by the move to headwaters.ai. Check this page against `hwai --help` once #2082 is dogfooded.
+Or set `HEADWATERS_API_KEY` in the environment that runs the agent. `hwai` keeps its settings and saved key in `~/.headwaters/config.json`. `HEADWATERS_BASE_URL` points the CLI at another API host; it defaults to the live API, `https://api.headwaters.ai`.
 
 ## The skill
 
 ```
 npx skills add headwaters-ai/skill
 ```
-
-> TODO (#2080): the skill's repo name in the Headwaters-AI org.
 
 ## The hooks
 
@@ -35,8 +33,13 @@ The hooks keep an agent aware of its causal state. None of them ever blocks the 
 | hook | what it does |
 |---|---|
 | session start | prints the tree of the directory's state, or says there is none |
+| user message | prints the HUD, the state's three-line summary (`hwai state:hud`) |
+| after a tool call | prints the HUD after an `hwai state:` write, or every 15 tool calls |
 | stop | prints the state's last line |
+| subagent stop | prints the state's last line |
 | session end | releases the session's claims (Claude Code only; in Codex, claims expire after 30 minutes) |
+
+`hwai state:hud off` silences the HUD in a directory, and `hwai state:hud auto` turns it back on.
 
 **Claude Code:** the hooks come with the plugin, installed with the skill.
 

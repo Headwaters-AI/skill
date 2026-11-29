@@ -2,8 +2,8 @@
 
 ```bash
 npm install -g @headwaters-ai/cli@latest   # install or update hwai
-hwai account:register --email … --password '…' --username … [--plan connect|pro]   # see references/QUICKSTART.md first
-hwai account:login --email … --password '…'
+hwai account:register --email … --username … [--plan connect|pro]   # the user runs it; see references/QUICKSTART.md first
+hwai account:login --email …                       # the user runs it: it asks for the password, hidden
 hwai account:whoami
 hwai account:balance                               # credit; account:topup adds more
 hwai account:usage                                 # what has been spent, and on what
@@ -12,12 +12,18 @@ hwai account:activate --plan connect               # subscribe from Free (charge
 hwai account:plan pro                              # switch a subscription (charges the difference)
 hwai key:create --name "my-key"                    # a key for programs and agents, used as HEADWATERS_API_KEY
 hwai key:list
-hwai key:edit <id> --budget 5                      # a spending cap
+hwai key:edit <id> --budget 5                      # a cap on the key's credit spend, in USD
 hwai key:revoke <id>
 hwai config:set api_key <key>                      # save a key for hwai on this machine
 ```
 
 **Spending is the user's call.** Make no paid call (choices, decisions, chat, refine, compile) until the user has approved a budget, the data to be sent (point out anything personal or private), and which key will be used. A budget the user gives you with the task covers sending that task's own content; ask again before sending anything beyond it.
+
+Never put a password on a command line, and never ask the user for one: they run `account:login` or `account:register` themselves, or give you an API key (`hwai config:set api_key <key>`, or `HEADWATERS_API_KEY`).
+
+**Ask before you act for good.** `account:topup`, `account:activate` and `account:plan` charge the card, and `key:revoke` breaks anything using the key: ask the user first, every time.
+
+**A key's budget** caps what the key spends from credit. Use covered by a plan's allowance does not count against it, so on Connect or Pro a capped key can make many calls before its spend moves. Past the cap, paid calls return `402`; free state reads and writes still work. The smallest cap is one cent.
 
 `hwai <topic> --help` lists every command. Every command takes `--json` for machine-readable output.
 

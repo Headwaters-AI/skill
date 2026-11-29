@@ -22,19 +22,21 @@ Every task becomes part of a proof in progress. Your job is to complete it, and 
 `hwai state:get` prints the tree, one box per line:
 
 ```
-[ ] 1 the dinner is planned  AND
-[x]   1.1 the guests and their needs (axiom)
+[ ] 1 the dinner is planned (not refined)  AND
+[x]   1.1 the guests (axiom)
 [ ]   1.2 the menu  OR
 [-]     1.2.1 curry, quinoa salad, sorbet (p 0.71)
-[ ]     1.2.2 pasta, salad, tiramisu (p 0.29, next to try)
-[ ]   1.3 test: each guest can eat each dish (failed on 1.2.1)
+[ ]     1.2.2 pie, garlic bread, brownies (p 0.21, next to try)
+[ ]   1.3 test: every dish is vegan and nut-free (failed on 1.2.1)
 
-Open. Next to try: 1.2.2 (p 0.29). Proved when 1.3 passes on 1.2.2.
+Open. Next to try: 1.2.2 (p 0.21). Proved when 1 is refined and 1.3 passes on 1.2.2.
 ```
+
+This is the dinner from Start light in `SKILL.md`, after the test failed on the first menu (its curry sauce had cashews).
 
 - `[x]` proved, `[ ]` open, `[-]` refuted. The operator is written once, on the parent: AND or OR.
 - The numbers belong to the view and change as the tree changes. Every command names a premise by its key, the text after the number.
-- A box the human stated is an axiom: true because they said it. A box with children is proved only once its refinement is complete, and then by its children. A box you or a face wrote with no children is open until a test that reads it passes.
+- A box the human stated is an axiom: true because they said it, and it is one only when it was added with `--said` carrying their words. Never add a box with `--origin human` and no `--said`. A box with children is proved only once its refinement is complete, and then by its children. A box you or a face wrote with no children is open until a test that reads it passes.
 - An OR's candidates are listed highest p first. p is how likely each one is, which says which to try first; it never rules one out. A candidate is refuted when a test run on it fails, or when the human turns it down, and the next one becomes the one to try.
 - A test is proved or refuted by its runs. A test that reads an OR records each run against the candidate it ran on.
 - A box that waits says on what: `awaits human`, `awaits environment`, or the test it waits for. A claimed box names who holds it.
@@ -44,13 +46,14 @@ Open. Next to try: 1.2.2 (p 0.29). Proved when 1.3 passes on 1.2.2.
 
 ## What the human says, in the state
 
-- A task is a goal: `state:add "<key>" "<value>" --role goal --said "<their words>"`. A condition they set on it (a budget, a deadline, a must) is a goal of its own under it, `--and "<the task's key>"`.
+- A task is a goal: `state:add "<key>" "<value>" --role goal --said "<their words>"`. A condition they set on it (a budget, a deadline, a must) is a plain premise under it, `--and "<the task's key>"`, with a test that reads it (`--on`) when it can be checked. Give `--role goal` only to what still needs breaking down: a goal with no children stays open, however its tests turn out.
 - A fact they give (what they have, who is coming, what is true) is a box with no role, linked to their words with `--said`, placed under what needs it (`--and`) or read by what uses it (`--on`).
 - Their answer to a box that waits on them fills it: `state:edit "<key>" --value "<the answer>" --await none --said "<their words>"`. Filled with their words, it is their fact.
 - An explanation, a part of an answer or a metaphor is linked to the box it is about: `state:edit "<key>" --said "<their words>"`. It changes nothing else.
 - A question about progress is answered from the tree; reading it writes nothing.
 - A change to the task itself is a new value on its goal (`state:edit "<the goal's key>" --value "<new value>" --said "<their words>"`). Its refinement becomes incomplete, and the next `state:refine` checks its children against the new value. A new name is `state:edit "<key>" --key "<new key>"`; everything that named it follows.
 - A candidate they turn down: `state:edit "<candidate>" --status invalidated --said "<their words>"`.
+- Candidates you add by hand with `--or`: once they are all in, mark the parent `state:edit "<parent>" --refinement complete`. `state:choices` and `state:refine` do this for you; without it, the last line asks for the test to pass on every candidate.
 
 ## Faces and builders
 
@@ -63,7 +66,7 @@ A test run is recorded on the test: `state:edit "<test>" --status verified|inval
 ## Commands
 
 ```
-hwai state:create --use                          a new state for this directory (.headwaters/state)
+hwai state:create --use                          a new state for this directory (.headwaters/state); it expires 30 days after it was last used
 hwai state:use <id>                              point this directory at a state
 hwai state:get [--query "<text>"] [--json|--problog|--dot]   the tree and its last line
 hwai state:add "<key>" "<value>"               a new box; refused if the key exists
@@ -71,14 +74,16 @@ hwai state:add "<key>" "<value>"               a new box; refused if the key exi
     --said "<their words>"   --await human|environment|<test key>   --origin   --status   --description   --as <who>
 hwai state:edit "<key>"                        changes only what it is given; refused if the key does not exist
     --value   --key "<new key>"   --status   --description   --await ...|none   --note "<text>"
-    --evidence "<text>"   --tested "<candidate>"   --on "<a>,<b>"   --said "<their words>"   --as <who>
+    --evidence "<text>"   --tested "<candidate>"   --on "<a>,<b>"   --said "<their words>"   --refinement complete|incomplete   --as <who>
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the history keeps it
 hwai state:claim "<key>" <who> | --release     claims or releases a branch
-hwai state:refine "<key>" --face @owner~alias [-r [--depth N|all]]   refines it: conditions, candidates ranked, one test, or a question for the human; -r goes on down its branches, breadth first (3 levels by default), and its last line gives the calls, the dollars and the branches waiting
-hwai state:choices "<key>" --face @owner~alias [--question "<q>"]   candidates for it, from the face
+hwai state:refine "<key>" --face @owner~alias [-r [--depth N|all]]   refines it: conditions, candidates ranked, one test, or a question for the human; -r goes on down its branches, breadth first (3 levels by default), billing every level, and its last line gives the calls, the dollars and the branches waiting
+hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
+hwai state:hud [on|off|auto] [--goal "<key>"]     the three-line summary the hooks show
+hwai state:close                                 ends the state for good: no more writes, and it can no longer be read (ask the user first)
 hwai face:list --for "<task>"                    the faces that fit a task, best first
 ```
 
-> TODO (#2082): the project directory name (`.headwaters/state` here) and the exact flags follow the `hwai` CLI as built; check against `hwai state --help` once #2082 is dogfooded.
+`hwai state --help` lists every state command, and `hwai state:<command> --help` every flag.

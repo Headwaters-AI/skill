@@ -31,4 +31,4 @@ Choose along each of these, in this order:
 
 **Start small and escalate.** Send each call to the cheapest pairing that might do, and escalate to a larger decoder only when the answer is unsettled: a yes or no near 0.5, or options with no clear winner. Most of the saving comes from the calls that never needed the large model.
 
-**Measure, don't assume.** Which model handles which work well is learned, not given. Run the same state through two pairings, read the outputs side by side, and record what you find as lessons in a dispatcher face (see Dispatching Intelligence in `SKILL.md`). Counts alone are not quality: two models can return the same number of options where only one is faithful to the situation.
+**Measure, don't assume.** Which model handles which work well is learned, not given. Run the same state through two pairings, read the outputs side by side, and record what you find as lessons in a dispatcher face (see Dispatch and parallel work in `SKILL.md`). Counts alone are not quality: two models can return the same number of options where only one is faithful to the situation.
