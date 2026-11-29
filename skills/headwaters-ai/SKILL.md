@@ -212,7 +212,7 @@ hwai maestro:decide --face @head~dispatcher --state "<the piece of work, in a li
 hwai maestro:chat --face @owner~<a face that fits the work> --decoder "<the model it picked>" --message "<the piece of work>"
 ```
 
-For a long output, pass `--max-tokens` (a thinking model can spend the default on thinking and return nothing) and split a big batch into a few calls. Put a cheap model and a strong one on the shortlist, so the dispatcher can tell you when a piece needs the strong one. Note on the leaf which model did it and how it went (`state:edit "<leaf>" --note "<model>: <how it went>"`): those notes are the lessons your own dispatcher is made from.
+For a long output, pass `--max-tokens` and split a big batch into a few calls. Put a cheap model and a strong one on the shortlist, so the dispatcher can tell you when a piece needs the strong one. Note on the leaf which model did it and how it went (`state:edit "<leaf>" --note "<model>: <how it went>"`): those notes are the lessons your own dispatcher is made from.
 
 **Keep your own dispatcher.** The public dispatcher knows what is reported about models; yours knows what happened in your work. After dispatched work comes back and you have checked it, write each lesson in the first person, as the situation and what you learned, in a lessons file kept with the project (`dispatch-lessons.md`). Writing it is free:
 
