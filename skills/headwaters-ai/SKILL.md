@@ -55,7 +55,7 @@ state ─▶ [ face ▸ Maestro ] ─why code ─▶ decoder ─▶ choices · d
 | `config`              | local settings for `hwai`  | `config:set`, `config:show`, `config:clear`                                                                                                                                       |
 
 
-Every command takes `--help`, and `--json` for machine-readable output. `hwai <topic> --help` lists a topic's commands, and `hwai <topic>:<command> --help` gives every flag.
+Every command takes `--help`, and `--json` for machine-readable output; `--toon` gives the same data in about 40% fewer tokens. `hwai <topic> --help` lists a topic's commands, and `hwai <topic>:<command> --help` gives every flag.
 
 
 ## Causal state (`hwai state:*`)
@@ -198,7 +198,7 @@ Nothing yet restores the tree to an earlier point. Read the history with `state:
 Once a goal is refined, each leaf is a small, well-defined piece of work that can go to the model that suits it.
 
 1. **Shape the tree with your strongest model.** Refinement is where judgement matters most.
-2. **Route the leaves.** Give simple pieces to small, cheap models, hard pieces to stronger models, or keep them yourself. `state:choices` and `state:decide` write candidates and rankings into the state, so each decision stays on the record.
+2. **Route the leaves.** A chat model returns text only: it cannot run commands or read files, so send it only pieces whose whole input fits in the message, and apply its output yourself. Give simple pieces to small, cheap models, hard pieces to stronger models, or keep them yourself. `state:choices` and `state:decide` write candidates and rankings into the state, so each decision stays on the record.
 3. **Claim branches for subagents.** `hwai state:claim "<key>" <name>` gives a branch to one agent, so several agents can work in parallel without overwriting each other.
 4. **Record outcomes as lessons,** in the first person: the situation, and what you learned from it. For example: "When a task merges records across dated changes, I give it to the stronger model: the small one follows the first change and stops."
 5. **Distill the lessons into a dispatcher face** (`@you~dispatcher`) and compile it again as lessons accumulate. Then ask a decision steered by that face which model to use, with your shortlist as the options.
@@ -235,7 +235,7 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 ### Keep it in view
 
-`hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`.
+`hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`. If no HUD appears, the hooks are not installed (`references/SETUP.md`): run `hwai state:hud` yourself at the start of each turn.
 
 ### Handing a state to Maestro
 
@@ -289,6 +289,8 @@ The choices decoder is native to Headwaters. Decision and chat decoders include 
 ```bash
 hwai maestro:choices --face @owner~face --state "<the situation>" [--question "<the choice you face>"]
 hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<which option?>" --option "<name>" --option "<name>"
+hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<a yes-or-no question?>"
+hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<how much?>" --level "<lowest>" --level "<middle>" --level "<highest>"
 hwai maestro:chat    --face @owner~face --decoder <chat model> --message "<…>" [--thread <name>]
 ```
 
@@ -341,7 +343,7 @@ What you can distill:
 
 - **A person:** their writing, talks and interviews, so you can ask what they would do.
 - **A role or craft:** the judgement of a good editor, auditor or home cook.
-- **The user:** their own `me` face, built from their writing.
+- **The user:** their own `me` face, built from their writing. Before you interrupt the user, a decision under `me` can guess what they would say; act on it as a guess, and check it with them when it matters.
 - **Your own lessons:** what worked and what failed in your runs.
 - **A model dispatcher:** a face that maps the jagged edges of various models, to decide which one to route to.
 
