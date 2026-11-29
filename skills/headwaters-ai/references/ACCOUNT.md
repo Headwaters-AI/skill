@@ -17,8 +17,6 @@ hwai key:revoke <id>
 hwai config:set api_key <key>                      # save a key for hwai on this machine
 ```
 
-**Spending is the user's call.** Make no paid call (choices, decisions, chat, refine, compile) until the user has approved a budget, the data to be sent (point out anything personal or private), and which key will be used. A budget the user gives you with the task covers sending that task's own content; ask again before sending anything beyond it.
-
 Never put a password on a command line, and never ask the user for one: they run `account:login` or `account:register` themselves, or give you an API key (`hwai config:set api_key <key>`, or `HEADWATERS_API_KEY`).
 
 **Ask before you act for good.** `account:topup`, `account:activate` and `account:plan` charge the card, and `key:revoke` breaks anything using the key: ask the user first, every time.

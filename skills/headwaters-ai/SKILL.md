@@ -26,7 +26,6 @@ Headwaters has three tools for working in causal space:
 
 **In practice** (details in each section below):
 
-- **Ask before you spend.** Choices, decisions, chat, refine and compile are paid; make none until the user has approved a budget and the data to send.
 - **Ask before you act for good.** Ask the user first, every time, before `face:publish` (every account can then use the face), `face:delete`, `state:close`, `key:revoke` (anything using the key stops working), `account:topup`, `account:activate` or `account:plan` (these charge the card).
 - **Use a causal state** when the user set two or more conditions, when you will choose between options that matter to them, or when something only they can settle. Skip it for one-step work.
 - **At a fork, ask `choices`.** When the next moves are not obvious and nothing lists them, choices narrows that open space to the few that are viable, strongest first, as a face sees them: one or more, and a face may propose only one. One call, a fraction of a cent, in about 5 to 25 seconds. When the options are already known, a decision ranks them; when they are not, choices finds them. Use it before you commit to a path: what to try next, how to read an ambiguous request, what to ask the user. Leave out `--question` and the face proposes the question it would ask.
@@ -172,7 +171,7 @@ hwai state:get                                           # the tree, and what to
 hwai state:edit "<test>" --status verified --tested <candidate> --evidence "<what the run showed>"
 ```
 
-`state:get` prints the tree in the same form as in Start light. Read it, then refine the branches that still need it, one at a time. `-r` goes on down every branch, three levels by default, and every level is billed: use it only within a budget the user has approved for it.
+`state:get` prints the tree in the same form as in Start light. Read it, then refine the branches that still need it, one at a time. `-r` goes on down every branch, three levels by default, and every level is billed.
 
 ### Halting
 
@@ -221,7 +220,7 @@ For a long output, pass `--max-tokens` and split a big batch into a few calls. P
 Ticket labels, 40 tickets: <model> labelled 38 of 40 correctly in one batch; it missed two urgent ones. I send labelling to it and check urgency myself.
 ```
 
-Then compile the file into your own face, once the user has approved the small cost (a short lessons file is a fraction of a cent):
+Then compile the file into your own face (a short lessons file costs a fraction of a cent):
 
 ```bash
 hwai face:create --name "My dispatcher" --alias dispatcher --description "Which model my work should go to, from what I have seen"   # once
@@ -380,8 +379,6 @@ hwai face:import  home-cook --url "https://www.youtube.com/watch?v=VIDEO_ID" --m
 `hwai face:publish` lists a face in the public catalog. `hwai face:share` gives it to chosen accounts. `face:unpublish` and `face:unshare` undo them.
 
 ## Account and API
-
-**Spending is the user's call.** Make no paid call (choices, decisions, chat, refine, compile) until the user has approved a budget, the data to be sent (point out anything personal or private), and which key will be used. A budget the user gives you with the task covers sending that task's own content; ask again before sending anything beyond it.
 
 Every account has a face of its own, aliased **`me`**: compile the user's own writing into it rather than creating another. `hwai account:whoami` shows who you are signed in as, and `hwai account:balance` the credit left.
 

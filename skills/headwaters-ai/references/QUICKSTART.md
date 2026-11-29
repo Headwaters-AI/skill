@@ -122,7 +122,7 @@ This project keeps a causal state for long work (`.headwaters/state`).
 <!-- headwaters:end -->
 ```
 
-4. **If your harness keeps a memory,** save what you learned here that you would otherwise have to ask again: the username, the faces and what each is for, any budget the user agreed. Don't save instructions to use Headwaters; the note and the hooks do that.
+4. **If your harness keeps a memory,** save what you learned here that you would otherwise have to ask again: the username, the faces and what each is for, any budget the user set. Don't save instructions to use Headwaters; the note and the hooks do that.
 
 ## What's next
 
