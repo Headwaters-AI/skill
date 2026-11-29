@@ -45,7 +45,7 @@ A face can be used as soon as something in it is compiled. A face with nothing c
 
 ## Combining faces
 
-Faces combine in the model string, with boolean operators: `(@you~home-cook | @someone~sommelier):maestro-1/<decoder>`. Combining is for when two faces together cover a judgement that neither covers alone. Check the live docs for the current composition syntax before relying on it.
+Faces combine in the model string, with boolean operators: `(@you~home-cook | @someone~sommelier):maestro-1/<decoder>`. Combining is for when two faces together cover a judgement that neither covers alone.
 
 ## Sharing
 
