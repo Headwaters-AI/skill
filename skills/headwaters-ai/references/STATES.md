@@ -75,6 +75,7 @@ hwai state:add "<key>" "<value>"               a new box; refused if the key exi
 hwai state:edit "<key>"                        changes only what it is given; refused if the key does not exist
     --value   --key "<new key>"   --status   --description   --await ...|none   --note "<text>"
     --evidence "<text>"   --tested "<candidate>"   --on "<a>,<b>"   --said "<their words>"   --refinement complete|incomplete   --as <who>
+    --op and|or (all its children become sub-goals or alternatives)   --and|--or "<parent>" (moves it there)
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the history keeps it
 hwai state:claim "<key>" <who> | --release     claims or releases a branch

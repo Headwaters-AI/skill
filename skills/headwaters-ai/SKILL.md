@@ -173,6 +173,8 @@ hwai state:edit "<test>" --status verified --tested <candidate> --evidence "<wha
 
 `state:get` prints the tree in the same form as in Start light. Read it, then refine the branches that still need it, one at a time. `-r` goes on down every branch, three levels by default, and every level is billed.
 
+**The tree is yours.** Refine is only as good as what the state tells it, so check every split it writes against the task. Where it is wrong, fix it: `state:edit "<key>" --op and` (or `--op or`) switches all of a premise's children between sub-goals that are all needed and alternatives where one settles it; `state:edit "<key>" --and "<parent>"` (or `--or`) moves a premise under another parent, keeping its own children; `state:edit` and `state:delete` change or remove the rest.
+
 ### Halting
 
 After each query, every open box falls into one of three groups:
