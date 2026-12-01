@@ -266,7 +266,7 @@ For example:
 (@zerocool~redteam | @acidburn~worldspacedev):maestro-1/glm-5-3-flash
 ```
 
-Your own faces can be written without the owner (`@redteam:maestro-1/…`); another account's face needs it (`@zerocool~redteam`). When code names a face, find out whose it is (`hwai account:whoami` gives your username; `hwai face:list` shows yours) or ask, and write the owner in if it is not yours. If you cannot ask now, put the question where the user will see it (your reply, or a questions file), not only in a code comment. The second form composes faces with `|`. Check the live docs for the current composition syntax before relying on it.
+Every face is written with its owner, your own too: `@<your username>~redteam`, never `@redteam` alone, which is refused. When code names a face, find out whose it is (`hwai account:whoami` gives your username; `hwai face:list` shows yours) or ask, and write the owner in. If you cannot ask now, put the question where the user will see it (your reply, or a questions file), not only in a code comment. The second form composes faces with `|`. Check the live docs for the current composition syntax before relying on it.
 
 Use `maestro-1-fast` (`--fast`) when latency matters more than cost. It is the same encoder, answering sooner at ten times the price.
 
