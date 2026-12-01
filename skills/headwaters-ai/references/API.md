@@ -8,13 +8,18 @@ Use the HTTP API for any language, or `hwai` for scripts and probing. The chat e
 - OpenAPI spec: `https://api.headwaters.ai/openapi.json`. The API base is `https://api.headwaters.ai/v1`, and every call sends the key as `Authorization: Bearer <key>`.
 - Prices and limits: `GET /v1/rates`. Models: `GET /v1/models`.
 
+**`POST /v1/choices`** takes `model` (`@owner~face:maestro-1/choices`), the situation as text in `state` or a causal state's id in `state_id`, the question in `instructions` (leave it out and the face proposes the question it would ask), and an optional `max_choices`. It returns one or more options; a face may propose only one. Send no other fields: `question`, for one, is refused with `422`.
+
+**A decision with a face** takes at most 10 questions per request; split more across requests.
+
 If you can't reach the docs at all, say so and leave out version-dependent details rather than guessing them.
 
 ## Errors
 
 Errors return JSON with a `detail` you can show as it stands.
 
-- `422`: the request has the wrong shape. The message shows the right form.
+- `422`: the request has the wrong shape, or a field it does not take. The message shows the right form.
+- `402`: the key is over its budget. Paid calls are refused; free state reads and writes still work. Raising the cap is `hwai key:edit <id> --budget <usd>`; adding credit does not lift it.
 - `409`: the face has nothing compiled yet, or is busy.
 - `429`: a limit was hit. The message says when it resets.
 - `503`: retry after `Retry-After`.

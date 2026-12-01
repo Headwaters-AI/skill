@@ -26,9 +26,14 @@ Ask the user where they are starting from:
 > C) I need an account: help me create one here
 > D) I'll register at headwaters.ai myself and come back
 
-**A (log in):**
+Never ask for the user's password, and never put one on a command line: it would land in your transcript and the shell history.
+
+**A (log in):** ask the user to run this in their own terminal. It asks for the password without showing it:
 ```bash
-hwai account:login --email USER_EMAIL --password 'USER_PASSWORD'
+hwai account:login --email USER_EMAIL
+```
+Then check it worked:
+```bash
 hwai account:whoami
 ```
 
@@ -46,16 +51,11 @@ hwai account:whoami
 > B) **Connect ($17/month)**: monthly allowances for compiling and for Maestro, and eligible chat models run on your linked ChatGPT plan. Anything past the allowances is paid as it goes.
 > C) **Pro ($49/month)**: Connect with larger allowances.
 
-Prices and allowances change: check `GET /v1/rates` before quoting them. Then register:
+Prices and allowances change: check `GET /v1/rates` before quoting them. Then ask the user to register in their own terminal. It asks for a password without showing it, and prints a checkout link:
 
 ```bash
-# Free
-RESULT=$(hwai account:register --email USER_EMAIL --password 'USER_PASSWORD' --username USERNAME --json)
-echo "$RESULT" | jq -r '.checkout_url'
-
-# Connect or Pro
-RESULT=$(hwai account:register --email USER_EMAIL --password 'USER_PASSWORD' --username USERNAME --plan connect --json)   # or --plan pro
-echo "$RESULT" | jq -r '.checkout_url'
+hwai account:register --email USER_EMAIL --username USERNAME                  # Free
+hwai account:register --email USER_EMAIL --username USERNAME --plan connect   # or --plan pro
 ```
 
 The username is 1 to 32 characters: a lowercase letter, then lowercase letters, numbers or underscores. It becomes the owner name in every model string, `@username~face`. The password needs 8 to 64 characters, with an uppercase letter, a lowercase letter and a digit. If the checkout link could not be fetched, `checkout_url` is missing and `checkout_error` says why.
@@ -84,12 +84,12 @@ Every account already has a face of its own, aliased **`me`**. To build the user
 
 ## 5. Add a source, and compile
 
-Decide first whether it is a **document** (one author's own writing) or a **thread** (a conversation, interview or transcript, where only one named speaker is the face). Every document needs a `--medium` (`email`, `text message`, `social post`, `essay`, `academic paper`, `blog post`, `legal document`, `thread reply`, `conversation`, `lecture` or `other`), and every source a `--perspective`: `first-person` for their own words, `third-person` for writing about them. Ask the user when you do not know; never guess.
+Decide first whether it is a **document** (one author's own writing) or a **thread** (a conversation, interview or transcript, where only one named speaker is the face). Every document needs a `--medium`, spelled exactly as `hwai media:list` names it (`essay`, `email`, `speech`, `lecture` and the rest; `other` when none fits), and every source a `--perspective`: `first-person` for their own words, `third-person` for writing about them. Ask the user when you do not know; never guess.
 
 ```bash
 hwai face:compile me --file essay.txt --medium essay --perspective first-person
 hwai face:compile me --file interview.txt --kind thread --face-speaker "Sam"
-hwai face:import me --url "https://www.youtube.com/watch?v=VIDEO_ID"   # a video, transcribed on the server
+hwai face:import me --url "https://www.youtube.com/watch?v=VIDEO_ID" --medium lecture --perspective first-person   # a video, transcribed on the server
 ```
 
 `hwai face:compile` waits for the compile to finish. If it times out, it exits with an error that says the compile is still queued or running; check it with `hwai face:compile:status`. A face runs at most 3 compiles at once, and more wait their turn.
@@ -108,7 +108,7 @@ The options come strongest first, in the face's own terms. For a situation longe
 
 So that you, and the next session, see where the work stands without having to remember to look:
 
-1. **Install the hooks.** In Claude Code they come with the plugin. In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`). They show the state at session start, on each user message and on each stop.
+1. **Install the hooks.** In Claude Code they come with the plugin. In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`). They show the state at session start, on each user message, after a state write or every 15 tool calls, and on each stop.
 2. **Offer the status line** (Claude Code only; a plugin cannot set it). With the user's OK, add the snippet in `hooks/statusline.md` to their `~/.claude/settings.json`.
 3. **Offer a project note.** With the user's OK, append this to the harness's instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and most others, `GEMINI.md` for Gemini CLI, `.cursor/rules/headwaters.mdc` for Cursor). Never overwrite the file, and keep the markers so the note is never added twice:
 
@@ -122,9 +122,7 @@ This project keeps a causal state for long work (`.headwaters/state`).
 <!-- headwaters:end -->
 ```
 
-4. **If your harness keeps a memory,** save what you learned here that you would otherwise have to ask again: the username, the faces and what each is for, any budget the user agreed. Don't save instructions to use Headwaters; the note and the hooks do that.
-
-> TODO (#2091): `hwai state:hud`, which the user-message hook and the status line call, ships with the next CLI release.
+4. **If your harness keeps a memory,** save what you learned here that you would otherwise have to ask again: the username, the faces and what each is for, any budget the user set. Don't save instructions to use Headwaters; the note and the hooks do that.
 
 ## What's next
 

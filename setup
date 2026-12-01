@@ -20,4 +20,4 @@ for dir in "$SKILLS_SRC"/*/; do
   echo "Linked /$name"
 done
 
-echo "Done. Available skills: /faces, /facemake, /facechat, /faceteam, /manyface"
+echo "Done. Linked the headwaters-ai skill."
