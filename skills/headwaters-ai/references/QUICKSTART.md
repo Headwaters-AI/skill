@@ -2,9 +2,65 @@
 
 From nothing to a face's first choices, from the terminal. Follow the steps in order.
 
-**Claude Code only:** right after the skill is installed, its slash commands do not load until the session restarts. You cannot restart it yourself, so tell the user: *"Type `/exit`, then run `claude --continue` so the new skills load and we pick up where we left off."* Other agents load new skills without a restart.
+**Claude Code only:** right after the plugin or the skill is installed, its slash commands do not load until the session restarts. You cannot restart it yourself, so tell the user: *"Type `/exit`, then run `claude --continue` so the new skills load and we pick up where we left off."* Other agents load new skills without a restart.
 
 **Website:** https://headwaters.ai · **API:** https://api.headwaters.ai (schema: https://api.headwaters.ai/openapi.json)
+
+## 0. The plugin, or the skill alone: ask the user
+
+Headwaters comes two ways. Before installing anything, explain the choice in a few sentences
+and ask which they want. Use this section to answer their questions; it is the case for the
+plugin, in terms you can pass on.
+
+**What causal state is.** The task, kept outside your context as a tree: the goal at the root,
+and under each premise what it rests on, joined by AND (all of these must hold) or OR (any one
+will do). Tests and the user settle what is true, and a goal is proved once what it rests on is.
+It lives on the server, so it survives the session, a context reset or a hand-off to another agent.
+
+**Why it saves time and tokens.**
+- Where the work stands is three lines (the HUD), not a reread of the conversation.
+- The state says what is open next, what waits on the user and what waits on a test. You stop
+  and ask only when something needs them, and keep going otherwise.
+- A goal refined into small premises can be split up: each piece goes to the cheapest model
+  that does it well, not the strongest model doing everything (the docs' "Dispatching
+  intelligence" cookbook).
+- What the proof settles stays settled: nothing is redone because it was forgotten.
+
+**What the plugin adds (Claude Code).** The skill says how to use causal state; the plugin's
+hooks keep it in front of you without being asked. They never block.
+
+| when | what you see |
+|---|---|
+| session start | the directory's state as a tree, or that there is none |
+| each user message | the HUD: the goal, how much is proved, the next step, what waits on whom |
+| during long runs | the HUD again after a state write, or every 15 tool calls |
+| when you stop | the state's last line |
+| session end | your claims on the state are released |
+
+Claude Code estimates its cost at about 260 tokens of context per session, plus the HUD's three
+short lines when they show. `hwai state:hud off` silences it in a directory, and
+`hwai state:hud auto` turns it back on. Some harnesses frame the stop hook's message as an alert
+("Stop says: ..."): tell the user it is a summary of the state, not an error.
+
+**The skill alone** works in any agent and costs nothing until it is used. Without hooks, run
+`hwai state:hud` yourself at the start of each turn. In Codex, the hooks come from
+`hooks/codex.toml` instead (`SETUP.md`).
+
+**Ask**, in your own words, for example: *"Headwaters comes as a plugin, the skill plus hooks
+that keep the task's causal state in view (about 260 tokens per session), or as the skill alone.
+With the plugin I always know where the work stands, what's next and what's waiting on you,
+without being reminded. Which would you like?"*
+
+Then install what they chose:
+
+```
+# the plugin (Claude Code): the skill and the hooks
+claude plugin marketplace add Headwaters-AI/skill
+claude plugin install headwaters-ai@headwaters-skill
+
+# the skill alone (any agent)
+npx skills add headwaters-ai/skill
+```
 
 ## 1. Install or update the CLI
 
@@ -108,8 +164,20 @@ The options come strongest first, in the face's own terms. For a situation longe
 
 So that you, and the next session, see where the work stands without having to remember to look:
 
-1. **Install the hooks.** In Claude Code they come with the plugin: `claude plugin marketplace add Headwaters-AI/skill`, then `claude plugin install headwaters-ai@headwaters-skill` (`npx skills add` installs the skill without them). In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`). They show the state at session start, on each user message, after a state write or every 15 tool calls, and on each stop.
-2. **Offer the status line** (Claude Code only; a plugin cannot set it). With the user's OK, add the snippet in `hooks/statusline.md` to their `~/.claude/settings.json`.
+1. **The hooks.** If the user chose the plugin in step 0, they are in. If they chose the skill alone in Claude Code, offer the plugin once more only if they ask how to keep the state in view. In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`).
+2. **Offer the status line** (Claude Code only; a plugin cannot set it). It shows the HUD in one line at the bottom of the terminal, for the user: it costs no tokens, since you never see it. With the user's OK, add this to `~/.claude/settings.json` (or a project's `.claude/settings.json`), merging with what is there:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "hwai state:hud --hook statusline",
+    "refreshInterval": 30
+  }
+}
+```
+
+   It prints nothing when the directory has no state, or after `hwai state:hud off`. `refreshInterval` re-runs it every 30 seconds, so other agents' writes show while the session is idle.
 3. **Offer a project note.** With the user's OK, append this to the harness's instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and most others, `GEMINI.md` for Gemini CLI, `.cursor/rules/headwaters.mdc` for Cursor). Never overwrite the file, and keep the markers so the note is never added twice:
 
 ```markdown
