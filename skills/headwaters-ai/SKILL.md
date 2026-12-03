@@ -237,7 +237,7 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 ### Keep it in view
 
-`hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`. If no HUD appears, the hooks are not installed (`references/SETUP.md`): run `hwai state:hud` yourself at the start of each turn.
+`hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`. If no HUD appears, the hooks are not installed (`references/SETUP.md`). In Claude Code, offer the user the plugin, which brings them: `claude plugin marketplace add Headwaters-AI/skill`, then `claude plugin install headwaters-ai@headwaters-skill`. Until then, or in an agent without hooks, run `hwai state:hud` yourself at the start of each turn.
 
 ### Handing a state to Maestro
 
