@@ -83,6 +83,8 @@ A one-step task with a single right answer does not need one.
 
 **Start light.** A state costs nothing to build by hand, and it is fast: add the goal, one plain premise per condition the user set, and a test for each condition you can check. Refine (paid, and slower) only where you do not yet know what the goal depends on. Weigh options with `state:choices --rank` so the ranking is kept in the state.
 
+A state can carry a `name` and a `description`, so you can find it again: set them with `PATCH /v1/states/{id}`, then list with `GET /v1/states` or search with `GET /v1/states?q=<words>`. The CLI has no command for these yet; see `references/STATES.md`.
+
 ```bash
 hwai state:create --use
 hwai state:add "the dinner is planned" "Dinner for six on Friday" --role goal --said "<their words>"
