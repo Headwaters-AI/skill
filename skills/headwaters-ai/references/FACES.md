@@ -47,6 +47,8 @@ A face can be used as soon as something in it is compiled. A face with nothing c
 
 Faces combine in the model string, with boolean operators: `(@you~home-cook | @someone~sommelier):maestro-1/<decoder>`. Combining is for when two faces together cover a judgement that neither covers alone.
 
+An account alone, with no face name, is every face of it you may use: `@you:maestro-1/<decoder>` is all of yours, and `@someone` is their published faces plus those shared with you. It speaks with the account's `me` face, and works inside a formula too: `(@you - @you~drafts):maestro-1/<decoder>`. At most 100 faces combine in one request; over that, name the faces you want. An API key limited to some faces must allow every face a request combines, or it answers `403` naming the ones it lacks; `owner:*` in a key's allowed faces covers all of that owner's faces.
+
 ## Sharing
 
 ```
