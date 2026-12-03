@@ -10,7 +10,8 @@ hwai --version
 ## A key
 
 ```
-hwai account:register        # a new account (or hwai account:login for an existing one)
+hwai account:register --email you@example.com --username yourname   # a new account
+hwai account:login --email you@example.com                           # or sign in to an existing one
 hwai key:create          # a key for programs
 ```
 
