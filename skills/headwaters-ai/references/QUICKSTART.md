@@ -108,7 +108,7 @@ The options come strongest first, in the face's own terms. For a situation longe
 
 So that you, and the next session, see where the work stands without having to remember to look:
 
-1. **Install the hooks.** In Claude Code they come with the plugin. In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`). They show the state at session start, on each user message, after a state write or every 15 tool calls, and on each stop.
+1. **Install the hooks.** In Claude Code they come with the plugin: `claude plugin marketplace add Headwaters-AI/skill`, then `claude plugin install headwaters-ai@headwaters-skill` (`npx skills add` installs the skill without them). In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`). They show the state at session start, on each user message, after a state write or every 15 tool calls, and on each stop.
 2. **Offer the status line** (Claude Code only; a plugin cannot set it). With the user's OK, add the snippet in `hooks/statusline.md` to their `~/.claude/settings.json`.
 3. **Offer a project note.** With the user's OK, append this to the harness's instruction file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and most others, `GEMINI.md` for Gemini CLI, `.cursor/rules/headwaters.mdc` for Cursor). Never overwrite the file, and keep the markers so the note is never added twice:
 

@@ -20,11 +20,22 @@ The user runs `account:register` and `account:login` themselves: each asks for t
 
 Or set `HEADWATERS_API_KEY` in the environment that runs the agent. `hwai` keeps its settings and saved key in `~/.headwaters/config.json`. `HEADWATERS_BASE_URL` points the CLI at another API host; it defaults to the live API, `https://api.headwaters.ai`.
 
-## The skill
+## The skill, or the plugin
+
+**Claude Code: install the plugin.** It is the skill and the hooks below, in one step:
+
+```
+claude plugin marketplace add Headwaters-AI/skill
+claude plugin install headwaters-ai@headwaters-skill
+```
+
+**Any other agent: install the skill.**
 
 ```
 npx skills add headwaters-ai/skill
 ```
+
+`npx skills add` installs the skill only, never the hooks. In Claude Code, use the plugin instead.
 
 ## The hooks
 
@@ -41,7 +52,7 @@ The hooks keep an agent aware of its causal state. None of them ever blocks the 
 
 `hwai state:hud off` silences the HUD in a directory, and `hwai state:hud auto` turns it back on.
 
-**Claude Code:** the hooks come with the plugin, installed with the skill.
+**Claude Code:** the hooks come with the plugin (above). `npx skills add` does not install them.
 
 **Codex:** add the hooks from the skill repo's `hooks/codex.toml` to `~/.codex/config.toml`, pointing at where you cloned the repo, then approve them when Codex asks. Codex's sandbox needs network access for the CLI to reach the API: under `[sandbox_workspace_write]`, set `network_access = true`.
 
