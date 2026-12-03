@@ -8,7 +8,7 @@ A face is a mask compiled from a body of source texts. Paired with Maestro, it s
 hwai face:list --for "<the judgement you need>"          # your faces, best fit first
 hwai face:list --for "<…>" --public                      # with everyone's published faces
 hwai face:list --public --search "<words>" --sort usage  # the most used published faces that match
-hwai face:list --system                                  # the curated system faces
+hwai face:list --seed                                    # the official seed faces
 ```
 
 `--for` ranks faces by how well their description and specialty fit the task, with a fit score beside each. The scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. A weak best fit still gives one view worth having for choices; to refine a state, make or pick a face that fits well. `--limit N` shows more than the top 10.
