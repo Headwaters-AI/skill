@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "headwaters-ai",
+  "version": "0.0.1",
+  "description": "The Headwaters skill: causal state, Maestro and faces, for working in causal space.",
+  "author": {"name": "Headwaters Lab Inc.", "url": "https://headwaters.ai"},
+  "homepage": "https://docs.headwaters.ai",
+  "repository": "https://github.com/Headwaters-AI/skill",
+  "license": "MIT",
+  "keywords": ["causal state", "maestro", "faces", "agent skills"]
+}
