@@ -49,6 +49,8 @@ Faces combine in the model string, with boolean operators: `(@you~home-cook | @s
 
 An account alone, with no face name, is every face of it you may use: `@you:maestro-1/<decoder>` is all of yours, and `@someone` is their published faces plus those shared with you. It speaks with the account's `me` face, and works inside a formula too: `(@you - @you~drafts):maestro-1/<decoder>`. One request can combine only so much; over that, or for a formula too large, the answer is a `422` asking you to select fewer faces, so name the faces you want. A single face is never refused for size. An API key limited to some faces must allow every face a request combines, or it answers `403` naming the ones it lacks; `owner:*` in a key's allowed faces covers all of that owner's faces.
 
+No face at all runs as `@seed`, every seed face together (the professional roles Headwaters publishes, such as `@seed~senior-software-engineer`): `maestro-1/<decoder>`, or a served model id alone, becomes `@seed:maestro-1/<decoder>`, and the response's `model` says so. The seed faces change over time, so `@seed` may answer differently from one day to the next; name a face when you need the same judgement each time. A key limited to some faces must allow `seed:*` for a faceless call, or it answers `403`.
+
 ## Sharing
 
 ```
