@@ -58,6 +58,10 @@ Then install what they chose:
 claude plugin marketplace add Headwaters-AI/skill
 claude plugin install headwaters-ai@headwaters-skill
 
+# the plugin (Codex): the skill; its hooks come from hooks/codex.toml (SETUP.md)
+codex plugin marketplace add Headwaters-AI/skill
+codex plugin add headwaters-ai@headwaters-skill
+
 # the skill alone (any agent)
 npx skills add headwaters-ai/skill
 ```
