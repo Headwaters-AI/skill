@@ -3,7 +3,7 @@
 ```bash
 npm install -g @headwaters-ai/cli@latest   # install or update hwai
 hwai account:register --email … --username … [--plan connect|pro]   # the user runs it; see references/QUICKSTART.md first
-hwai account:login --email …                       # the user runs it: it asks for the password, hidden
+hwai account:login <username or email>             # the user runs it: it asks for the password, hidden
 hwai account:whoami
 hwai account:balance                               # credit; account:topup adds more
 hwai account:usage                                 # what has been spent, and on what

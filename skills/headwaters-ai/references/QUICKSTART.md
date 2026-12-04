@@ -39,8 +39,9 @@ hooks keep it in front of you without being asked. They never block.
 
 Claude Code estimates its cost at about 260 tokens of context per session, plus the HUD's three
 short lines when they show. `hwai state:hud off` silences it in a directory, and
-`hwai state:hud auto` turns it back on. Some harnesses frame the stop hook's message as an alert
-("Stop says: ..."): tell the user it is a summary of the state, not an error.
+`hwai state:hud auto` turns it back on. The stop hook prints nothing unless the user turns it on
+with `hwai state:hud --stop on` (`--stop off` turns it off again). Some harnesses frame its message
+as an alert ("Stop says: ..."): tell the user it is a summary of the state, not an error.
 
 **The skill alone** works in any agent and costs nothing until it is used. Without hooks, run
 `hwai state:hud` yourself at the start of each turn. In Codex, the hooks come from
@@ -90,7 +91,7 @@ Never ask for the user's password, and never put one on a command line: it would
 
 **A (log in):** ask the user to run this in their own terminal. It asks for the password without showing it:
 ```bash
-hwai account:login --email USER_EMAIL
+hwai account:login USERNAME_OR_EMAIL
 ```
 Then check it worked:
 ```bash
