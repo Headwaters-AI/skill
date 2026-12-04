@@ -11,7 +11,7 @@ hwai --version
 
 ```
 hwai account:register --email you@example.com --username yourname   # a new account
-hwai account:login --email you@example.com                           # or sign in to an existing one
+hwai account:login yourname                                          # or sign in to an existing one
 hwai key:create          # a key for programs
 ```
 
