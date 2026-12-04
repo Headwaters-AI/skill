@@ -118,7 +118,7 @@ hwai account:register --email USER_EMAIL --username USERNAME                  # 
 hwai account:register --email USER_EMAIL --username USERNAME --plan connect   # or --plan pro
 ```
 
-The username is 1 to 32 characters: a lowercase letter, then lowercase letters, numbers or underscores. It becomes the owner name in every model string, `@username~face`. The password needs 8 to 64 characters, with an uppercase letter, a lowercase letter and a digit. If the checkout link could not be fetched, `checkout_url` is missing and `checkout_error` says why.
+The username is 3 to 32 characters: a lowercase letter, then lowercase letters, numbers or underscores. It becomes the owner name in every model string, `@username~face`, and it can never be changed, so help the user pick one they will keep. The password needs 8 to 64 characters, with an uppercase letter, a lowercase letter, a digit and a special character (such as `!`, `@`, `#` or `-`). If the checkout link could not be fetched, `checkout_url` is missing and `checkout_error` says why.
 
 Ask the user to open the checkout link in their browser and pay. When they confirm:
 
