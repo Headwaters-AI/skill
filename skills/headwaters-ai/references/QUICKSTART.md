@@ -82,7 +82,7 @@ Ask the user where they are starting from:
 
 > To use Maestro you need a Headwaters account. Where are you starting from?
 >
-> A) I have an account, and I'll log in now
+> A) I have an account, and I'll log in now (with a password, or by approving a code on the website)
 > B) I have an API key, and I'll paste it
 > C) I need an account: help me create one here
 > D) I'll register at headwaters.ai myself and come back
@@ -97,6 +97,12 @@ Then check it worked:
 ```bash
 hwai account:whoami
 ```
+
+**Or sign in by code** (Connect and Pro). No password is typed anywhere, and you can run it yourself:
+```bash
+hwai account:login --device --no-browser
+```
+It prints a link and a short code, then waits up to 10 minutes. Show the user both, exactly as printed, and ask them to open the link and approve. The command finishes on its own once they do, and keeps the sign-in fresh for 30 days of use. This sign-in spends only the plan's allowance, never credits, so on Free it signs in but cannot run anything paid. It also cannot reach billing, API keys or closing the account: for `account:topup`, `account:plan` or `key:create`, the user signs in with the password.
 
 **B (API key):**
 ```bash
@@ -129,7 +135,7 @@ hwai account:balance --json | jq '.is_active'
 
 `true`: carry on. `false`: the payment may not have gone through; ask them to try the link again.
 
-**D (sign up themselves):** ask them to register at headwaters.ai and come back with their login or an API key.
+**D (sign up themselves):** ask them to register at headwaters.ai and come back with their login or an API key, or to approve a code (A).
 
 ## 3. A key for programs
 
