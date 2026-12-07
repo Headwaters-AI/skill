@@ -7,6 +7,8 @@ npm install -g @headwaters-ai/cli     # needs Node 20 or later; the command is h
 hwai --version
 ```
 
+The state commands and the hooks need `hwai` 0.0.8 or later. If `hwai --version` shows an older one, run `npm install -g @headwaters-ai/cli@latest`.
+
 ## A key
 
 ```
