@@ -243,7 +243,7 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 ### Handing a state to Maestro
 
-Maestro never reads a state itself: it takes the situation as text. Inside a causal state, `state:choices`, `state:decide` and `state:refine` read the state, send it, and write the options and decisions back into the tree for you. Outside one, hand Maestro the situation yourself: query the state for what the call needs and send that, in any format including JSON (`maestro:choices` and `maestro:decide` take `--state` or `--state-file`). Over HTTP, `GET /v1/states/{state_id}/items?format=context` is the state written for a model, ready to send as `state`.
+Maestro never reads a state itself: it takes the situation as text. Inside a causal state, `state:choices`, `state:decide` and `state:refine` read the state, send it, and write the options and decisions back into the tree for you. Outside one, hand Maestro the situation yourself: query the state for what the call needs and send that, in any format including JSON (`maestro:choices` and `maestro:decide` take `--state` or `--state-file`). `hwai state:get --context` (or `GET /v1/states/{state_id}/items?format=context`) is the state written for a model, ready to send as `--state`; add a key, `--up` or `--depth` for one branch.
 
 ## Maestro
 

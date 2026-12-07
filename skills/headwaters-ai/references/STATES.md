@@ -42,7 +42,7 @@ This is the dinner from Start light in `SKILL.md`, after the test failed on the 
 - A box that waits says on what: `awaits human`, `awaits environment`, or the test it waits for. A claimed box names who holds it.
 - The last line is the whole state in one sentence: proved, refuted and why, or open, with the next candidate to try and the open boxes whose proof would prove the root. The work is done when the root is proved. Each open box on that line is either something the state can settle (refine it, run its test, weigh its candidates) or something only the human knows, and waiting on one branch leaves the others free to go on.
 
-`state:get "<key>"` shows one box and its branch the same way, then every message linked to it in full: what the human said, notes, and the evidence of each run. `--query "<text>"` on either finds the boxes that best match by meaning.
+`state:get "<key>"` shows one box and its branch the same way, then every message linked to it in full: what the human said, notes, and the evidence of each run. `--query "<text>"` on either finds the boxes that best match by meaning. `--context` prints the same selection written for a model (each box with its role, status and what it says, then its messages): send that, not the outline, as the situation to `maestro:choices` or `maestro:decide`.
 
 ## What the human says, in the state
 
