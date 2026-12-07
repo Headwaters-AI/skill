@@ -46,7 +46,7 @@ state ─▶ [ face ▸ Maestro ] ─why code ─▶ decoder ─▶ choices · d
 | --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`face`](#face)       | mask                     | `face:create`, `face:list`, `face:compile`, `face:import`, `face:publish`, `face:share`, `face:edit`, `face:delete`                                                               |
 | [`maestro`](#maestro) | inference                | `maestro:choices`, `maestro:decide`, `maestro:chat`                                                                                                                               |
-| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
+| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:list`, `state:rename`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
 | `group`               | faces that work together | `group:create`, `group:add`, `group:remove`, `group:members`, `group:list`, `group:get`, `group:edit`, `group:delete`                                                             |
 | [`account`](#account) | sign-in, plan and credit | `account:register`, `account:login`, `account:whoami`, `account:balance`, `account:topup`, `account:usage`, `account:subscription`, `account:activate`, `account:plan`, `account:connect`, `account:show` |
 | [`key`](#key)         | API keys                 | `key:create`, `key:list`, `key:edit`, `key:revoke`                                                                                                                                |
@@ -83,7 +83,7 @@ A one-step task with a single right answer does not need one.
 
 **Start light.** A state costs nothing to build by hand, and it is fast: add the goal, one plain premise per condition the user set, and a test for each condition you can check. Refine (paid, and slower) only where you do not yet know what the goal depends on. Weigh options with `state:choices --rank` so the ranking is kept in the state.
 
-A state can carry a `name` and a `description`, so you can find it again: set them with `PATCH /v1/states/{id}`, then list with `GET /v1/states` or search with `GET /v1/states?q=<words>`. The CLI has no command for these yet; see `references/STATES.md`.
+Give each state a `name` and a `description` so you can find it again: `hwai state:create --name "<name>" --description "<what it is for>"`, or `hwai state:rename` later (`""` clears one). `hwai state:list --search <words>` finds a state by its name or description.
 
 ```bash
 hwai state:create --use
