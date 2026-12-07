@@ -59,7 +59,7 @@ This is the dinner from Start light in `SKILL.md`, after the test failed on the 
 
 A face is an expert the state consults: it proposes the children of a premise and the candidates of a choice, and steers the decisions that judge and weigh them. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
 
-A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases the session's claims. A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
+A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every claim its agent holds (`state:claim --release --agent <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
 A test run is recorded on the test: `state:edit "<test>" --status verified|invalidated --tested "<candidate>" --evidence "<what the run showed>"`. `--tested` names the candidate the run was on, when the test reads an OR. A run that cannot happen yet is `--await environment`, or `--await "<the test it needs first>"`.
 
@@ -78,7 +78,7 @@ hwai state:edit "<key>"                        changes only what it is given; re
     --op and|or (all its children become sub-goals or alternatives)   --and|--or "<parent>" (moves it there)
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the history keeps it
-hwai state:claim "<key>" <who> | --release     claims or releases a branch
+hwai state:claim "<key>" <who> | --release [--agent <who>]   claims a branch, or releases it (--agent: every claim that agent holds)
 hwai state:refine "<key>" --face @owner~alias [-r [--depth N|all]]   refines it: conditions, candidates ranked, one test, or a question for the human; -r goes on down its branches, breadth first (3 levels by default), billing every level, and its last line gives the calls, the dollars and the branches waiting
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
