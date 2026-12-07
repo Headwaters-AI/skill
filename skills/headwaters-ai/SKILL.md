@@ -44,7 +44,7 @@ state ─▶ [ face ▸ Maestro ] ─why code ─▶ decoder ─▶ choices · d
 
 | topic                 | function                 | commands                                                                                                                                                                          |
 | --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`face`](#face)       | mask                     | `face:create`, `face:list`, `face:compile`, `face:import`, `face:publish`, `face:share`, `face:edit`, `face:delete`                                                               |
+| [`face`](#face)       | mask                     | `face:create`, `face:list`, `face:compile`, `face:publish`, `face:share`, `face:edit`, `face:delete`                                                               |
 | [`maestro`](#maestro) | inference                | `maestro:choices`, `maestro:decide`, `maestro:chat`                                                                                                                               |
 | [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:list`, `state:rename`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
 | `group`               | faces that work together | `group:create`, `group:add`, `group:remove`, `group:members`, `group:list`, `group:get`, `group:edit`, `group:delete`                                                             |
@@ -369,13 +369,13 @@ hwai face:create --name "Home Cook" --alias home-cook \
   --specialty "Planning and cooking meals for groups of guests"
 hwai face:compile home-cook --file notes.md --medium essay
 hwai face:compile home-cook --file interview.txt --kind thread --face-speaker "Sam"
-hwai face:import  home-cook --url "https://www.youtube.com/watch?v=VIDEO_ID" --medium lecture
 ```
 
 - **Description and specialty** are what `face:list --for` matches a task against. Write them as what the face is good for.
 - **A face is only as good as its sources.** Give it writing where the judgement shows and/or the taste is evident: how the author decides, what they weigh, what they refuse, what they favor. For lessons, write each as a situation and what you learned from it.
 - **A document** is one author's own writing. Every word is read as theirs. It needs a `--medium`: `hwai media:list` names them all. Ask the user which one when you do not know.
 - **A thread** is a conversation, interview or transcript. Name the one speaker who is the face; the others are read as context. Never pass a multi-speaker transcript as a document.
+- **Text only.** Sources are text files, PDF or Word documents. Audio and video are refused: compile a transcript instead.
 - **More sources sharpen a face,** and you can compile again at any time.
 - **Compiling** is billed per source token and takes a while. `--rush` starts it as soon as possible, at a higher rate charged only if it starts ahead of its scheduled start. A face runs at most three compiles at once; others wait their turn.
 - **Use a face** once something in it is compiled: `@you~home-cook:maestro-1/<decoder>`. A face with nothing compiled returns `409`.

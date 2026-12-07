@@ -151,12 +151,11 @@ Every account already has a face of its own, aliased **`me`**. To build the user
 
 ## 5. Add a source, and compile
 
-Decide first whether it is a **document** (one author's own writing) or a **thread** (a conversation, interview or transcript, where only one named speaker is the face). Every document needs a `--medium`, spelled exactly as `hwai media:list` names it (`essay`, `email`, `speech`, `lecture` and the rest; `other` when none fits), and every source a `--perspective`: `first-person` for their own words, `third-person` for writing about them. Ask the user when you do not know; never guess.
+Decide first whether it is a **document** (one author's own writing) or a **thread** (a conversation, interview or transcript, where only one named speaker is the face). Every document needs a `--medium`, spelled exactly as `hwai media:list` names it (`essay`, `email`, `speech`, `lecture` and the rest; `other` when none fits), and every source a `--perspective`: `first-person` for their own words, `third-person` for writing about them. Ask the user when you do not know; never guess. Sources are text: a talk or a video goes in as its transcript.
 
 ```bash
 hwai face:compile me --file essay.txt --medium essay --perspective first-person
 hwai face:compile me --file interview.txt --kind thread --face-speaker "Sam"
-hwai face:import me --url "https://www.youtube.com/watch?v=VIDEO_ID" --medium lecture --perspective first-person   # a video, transcribed on the server
 ```
 
 `hwai face:compile` waits for the compile to finish. If it times out, it exits with an error that says the compile is still queued or running; check it with `hwai face:compile:status`. A face runs at most 3 compiles at once, and more wait their turn.
