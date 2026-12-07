@@ -404,3 +404,6 @@ Sign-up, keys, plans and cost are in `references/ACCOUNT.md`.
 | `references/STATES.md`     | the causal state in full: reading the tree, refinement, every `state:` command                 |
 | `references/FACES.md`      | distilling, compiling, finding, combining and sharing faces                                    |
 | `references/MODELS.md`     | the decoders you can name, the encoder's two speeds, and how to choose among them              |
+| `references/cookbook/me-dev.md` | building `@you~me-dev`, the user's developer face, from their sessions and instruction files, to make taste calls while they are away |
+| `references/cookbook/rapid-prototyping.md` | building from a loose goal while the user reacts, with the causal state as the living design |
+| `references/cookbook/nlsp.md` | autonomous circuits: choices, then a decision, then chat, each steered by a face; LangGraph wiring |
