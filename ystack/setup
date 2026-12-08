@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# ystack setup: copy the chosen ystack skills into an agent's skills folder.
+# Changes nothing outside the destination folder, and there only folders it made itself
+# (each carries a .ystack marker). It never installs hooks: see plugins/hud.
+set -e
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+ALL="ystack setup state refine choices decide cascade chat voice faces groups check why dispatch api hud"
+LEAN="ystack setup state choices decide check hud"
+
+usage() {
+  cat <<'USAGE'
+Usage: ./setup [options]
+
+  --host <name>      claude (default: ~/.claude/skills), codex (~/.codex/skills),
+                     agents (~/.agents/skills)
+  --dir <path>       Any other skills folder, such as <project>/.claude/skills
+  --pack lean|full   lean (default): ystack setup state choices decide check hud
+                     full: lean plus refine cascade chat voice faces groups why
+                     dispatch api
+  --only a,b         Install exactly these skills
+  --with a,b         Add these to the pack
+  --without a,b      Leave these out of the pack
+  --prefix <p>       Name prefix (default ystack-, so the state skill is ystack-state;
+                     the router is always ystack)
+  --no-prefix        Short names (state, check, ...). May collide with other skills
+  --status           List what is installed in the destination, and exit
+  --uninstall        Remove every skill this script installed there, and exit
+  -h, --help         This text
+
+Running it again with other options is how a skill is turned on or off: skills that are
+no longer chosen are removed, the rest are refreshed.
+USAGE
+}
+
+HOST=claude; DEST=""; PACK=lean; ONLY=""; WITH=""; WITHOUT=""; PREFIX="ystack-"; MODE=install
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --host) HOST="$2"; shift 2 ;;
+    --dir) DEST="$2"; shift 2 ;;
+    --pack) PACK="$2"; shift 2 ;;
+    --only) ONLY="$2"; shift 2 ;;
+    --with) WITH="$2"; shift 2 ;;
+    --without) WITHOUT="$2"; shift 2 ;;
+    --prefix) PREFIX="$2"; shift 2 ;;
+    --no-prefix) PREFIX=""; shift ;;
+    --status) MODE=status; shift ;;
+    --uninstall) MODE=uninstall; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "unknown option: $1"; usage; exit 2 ;;
+  esac
+done
+
+if [ -z "$DEST" ]; then
+  case "$HOST" in
+    claude) DEST="$HOME/.claude/skills" ;;
+    codex) DEST="$HOME/.codex/skills" ;;
+    agents) DEST="$HOME/.agents/skills" ;;
+    *) echo "unknown host: $HOST (claude, codex, agents, or use --dir)"; exit 2 ;;
+  esac
+fi
+
+src_of() {
+  if [ "$1" = hud ]; then echo "$ROOT/plugins/hud/skills/hud"; else echo "$ROOT/skills/$1"; fi
+}
+name_of() { if [ "$1" = ystack ]; then echo ystack; else echo "$PREFIX$1"; fi; }
+has() { case " $1 " in *" $2 "*) return 0 ;; *) return 1 ;; esac; }
+split() { echo "$1" | tr ',' ' '; }
+
+installed() {
+  [ -d "$DEST" ] || return 0
+  for m in "$DEST"/*/.ystack; do
+    [ -f "$m" ] || continue
+    echo "$(basename "$(dirname "$m")") $(cat "$m")"
+  done
+}
+
+if [ "$MODE" = status ]; then
+  echo "Destination: $DEST"
+  FOUND="$(installed)"
+  if [ -z "$FOUND" ]; then echo "  nothing installed by this script"; exit 0; fi
+  for s in $ALL; do
+    if echo "$FOUND" | grep -q " $s\$"; then
+      echo "  on   $s  ($(echo "$FOUND" | grep " $s\$" | cut -d' ' -f1))"
+    else
+      echo "  off  $s"
+    fi
+  done
+  exit 0
+fi
+
+if [ "$MODE" = uninstall ]; then
+  installed | while read -r dir skill; do rm -rf "${DEST:?}/$dir"; echo "removed $dir"; done
+  exit 0
+fi
+
+case "$PACK" in
+  lean) CHOSEN="$LEAN" ;;
+  full) CHOSEN="$ALL" ;;
+  *) echo "unknown pack: $PACK (lean or full)"; exit 2 ;;
+esac
+[ -n "$ONLY" ] && CHOSEN="$(split "$ONLY")"
+[ -n "$WITH" ] && CHOSEN="$CHOSEN $(split "$WITH")"
+FINAL=""
+for s in $CHOSEN; do
+  has "$ALL" "$s" || { echo "no such skill: $s (have: $ALL)"; exit 2; }
+  has "$(split "$WITHOUT")" "$s" && continue
+  has "$FINAL" "$s" || FINAL="$FINAL $s"
+done
+for s in $(split "$WITHOUT"); do
+  has "$ALL" "$s" || { echo "no such skill: $s (have: $ALL)"; exit 2; }
+done
+
+mkdir -p "$DEST"
+# Turn off what is no longer chosen (only folders this script made).
+installed | while read -r dir skill; do
+  if ! has "$FINAL" "$skill" || [ "$dir" != "$(name_of "$skill")" ]; then rm -rf "${DEST:?}/$dir"; echo "off  $skill  (removed $dir)"; fi
+done
+for s in $FINAL; do
+  src="$(src_of "$s")"; name="$(name_of "$s")"; out="$DEST/$name"
+  if [ -e "$out" ] && [ ! -f "$out/.ystack" ]; then
+    echo "skip $s: $out exists and was not made by this script (try another --prefix)"; continue
+  fi
+  rm -rf "$out"; mkdir -p "$out"
+  cp -R "$src"/. "$out"/
+  # The name in the frontmatter must match the folder name.
+  awk -v n="$name" 'BEGIN{d=0} /^---$/{d++} d==1 && /^name: /{print "name: " n; next} {print}' "$src/SKILL.md" > "$out/SKILL.md"
+  echo "$s" > "$out/.ystack"
+  echo "on   $s  ($out)"
+done
+echo
+echo "Start a new agent session to pick the change up."
+if has "$FINAL" hud; then
+  echo "The hud skill is installed, not its hooks. Hooks: Claude Code, the ystack-hud plugin; Codex, plugins/hud/codex.toml."
+fi

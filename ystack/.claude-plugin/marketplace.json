@@ -1,0 +1,9 @@
+{
+  "name": "ystack",
+  "description": "ystack, the why layer for AI: small skills for Headwaters causal states, faces and Maestro that work alone or together, and optional hooks that keep a causal state in view.",
+  "owner": {"name": "Headwaters Lab Inc."},
+  "plugins": [
+    {"name": "ystack", "source": "./", "description": "The skills: ystack, setup, state, refine, choices, decide, cascade, chat, voice, faces, groups, check, why, dispatch, api."},
+    {"name": "ystack-hud", "source": "./plugins/hud", "description": "The hud skill and the hooks that keep a causal state in view. They never block. Optional."}
+  ]
+}

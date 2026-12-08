@@ -1,0 +1,6 @@
+{
+  "name": "ystack-hud",
+  "version": "0.1.0",
+  "description": "The ystack hud: a skill and hooks that keep the directory's causal state in view. They never block.",
+  "author": {"name": "Headwaters Lab Inc."}
+}

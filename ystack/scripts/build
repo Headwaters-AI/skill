@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Writes shared/CONTRACT.md into every SKILL.md, between the ystack:contract markers.
+# Run after editing shared/CONTRACT.md. `scripts/build --check` changes nothing and exits 1 on drift.
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CHECK=0; [ "${1:-}" = "--check" ] && CHECK=1
+BAD=0
+for f in "$ROOT"/skills/*/SKILL.md "$ROOT"/plugins/hud/skills/*/SKILL.md; do
+  [ -f "$f" ] || continue
+  if ! grep -q '<!-- ystack:contract -->' "$f"; then echo "no contract markers: $f"; BAD=1; continue; fi
+  tmp="$(mktemp)"
+  awk -v c="$ROOT/shared/CONTRACT.md" '
+    /<!-- ystack:contract -->/ { while ((getline line < c) > 0) print line; close(c); skip=1; next }
+    /<!-- \/ystack:contract -->/ { skip=0; next }
+    !skip { print }
+  ' "$f" > "$tmp"
+  if cmp -s "$tmp" "$f"; then rm "$tmp"; continue; fi
+  if [ "$CHECK" = 1 ]; then echo "contract out of date: $f"; BAD=1; rm "$tmp"; else cat "$tmp" > "$f"; rm "$tmp"; echo "updated $f"; fi
+done
+exit $BAD
