@@ -21,8 +21,8 @@ If you can't reach the docs at all, say so and leave out version-dependent detai
 Errors return JSON with a `detail` you can show as it stands.
 
 - `422`: the request has the wrong shape, or a field it does not take. The message shows the right form.
-- `402`: the key is over its budget. Paid calls are refused; free state reads and writes still work. Raising the cap is `hwai key:edit <id> --budget <usd>`; adding credit does not lift it.
-- `409`: the face has nothing compiled yet, or is busy.
+- `402`: a paid call was refused; read `detail` for which. A new account with no credit gets it on every paid call: add credit. A key over its own budget gets it too, and there adding credit does not lift it: raise the cap with `hwai key:edit <id> --budget <usd>`. Free state reads and writes still work.
+- `409`: choices and decisions on a face with nothing compiled yet (chat still replies from the name and description only), or a face that is busy.
 - `429`: a limit was hit. The message says when it resets.
 - `503`: retry after `Retry-After`.
 - A long call may return `200` with an `error` body if it fails after it started. Treat that as a failure.

@@ -57,8 +57,8 @@ The hooks keep an agent aware of its causal state. None of them ever blocks the 
 | session start | prints the tree of the directory's state, or says there is none |
 | user message | prints the HUD, the state's three-line summary (`hwai state:hud`) |
 | after a tool call | prints the HUD after an `hwai state:` write, or every 15 tool calls |
-| stop | prints the state's last line |
-| subagent stop | prints the state's last line |
+| stop | prints nothing unless the user turns it on with `hwai state:hud --stop on` |
+| subagent stop | prints nothing unless the user turns it on with `hwai state:hud --stop on` |
 | session end | releases the session's claims (Claude Code only; in Codex, claims expire after 30 minutes) |
 
 `hwai state:hud off` silences the HUD in a directory, and `hwai state:hud auto` turns it back on.
