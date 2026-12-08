@@ -16,7 +16,7 @@ description: >
 ---
 # Headwaters
 
-Headwaters gives AI a way to work in **causal space**: the space of directional dependencies that explain why one state gives rise to another, and what it will lead to. Most AI tools work in the space of resemblance, finding what looks like what. Headwaters tools works in the space of cause, finding what produces what. That is what judgement, taste and discernment rest on.
+Headwaters gives AI a way to work in **causal space**: the space of directional dependencies that explain why one state gives rise to another, and what it will lead to. Most AI tools work in the space of resemblance, finding what looks like what. Headwaters tools work in the space of cause, finding what produces what. That is what judgement, taste and discernment rest on.
 
 Headwaters has three tools for working in causal space:
 
@@ -193,7 +193,7 @@ After each query, every open box falls into one of three groups:
 - **Something to wait for:** it awaits the environment or a running test.
 - **Something only the human knows:** it awaits their answer.
 
-Waiting on one branch never blocks work on the others. The work is done when the root is proved. Short of that, stop when every open box is waiting on something. Ask the human only for what only they can tell you.
+Waiting on one branch never blocks work on the others. "Proved" means what is written under the goal holds, not that enough has been written. Before treating a goal as done, check that it is marked complete (`refinement complete`) and that its conditions and its test are in. The work is done when the root is proved and that holds. Short of that, stop when every open box is waiting on something. Ask the human only for what only they can tell you.
 
 ### Choices, decisions and the record
 
@@ -253,7 +253,7 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 **Maestro is an upstream encoder for causal codes.** It takes a state and a face. Reading the state through the face's mask, it encodes the cause at work in the state as a **why code**, geometry in causal space. The why code then steers a downstream **decoder**, which gives the output its shape. The why code itself is never returned.
 
-Maestro is never used alone. It is always paired with one face and one decoder, and the three together make an **virtual model**, assembled on demand and named in one string.
+Maestro is never used alone. It is always paired with one face and one decoder, and the three together make a **virtual model**, assembled on demand and named in one string.
 
 That is what Maestro makes possible: bespoke virtual models, decomposed into parts you can swap, built in a call rather than trained. A face made today works with every decoder, and a decoder released tomorrow works with every face you have.
 
@@ -304,7 +304,7 @@ hwai maestro:chat    --face @owner~face --decoder <chat model> --message "<…>"
 
 Run `hwai <topic>:<command> --help` before using a flag you have not seen.
 
-**How long calls take,** roughly: state reads and writes about a second; choices 5 to 25 seconds; a decision 5 to 40 seconds; a chat reply from a small model under 10 seconds; refine half a minute to a few minutes a level, more with `-r`; a small compile with `--rush` about a minute.
+**How long calls take,** roughly: state reads and writes about a second; choices 5 to 25 seconds; a decision 10 to 25 seconds; a chat reply from a small model under 10 seconds; refine half a minute to a few minutes a level, more with `-r`; a small compile with `--rush` about a minute.
 
 **Write the state for a person.** Could a smart person, shown only this state and this question, answer quickly? If not, fix the state before the wording. Give what a person would look at (who said what, names rather than raw IDs), keep every part relevant, ask one judgement per question, and name options by what they are.
 
@@ -382,7 +382,7 @@ hwai face:compile home-cook --file interview.txt --kind thread --face-speaker "S
 - **Text only.** Sources are text files, PDF or Word documents. Audio and video are refused: compile a transcript instead.
 - **More sources sharpen a face,** and you can compile again at any time.
 - **Compiling** is billed per source token and takes a while. `--rush` starts it as soon as possible, at a higher rate charged only if it starts ahead of its scheduled start. A face runs at most three compiles at once; others wait their turn.
-- **Use a face** once something in it is compiled: `@you~home-cook:maestro-1/<decoder>`. A face with nothing compiled returns `409`.
+- **Use a face** once something in it is compiled: `@you~home-cook:maestro-1/<decoder>`. A face with nothing compiled returns `409` from choices and decisions; chat still replies, steered by the name and description only, so do not record that reply as the face's judgement.
 
 ### Share one
 

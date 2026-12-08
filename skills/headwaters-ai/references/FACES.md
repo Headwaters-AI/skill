@@ -41,7 +41,7 @@ hwai face:compile home-cook --file interview.txt --kind thread --face-speaker "S
 - **More sources sharpen a face,** and a face can be compiled again with new ones at any time. For a dispatcher or any face of lessons, add each new lesson document and compile again.
 - **Cost and time:** compiling is billed per source token and takes a while. `--rush` starts it as soon as possible, at a higher rate only if it starts before its scheduled start. A face runs at most 3 compiles at once; more wait their turn. Plans include a monthly compile allowance. `hwai face:compile --help` lists the status and pause commands.
 
-A face can be used as soon as something in it is compiled. A face with nothing compiled answers `409`.
+A face can be used as soon as something in it is compiled. A face with nothing compiled answers `409` on choices and decisions; chat still replies, steered by the name and description only, so do not take that reply as the face's judgement.
 
 ## Combining faces
 
