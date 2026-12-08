@@ -1,6 +1,6 @@
 # Cookbook: natural language signal processor
 
-An autonomous circuit of three parts, each steered by one face: choices is the demultiplexer (one situation in, the options out), a decision model is the multiplexer (the options in, one selected with a probability for each), and chat is the modulator (the decision in, words out). Full page, with a tested LangGraph example: https://docs.headwaters.ai/cookbook/nlsp
+An autonomous circuit of three parts, each steered by one face: choices is the demultiplexer (one state in, the options out), a decision model is the multiplexer (the options in, one selected with a probability for each), and chat is the modulator (the decision in, words out). Full page, with a tested LangGraph example: https://docs.headwaters.ai/cookbook/nlsp
 
 ## Wiring
 
