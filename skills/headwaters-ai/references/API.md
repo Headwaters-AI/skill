@@ -8,9 +8,9 @@ Use the HTTP API for any language, or `hwai` for scripts and probing. The chat e
 - OpenAPI spec: `https://api.headwaters.ai/openapi.json`. The API base is `https://api.headwaters.ai/v1`, and every call sends the key as `Authorization: Bearer <key>`.
 - Prices and limits: `GET /v1/rates`. Models: `GET /v1/models`.
 
-**States** are at `/v1/states`: create, read, close, and `PATCH /v1/states/{id}` to set a `name` (up to 128 characters) and `description` (up to 1024). `GET /v1/states` lists them, and `GET /v1/states?q=<words>` finds them by name or description. A state's tree is its items: `POST /v1/states/{state_id}/items` adds one or a batch, `PATCH` and `DELETE /v1/states/{state_id}/items/{key}` change one premise, and `GET .../items` reads it (`format=context` is the state written for a model). `GET .../history` is every write in order. Chat, choices and decisions never read a state: send its text as the situation.
+**States** are at `/v1/states`: create, read, close, and `PATCH /v1/states/{id}` to set a `name` (up to 128 characters) and `description` (up to 1024). `GET /v1/states` lists them, and `GET /v1/states?q=<words>` finds them by name or description. A state's tree is its items: `POST /v1/states/{state_id}/items` adds one or a batch, `PATCH` and `DELETE /v1/states/{state_id}/items/{key}` change one premise, and `GET .../items` reads it (`format=context` is the state written for a model). `GET .../history` is every write in order. Chat, choices and decisions never read a state: send its text as the state.
 
-**`POST /v1/choices`** takes `model` (`@owner~face:maestro-1/choices`), the situation as text in `state`, the question in `instructions` (leave it out and the face proposes the question it would ask), and an optional `max_choices`. It returns one or more options; a face may propose only one. Send no other fields: `question`, for one, is refused with `422`.
+**`POST /v1/choices`** takes `model` (`@owner~face:maestro-1/choices`), the state as text in `state`, the question in `instructions` (leave it out and the face proposes the question it would ask), and an optional `max_choices`. It returns one or more options; a face may propose only one. Send no other fields: `question`, for one, is refused with `422`.
 
 **A decision with a face** takes at most 10 questions per request; split more across requests.
 

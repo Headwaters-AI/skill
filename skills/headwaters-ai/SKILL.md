@@ -24,6 +24,14 @@ Headwaters has three tools for working in causal space:
 - **Faces** are masks on causal space: a bias on cause and effect, the source of a coherent taste and judgement.
 - **Maestro** is the encoder that brings them together: it reads a state through a face into causal `why code` and uses them to steer various models used as decoders: choices, decisions, chat.
 
+## Handing a state to Maestro
+
+A **state** is the text content you ask a virtual model to consider. It can be the same context you give a typical chat or decision model: messages, tool calls, structured prompts, retrieved document chunks, and so on.
+
+It goes in `state` on `/v1/choices` and `/v1/systemone`, and in `input` on `/v1/decisions` (OpenAI's field name, the only exception). A virtual model never reads a causal state itself: send its text (`hwai state:get --context`, or `GET /v1/states/{id}/items?format=context`) as the state.
+
+Inside a causal state, `state:choices`, `state:decide` and `state:refine` read the state, send it, and write the options and decisions back into the tree for you. Outside one, hand Maestro the state yourself: query the state for what the call needs and send that, in any format including JSON (`maestro:choices` and `maestro:decide` take `--state` or `--state-file`). `hwai state:get --context` (or `GET /v1/states/{state_id}/items?format=context`) is the state written for a model, ready to send as `--state`; add a key, `--up` or `--depth` for one branch.
+
 **In practice** (details in each section below):
 
 - **Ask before you act for good.** Ask the user first, every time, before `face:publish` (every account can then use the face), `face:delete`, `state:close`, `key:revoke` (anything using the key stops working), `account:topup`, `account:activate` or `account:plan` (these charge the card).
@@ -241,17 +249,13 @@ Keep lessons honest. A lesson should come from a run you have actually read, not
 
 `hwai state:hud` prints a three-line summary of the state: the goal, how much of it is proved, the next step, and what waits on whom. The hooks show it to you on each user message and, during long runs, after a state write or every 15 tool calls. `hwai state:hud off` turns it off, and `--goal "<key>"` pins which goal it follows. Drill in with `hwai state:get "<key>"`. If no HUD appears, the hooks are not installed (`references/SETUP.md`). In Claude Code, offer the user the plugin, which brings them: `claude plugin marketplace add Headwaters-AI/skill`, then `claude plugin install headwaters-ai@headwaters-skill`. Until then, or in an agent without hooks, run `hwai state:hud` yourself at the start of each turn.
 
-### Handing a state to Maestro
-
-Maestro never reads a state itself: it takes the situation as text. Inside a causal state, `state:choices`, `state:decide` and `state:refine` read the state, send it, and write the options and decisions back into the tree for you. Outside one, hand Maestro the situation yourself: query the state for what the call needs and send that, in any format including JSON (`maestro:choices` and `maestro:decide` take `--state` or `--state-file`). `hwai state:get --context` (or `GET /v1/states/{state_id}/items?format=context`) is the state written for a model, ready to send as `--state`; add a key, `--up` or `--depth` for one branch.
-
 ## Maestro
 
-**Maestro is an upstream encoder for causal codes.** It takes a state and a face. Reading the state through the face's mask, it encodes the cause at work in the situation as a **why code**, geometry in causal space. The why code then steers a downstream **decoder**, which gives the output its shape. The why code itself is never returned.
+**Maestro is an upstream encoder for causal codes.** It takes a state and a face. Reading the state through the face's mask, it encodes the cause at work in the state as a **why code**, geometry in causal space. The why code then steers a downstream **decoder**, which gives the output its shape. The why code itself is never returned.
 
-Maestro is never used alone. It is always paired with one face and one decoder, and the three together make an **inference model**, assembled on demand and named in one string.
+Maestro is never used alone. It is always paired with one face and one decoder, and the three together make an **virtual model**, assembled on demand and named in one string.
 
-That is what Maestro makes possible: bespoke inference models, decomposed into parts you can swap, built in a call rather than trained. A face made today works with every decoder, and a decoder released tomorrow works with every face you have.
+That is what Maestro makes possible: bespoke virtual models, decomposed into parts you can swap, built in a call rather than trained. A face made today works with every decoder, and a decoder released tomorrow works with every face you have.
 
 In the CLI, `maestro:choices` and `maestro:decide` take the state as `--state` or `--state-file`, and `maestro:chat` as `--message`, `--file` and `--system`.
 
@@ -291,10 +295,10 @@ The choices decoder is native to Headwaters. Decision and chat decoders include 
 ### Use
 
 ```bash
-hwai maestro:choices --face @owner~face --state "<the situation>" [--question "<the choice you face>"]
-hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<which option?>" --option "<name>" --option "<name>"
-hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<a yes-or-no question?>"
-hwai maestro:decide  --face @owner~face --state "<the situation>" --question "<how much?>" --level "<lowest>" --level "<middle>" --level "<highest>"
+hwai maestro:choices --face @owner~face --state "<the state>" [--question "<the choice you face>"]
+hwai maestro:decide  --face @owner~face --state "<the state>" --question "<which option?>" --option "<name>" --option "<name>"
+hwai maestro:decide  --face @owner~face --state "<the state>" --question "<a yes-or-no question?>"
+hwai maestro:decide  --face @owner~face --state "<the state>" --question "<how much?>" --level "<lowest>" --level "<middle>" --level "<highest>"
 hwai maestro:chat    --face @owner~face --decoder <chat model> --message "<…>" [--thread <name>]
 ```
 
@@ -312,7 +316,7 @@ Run `hwai <topic>:<command> --help` before using a flag you have not seen.
 
 ### Choices on its own
 
-You do not need a causal state, or a decision after it, to use choices. A single call is a quick sounding board whenever the space of possible next moves is wide open, which is most of real work: there is no list of legal moves, only what you know so far. Choices reads the situation and returns the few options worth considering, each with a reason, so you search a short list instead of everything.
+You do not need a causal state, or a decision after it, to use choices. A single call is a quick sounding board whenever the space of possible next moves is wide open, which is most of real work: there is no list of legal moves, only what you know so far. Choices reads the state and returns the few options worth considering, each with a reason, so you search a short list instead of everything.
 
 ```bash
 hwai maestro:choices --face @owner~face --state "<what you know so far>" --question "<the fork you are at>"
@@ -325,9 +329,9 @@ Good moments for one: before you start digging (which lead to follow first), whe
 
 ```bash
 for f in @owner~auditor @owner~growth @owner~designer; do
-  hwai maestro:choices --face "$f" --state "<the situation>" --question "<the fork>"
+  hwai maestro:choices --face "$f" --state "<the state>" --question "<the fork>"
 done
-hwai maestro:decide --face @owner~<whose judgement should settle it> --state "<the situation>" \
+hwai maestro:decide --face @owner~<whose judgement should settle it> --state "<the state>" \
   --question "<the fork>" --option "<pooled option>" --option "<pooled option>" --option "<pooled option>"
 ```
 

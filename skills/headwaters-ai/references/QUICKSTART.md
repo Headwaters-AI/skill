@@ -168,7 +168,7 @@ hwai maestro:choices --face @USERNAME~me --state "A startup offers me a lead rol
 hwai maestro:choices --face @USERNAME~me --state "A startup offers me a lead role at a lower salary."   # the question it would ask
 ```
 
-The options come strongest first, in the face's own terms. For a situation longer than 3,000 tokens, or one your agent keeps building, use a causal state (`STATES.md`).
+The options come strongest first, in the face's own terms. For a state longer than 3,000 tokens, or one your agent keeps building, use a causal state (`STATES.md`).
 
 ## 7. Keep the state in view
 
