@@ -11,7 +11,7 @@ The work follows Peirce's cycle, with refinement before it:
 3. Weigh them, to know which to try first (induction).
 4. Verify with tests that are true or false of the finished work (deduction).
 
-Step 1 is yours. You write the children with `state:add --and` (all are needed) or `--or` (one is enough), then check the split with a decide query from a face (the skill's Refining a goal): "If X and Y were both true, would Z necessarily be true?". Go on at p 0.9 or above; below that ask a second face, and if they disagree or are unsure, treat it as a gap and add the missing condition or a test. The answer is a smell test, never evidence. `state:choices` helps with step 2 and `state:decide` with step 3.
+Step 1 is yours. You write the children with `state:add --and` (all are needed) or `--or` (one is enough). To find what a split leaves out, ask a face through chat on a strong chat decoder to name any condition still needed (the skill's Refining a goal). It always names something, so treat the reply as candidates and add one only when the goal's own wording requires it. Decide does not check a split. `state:choices` helps with step 2 and `state:decide` with step 3.
 
 The state also tells you where you are. Your commands, and hooks that run in the background, show you the tree with its checkboxes and a last line naming what still stands between you and a proved goal: what to refine, what to run, and where to wait. Waiting is how a branch pauses: on the human's answer, a test that is running, or something outside that has to change. The other branches go on.
 
@@ -57,7 +57,7 @@ This is the dinner from Start light in `SKILL.md`, after the test failed on the 
 
 ## Faces and builders
 
-A face is an expert the state consults: it proposes the candidates of a choice, and steers the decisions that check a split and weigh candidates. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
+A face is an expert the state consults: it proposes the candidates of a choice, and steers the decisions that weigh candidates, and in chat names what a split may leave out. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
 
 A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every claim its agent holds (`state:claim --release --agent <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
@@ -81,7 +81,7 @@ hwai state:delete "<key>"                      removes it and its edges; the his
 hwai state:claim "<key>" <who> | --release [--agent <who>]   claims a branch, or releases it (--agent: every claim that agent holds)
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
-hwai maestro:decide --face @owner~alias --causal-state <id> --keys "<key>" --question "<yes or no>"   the decide check: p of yes, written to the log (hwai 0.1.0 or later)
+hwai maestro:chat --face @owner~alias --decoder <a strong chat model> --causal-state <id> --keys "<key>" -m "Name any condition still needed for <goal>, given <parts>"   candidates for what a split leaves out (it always names some)
 hwai state:hud [on|off|auto] [--goal "<key>"]     the three-line summary the hooks show
 hwai state:close                                 ends the state for good: no more writes, and it can no longer be read (ask the user first)
 hwai face:list --for "<task>"                    the faces that fit a task, best first

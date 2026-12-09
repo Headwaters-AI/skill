@@ -42,16 +42,9 @@ hwai state:decide "<the premise>" --face @owner~alias
 
 The ranking is written on each candidate, naming the decision it came from. `hwai state:get` then shows the candidates highest first and names the next to try.
 
-## The decide check
+## Not a completeness check
 
-Needs `hwai` 0.1.0 or later. After you split a goal (the **refine** skill), ask a face that fits the branch a yes or no about the split. For an AND of X and Y under Z:
-
-```bash
-hwai maestro:decide --face @owner~alias --causal-state <fs_...> --keys "<Z>" \
-  --question 'If "<X>" and "<Y>" were both true, would "<Z>" necessarily be true?'
-```
-
-Each answer is written to the state's log. Go on only at p 0.9 or above; a pass lets you go on and does not show the split is sufficient. Below 0.9, ask a second face. If the two disagree, or both are unsure, treat it as a gap: add the missing condition or a test. "Is X needed?" checks for padding. It is a smell test, never evidence.
+Decide is for quick picks and ranking. It does not show that a split is complete: asked whether a goal's parts make it true, it passed incomplete splits at 87% to 99%. To find what a split leaves out, the **refine** skill asks a face through chat.
 
 **Ranking routes.** Under an OR, ask which candidate settles the goal on its own and is most likely to work. A ranking says what to try first. It never rules a route out.
 

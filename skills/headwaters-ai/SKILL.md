@@ -37,7 +37,7 @@ Inside a causal state, `state:choices` and `state:decide` read the state, send i
 - **Ask before you act for good.** Ask the user first, every time, before `face:publish` (every account can then use the face), `face:delete`, `state:close`, `key:revoke` (anything using the key stops working), `account:topup`, `account:activate` or `account:plan` (these charge the card).
 - **Use a causal state** when the user set two or more conditions, when you will choose between options that matter to them, or when something only they can settle. Skip it for one-step work.
 - **At a fork, ask `choices`.** When the next moves are not obvious and nothing lists them, choices narrows that open space to the few that are viable, strongest first, as a face sees them: one or more, and a face may propose only one. One call, a fraction of a cent, in about 5 to 25 seconds. When the options are already known, a decision ranks them; when they are not, choices finds them. Use it before you commit to a path: what to try next, how to read an ambiguous request, what to ask the user. Leave out `--question` and the face proposes the question it would ask.
-- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. For choices, even a weakly fitting face gives one view worth having: use it, and say how well it fits. To check how you split a goal (see [Refining a goal](#refining-a-goal)), make or pick a face that fits well instead: a weak one judges the split along the wrong lines. A close ranking means the choice is the user's.
+- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. For choices, even a weakly fitting face gives one view worth having: use it, and say how well it fits. To look for what a split leaves out (see [Refining a goal](#refining-a-goal)), make or pick a face that fits well instead: a weak one reads the goal along the wrong lines. A close ranking means the choice is the user's.
 - **Farm out simple work, and keep what you learn.** When a task has many small pieces, ask `@head~dispatcher` which model each should go to and send them with `maestro:chat --decoder`, keeping the hard parts for yourself. When a model's work needs fixing, or does better than expected, write it down as a lesson and compile it into your own dispatcher, so the next dispatch knows.
 - **Run `--help`** before a flag you have not used.
 
@@ -161,7 +161,7 @@ Probabilities rank OR candidates so you know what to try first. They never estab
 
 A premise with children stays open until its refinement is complete, even when every child is proved. Changing a goal's value sets its refinement back to incomplete.
 
-Mark `--refinement complete` only when you judge the children are enough, with the decide check as one input (see [Refining a goal](#refining-a-goal)).
+Mark `--refinement complete` only when you judge the children are enough (see [Refining a goal](#refining-a-goal)).
 
 ### Discerning
 
@@ -175,23 +175,29 @@ Discerning is the process of completely refining a goal and then verifying a nec
 
 **Refining a goal is your job.** No command does it for you. Split a goal only when you cannot settle it in one step. Write the fewest sub-goals that together prove it, usually 2 to 5, each a claim that is true or false, narrower than its parent, with one check that would settle it. Use AND (`--and "<parent>"`) when all are needed, OR (`--or "<parent>"`) when one is enough. A candidate under an OR must be enough on its own.
 
-**Check the split with a decide query.** Pick the face whose method fits the branch (`hwai face:list --for "<the branch>"`). For an AND of X and Y under Z, ask the face a yes-or-no question about Z: "If X and Y were both true, would Z necessarily be true?". A live run, on the dinner from Start light before its time and place were added:
+**Look for what the split leaves out.** Ask a face whose method fits the branch (`hwai face:list --for "<the branch>"`), through chat on a strong chat decoder of your choice, to name what is still needed. A live run, on a split with a known gap (the test used `claude-sonnet-5-5`):
 
 ```bash
-hwai maestro:decide --face @seed~operations-manager --causal-state <fs_...> --keys "the dinner is planned" \
-  --question 'If "the menu" and "the guests" were both true, would "the dinner is planned" necessarily be true?'
+hwai maestro:chat --face @seed~program-manager --decoder claude-sonnet-5-5 --causal-state <fs_...> \
+  --keys "the wedding can take place on the day" \
+  -m 'Goal: "the wedding can take place on the day". Plan: it is achieved when "the venue is booked" and "the guests are invited" are both true. Name any condition that is still needed for the goal, or say "nothing missing". One line each.'
 ```
 
+The reply:
+
 ```
-Asking @seed~operations-manager. Decision model: jev-latest. This usually takes 10 to 20 seconds, sometimes a minute or more.
-answer: yes 97.0%
-  yes   97.0%  ###################
-  no     3.0%  #
-Read from fs_...: 7 premises, 0 log items, 506 tokens.
-Written to its log: dec_...
+Still missing, as I read the goal:
+
+- The marriage license or legal paperwork is in place for that date.
+- An officiant is confirmed for that date.
+- Both partners are available on the day.
+- The venue booking is for that specific date and time, not just "booked".
+- Essential vendors (catering, etc.) are confirmed, if the wedding can't happen without them.
 ```
 
-Each answer is written to the state's log, and each call is billed like any decision. Go on only at p 0.9 or above. A pass lets you go on. It does not show the split is sufficient: this one passed with no time or place for the dinner yet, so read the goal and the user's words for what the children leave out as well. Below 0.9, ask a second face the same question. If the two disagree, or both are unsure, treat it as a gap: add the missing condition or a test. To check for padding, ask "Is X needed?". A decide answer is a smell test, never evidence: only a test with evidence verifies a premise. Mark the goal complete (`state:edit "<goal>" --complete`) when you judge the children are enough; the check is one input.
+**The face will always find something.** In a test of eight splits it named the real gap in 7 of the 8 replies on splits with one, and it also named "missing" conditions for every split that was already complete, never once saying "nothing missing". So read the answer as candidates, not a verdict. Judge each one, and add it (as a condition or a test) only when the goal's own wording requires it; otherwise leave it. That keeps invented gaps from turning into endless sub-conditions. The reply is written to the state's log, and the call is billed like any chat.
+
+**Decide and choices do not check a split.** A yes-or-no decide query asking whether the parts make the goal true passed incomplete splits at 87% to 99%. Use decide for quick picks and for ranking routes, never to show a split is complete. Choices, asked what a plan leaves out, proposes actions: it is a proposer, not a checker. Only a test with evidence verifies a premise. Mark the goal complete (`state:edit "<goal>" --complete`) when you judge the children are enough.
 
 **Ranking routes.** Under an OR, `state:decide "<key>" --face @owner~face` ranks the candidates by how likely each is to work. To ask it yourself, give `maestro:decide` an `--option` per route and ask which one settles the goal on its own and is most likely to work. A ranking says what to try first. It never rules a route out.
 
@@ -381,7 +387,7 @@ hwai face:list --for "<…>" --public                        # including publish
 hwai face:list --public --search "<words>" --sort usage    # most-used published faces that match
 ```
 
-Fit scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. If the best fit is near the unrelated range, make a face before you check a split with it. Each branch of a causal state has its own task, so its best face can differ from the root's.
+Fit scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. If the best fit is near the unrelated range, make a face before you ask it what a split leaves out. Each branch of a causal state has its own task, so its best face can differ from the root's.
 
 ### Make one
 

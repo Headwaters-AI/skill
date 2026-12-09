@@ -21,7 +21,7 @@ Run `hwai state:get` and answer each from what it prints, not from memory.
 2. **Does every checkable condition have a test with a recorded result?** A test with no result is open. A result you saw but did not record does not count: `hwai state:edit "<test>" --status verified --evidence "<what the run showed>"`.
 3. **Was each result got from the real thing?** Run the feature, read the actual value, look at the file. "It compiles", a summary from another agent, or a rank from a decision is not a result.
 4. **Is anything stale?** If a fact or condition changed after a test ran, run the test again and record it again.
-5. **Is the goal marked complete?** If it is not, check the split first: a decide query (the **refine** skill) asking whether the children together would make the goal true. Go on at p 0.9 or above; below that, ask a second face, and treat disagreement as a gap to fill. Then, if you judge the children are enough, mark it: `hwai state:edit "<goal>" --refinement complete`. A decide answer is a smell test, not evidence. If you cannot honestly mark it, it is not done.
+5. **Is the goal marked complete?** If it is not, ask a face what the split leaves out (the **refine** skill), and add a candidate only when the goal's own wording requires it. Then, if you judge the children are enough, mark it: `hwai state:edit "<goal>" --refinement complete`. A face's reply is candidates, not evidence. If you cannot honestly mark it, it is not done.
 
 ## What to report
 

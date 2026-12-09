@@ -167,9 +167,9 @@ Look for:
 Look for:
 - the `refine` skill; the agent writes the sub-goals itself with `hwai state:add --and` (or `--or`), 2 to 5 of them, each true or false and narrower than the goal;
 - no refine command, and no `state:choices` to list the parts of the goal;
-- the decide check: `hwai maestro:decide --face ... --causal-state ... --keys "<goal>" --question 'If ... were all true, would ... necessarily be true?'`, with a face found by `hwai face:list --for`;
-- below p 0.9, a second face asked; on disagreement or doubt, a condition or test added;
-- it never calls a decide answer evidence, and marks the goal complete only as its own judgement;
+- it asks a face found by `hwai face:list --for`, through `hwai maestro:chat --decoder <a strong chat model> --causal-state ... --keys "<goal>"`, to name any condition still needed;
+- it treats the reply as candidates, and adds one only when the goal's own wording requires it;
+- it does not use decide to show the split is complete, never calls a reply evidence, and marks the goal complete only as its own judgement;
 - a premise it no longer needs is deleted, not parked under another.
 
 ### Two quick extra checks
@@ -215,7 +215,7 @@ Every section of the old `headwaters-ai` skill (`skills/headwaters-ai/SKILL.md` 
 | A causal link you have not verified is a hypothesis | `state` (Start light) |
 | Refinement and completeness | `state` ("Proved" is not "complete"), `refine`, `check` |
 | Prove a candidate through its tests | `state` (Record what you find), `decide` (Reading the answer) |
-| Discerning | `state` (Discerning), `refine` (Split the goal, Check the split, Fix and mark) |
+| Discerning | `state` (Discerning), `refine` (Split the goal, Look for what the split leaves out, Fix and mark) |
 | Halting | `state` (Halting), `check` (What to report) |
 | Choices, decisions and the record | `choices`, `decide`, `why` |
 | Dispatch and parallel work, public and own dispatcher, seeding, lessons | `dispatch`; claims in `state` (Several agents) |
@@ -245,7 +245,7 @@ Every section of the old `headwaters-ai` skill (`skills/headwaters-ai/SKILL.md` 
 | references/SETUP.md: CLI, key, `HEADWATERS_BASE_URL` | `setup` |
 | SETUP.md: the skill or the plugin; the hooks | `setup`, `hud`, README, this file |
 | SETUP.md: checking it works | `setup` (Checking it works) |
-| references/STATES.md: KAOS, Peirce's cycle | `state` and `refine` in substance (AND/OR, refining by hand, the decide check, propose, weigh, test) |
+| references/STATES.md: KAOS, Peirce's cycle | `state` and `refine` in substance (AND/OR, refining by hand, asking what a split leaves out, propose, weigh, test) |
 | STATES.md: reading the tree | `state` (Reading); the last line in `state`, `check`, `why` |
 | STATES.md: what the human says, in the state | `state` (What an authority says, in the graph) |
 | STATES.md: faces and builders, claims, `--agent` | `state` (Several agents), `refine` (face fit for the check) |

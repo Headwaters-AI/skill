@@ -23,7 +23,7 @@ This skill only routes. Each skill below is small, works alone, and can be turne
 |---|---|
 | `hwai` is missing, a call answers 401 or 402, sign-in, keys, plans, cost | **setup** |
 | The work has two or more conditions, a choice that matters, or something only an authority can settle | **state** |
-| You have a goal and do not know what it depends on: split it yourself, then check the split | **refine** |
+| You have a goal and do not know what it depends on: split it yourself, then ask a face what it leaves out | **refine** |
 | You are at a fork and the options are not listed anywhere | **choices** |
 | The options are known and you need them ranked, or a yes or no, or a grade | **decide** |
 | Chaining choices into a decision into chat; picking a decoder; model strings | **cascade** |
@@ -42,7 +42,7 @@ A skill that is not installed is simply not there: say which one is missing and 
 ## The usual path
 
 1. **state**: write the goal, each condition an authority set, and a test for each condition you can check.
-2. **refine** (split it yourself, check the split with a decide query) only where you do not know what a goal depends on. **choices** at a fork. **decide** to rank.
+2. **refine** (split it yourself, ask a face what it leaves out) only where you do not know what a goal depends on. **choices** at a fork. **decide** to rank.
 3. Do the work. Record each test result in the causal state as you get it.
 4. **check** before you say it is done.
 

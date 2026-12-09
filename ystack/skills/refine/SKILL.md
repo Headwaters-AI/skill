@@ -1,10 +1,10 @@
 ---
 name: refine
 description: >
-  Break a goal into sub-goals yourself and check the split with a decide query. Use when a goal
+  Break a goal into sub-goals yourself and ask a face what the split leaves out. Use when a goal
   is written but you do not yet know its conditions, when asked to plan, scope or break down work
   that matters, or when `hwai state:get` says a goal is not refined. Writing the sub-goals is
-  free; each decide check is one short paid call.
+  free; each chat to a face is one paid call.
 ---
 # Refine
 
@@ -24,36 +24,39 @@ hwai state:add "<sub-goal>" "<what it is>" --and "<goal>"     # all are needed
 hwai state:add "<route>" "<what it is>" --or "<goal>"         # one is enough
 ```
 
-## Check the split with a decide query
+## Look for what the split leaves out
 
-Needs `hwai` 0.1.0 or later. Pick the face whose method fits the branch: `hwai face:list --for "<the branch, in plain words>"` ranks yours, and `--public` adds published ones. For an AND of X and Y under Z, ask it a yes or no: "If X and Y were both true, would Z necessarily be true?". A live run, on a dinner whose time and place were not yet written:
+Needs `hwai` 0.1.0 or later. Pick the face whose method fits the branch: `hwai face:list --for "<the branch, in plain words>"` ranks yours, and `--public` adds published ones. Ask it, through chat on a strong chat decoder of your choice, to name what is still needed. A live run on a split with a known gap (the test used `claude-sonnet-5-5`):
 
 ```bash
-hwai maestro:decide --face @seed~operations-manager --causal-state <fs_...> --keys "the dinner is planned" \
-  --question 'If "the menu" and "the guests" were both true, would "the dinner is planned" necessarily be true?'
+hwai maestro:chat --face @seed~program-manager --decoder claude-sonnet-5-5 --causal-state <fs_...> \
+  --keys "the wedding can take place on the day" \
+  -m 'Goal: "the wedding can take place on the day". Plan: it is achieved when "the venue is booked" and "the guests are invited" are both true. Name any condition that is still needed for the goal, or say "nothing missing". One line each.'
 ```
 
+The reply:
+
 ```
-Asking @seed~operations-manager. Decision model: jev-latest. This usually takes 10 to 20 seconds, sometimes a minute or more.
-answer: yes 97.0%
-  yes   97.0%  ###################
-  no     3.0%  #
-Read from fs_...: 7 premises, 0 log items, 506 tokens.
-Written to its log: dec_...
+Still missing, as I read the goal:
+
+- The marriage license or legal paperwork is in place for that date.
+- An officiant is confirmed for that date.
+- Both partners are available on the day.
+- The venue booking is for that specific date and time, not just "booked".
+- Essential vendors (catering, etc.) are confirmed, if the wedding can't happen without them.
 ```
 
-- Each answer is written to the state's log.
-- Go on only at p 0.9 or above. A pass lets you go on. It does not show the split is sufficient: this one passed with no time or place for the dinner, so read the goal and the authority's words for what the children leave out as well.
-- Below 0.9, ask a second face the same question. If the two disagree, or both are unsure, treat it as a gap: add the missing condition or a test.
-- To check for padding, ask "Is X needed?".
-- A decide answer is a smell test, never evidence. Only a test with evidence verifies a premise.
+- **The face will always find something.** In a test of eight splits it named the real gap in 7 of the 8 replies on splits with one, and also named "missing" conditions for every split that was already complete. Read the reply as candidates, not a verdict.
+- Judge each candidate. Add it (as a condition or a test) only when the goal's own wording requires it; otherwise leave it. That keeps invented gaps from turning into endless sub-conditions.
+- Decide does not check a split: asked whether the parts make the goal true, it passed incomplete splits at 87% to 99%. Choices does not either: asked what a plan leaves out, it proposes actions.
+- Only a test with evidence verifies a premise. Each reply is written to the state's log.
 - Each branch has its own task, so its best face can differ from the root's.
 
 ## Fix and mark
 
 - Where a split is wrong, fix it: `hwai state:edit "<key>" --op and` or `--op or` when "all of these" and "one of these" are mixed up; `hwai state:edit "<key>" --and "<parent>"` moves a premise, keeping what is under it; a generic key gets renamed: `hwai state:edit "<key>" --key "<new key>"`.
 - A premise you no longer need: delete it (`hwai state:delete "<key>"`). The log keeps it. Do not park it under another premise.
-- Mark the goal complete when you judge the children are enough; the check is one input: `hwai state:edit "<goal>" --complete`. Changing a goal's value sets it back to incomplete.
+- Mark the goal complete when you judge the children are enough: `hwai state:edit "<goal>" --complete`. Changing a goal's value sets it back to incomplete.
 
 **Next:** **choices** for candidates under an OR premise; **decide** to rank them; **state** to record test results; **check** before you report.
 
