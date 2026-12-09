@@ -195,7 +195,7 @@ So that you, and the next session, see where the work stands without having to r
 ## Causal state (Headwaters)
 This project keeps a causal state for long work (`.headwaters/state`).
 - At the start of a session, run `hwai state:get` and pick up from its last line.
-- For work with several steps, tradeoffs, or goals the user gave you, add the goal and refine it before you start. Skip it for one-step tasks.
+- For work with several steps, tradeoffs, or goals the user gave you, add the goal and refine it into sub-goals yourself before you start. Skip it for one-step tasks.
 - When something happens (an answer, a test run, a new instruction), record it with `hwai state:add` or `hwai state:edit`.
 <!-- headwaters:end -->
 ```

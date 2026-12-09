@@ -21,7 +21,7 @@ Run `hwai state:get` and answer each from what it prints, not from memory.
 2. **Does every checkable condition have a test with a recorded result?** A test with no result is open. A result you saw but did not record does not count: `hwai state:edit "<test>" --status verified --evidence "<what the run showed>"`.
 3. **Was each result got from the real thing?** Run the feature, read the actual value, look at the file. "It compiles", a summary from another agent, or a rank from a decision is not a result.
 4. **Is anything stale?** If a fact or condition changed after a test ran, run the test again and record it again.
-5. **Is the goal marked complete?** If you have checked 1 to 4 and it is not, mark it: `hwai state:edit "<goal>" --refinement complete`. If you cannot honestly mark it, it is not done.
+5. **Is the goal marked complete?** If it is not, check the split first: a decide query (the **refine** skill) asking whether the children together would make the goal true. Go on at p 0.9 or above; below that, ask a second face, and treat disagreement as a gap to fill. Then, if you judge the children are enough, mark it: `hwai state:edit "<goal>" --refinement complete`. A decide answer is a smell test, not evidence. If you cannot honestly mark it, it is not done.
 
 ## What to report
 
@@ -53,6 +53,6 @@ Never report "done" from a reading you did not make in this turn.
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->

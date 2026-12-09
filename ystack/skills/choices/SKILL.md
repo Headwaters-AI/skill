@@ -11,6 +11,10 @@ description: >
 
 Choices narrows an open space to the few options a point of view finds viable, strongest first, each a short name and a sentence. A face may propose only one: that is an answer, not a failure. Leave the question out and the face proposes the question it would ask.
 
+**Where it shines.** Choices is a cheap, fast brainstorm of competing approaches, for hairy problems with no single right answer: the options that trade off against each other, on a Pareto frontier. It can be used in other ways, and with no question it gives the question a face would ask first. It is not for listing the parts a goal needs: that is refining, and it is yours (the **refine** skill).
+
+**Who does what.** You manage the causal state: you plan, refine, record evidence and keep it honest. The server keeps status honest, from the formula and the tests. A face gives a point of view, decide gives a quick, cheap decision, and choices gives the question a face would raise, or the question and its options.
+
 **Reads:** what you send, or inside a causal state the premise and what it reads.
 **Writes:** nothing on its own; inside a causal state, the candidates under the premise and a choices item in the history.
 
@@ -67,6 +71,6 @@ The candidates are written under the premise as OR candidates. The face sees the
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->

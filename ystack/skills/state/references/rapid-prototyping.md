@@ -5,7 +5,7 @@ An authority (the person you build for) sets one loose goal. You build fast, and
 ## Loop
 
 1. Add the goal with their words: `hwai state:add "<goal>" "<what they want>" --role goal --said "<their words>"`.
-2. Build the smallest version that runs and show it. Use the **refine** skill for the first sub-goals only if you do not know them.
+2. Build the smallest version that runs and show it. Write the first sub-goals yourself (the **refine** skill) only if you do not know them.
 3. File each comment with their words (`--said`), where it belongs:
    - a small fix: a new premise under the part it touches (`--and "<part>"`);
    - a new idea: a sub-goal, or an alternative (`--or "<the choice>"`);

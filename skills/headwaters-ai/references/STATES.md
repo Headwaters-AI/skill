@@ -11,7 +11,7 @@ The work follows Peirce's cycle, with refinement before it:
 3. Weigh them, to know which to try first (induction).
 4. Verify with tests that are true or false of the finished work (deduction).
 
-`hwai state:refine` does steps 1 to 3 for you. It decides whether a premise needs splitting into conditions, pinning to one meaning, a single test, or the human's answer, then proposes and judges the children with tested prompts. That leaves you free to do what only you can: write the tests, and the code that passes them.
+Step 1 is yours. You write the children with `state:add --and` (all are needed) or `--or` (one is enough), then check the split with a decide query from a face (the skill's Refining a goal): "If X and Y were both true, would Z necessarily be true?". Go on at p 0.9 or above; below that ask a second face, and if they disagree or are unsure, treat it as a gap and add the missing condition or a test. The answer is a smell test, never evidence. `state:choices` helps with step 2 and `state:decide` with step 3.
 
 The state also tells you where you are. Your commands, and hooks that run in the background, show you the tree with its checkboxes and a last line naming what still stands between you and a proved goal: what to refine, what to run, and where to wait. Waiting is how a branch pauses: on the human's answer, a test that is running, or something outside that has to change. The other branches go on.
 
@@ -51,13 +51,13 @@ This is the dinner from Start light in `SKILL.md`, after the test failed on the 
 - Their answer to a box that waits on them fills it: `state:edit "<key>" --value "<the answer>" --await none --said "<their words>"`. Filled with their words, it is their fact.
 - An explanation, a part of an answer or a metaphor is linked to the box it is about: `state:edit "<key>" --said "<their words>"`. It changes nothing else.
 - A question about progress is answered from the tree; reading it writes nothing.
-- A change to the task itself is a new value on its goal (`state:edit "<the goal's key>" --value "<new value>" --said "<their words>"`). Its refinement becomes incomplete, and the next `state:refine` checks its children against the new value. A new name is `state:edit "<key>" --key "<new key>"`; everything that named it follows.
+- A change to the task itself is a new value on its goal (`state:edit "<the goal's key>" --value "<new value>" --said "<their words>"`). Its refinement becomes incomplete: check its children against the new value, and mark it complete again when they are enough. A new name is `state:edit "<key>" --key "<new key>"`; everything that named it follows.
 - A candidate they turn down: `state:edit "<candidate>" --status invalidated --said "<their words>"`.
-- Candidates you add by hand with `--or`: once they are all in, mark the parent `state:edit "<parent>" --refinement complete`. `state:choices` and `state:refine` do this for you; without it, the last line asks for the test to pass on every candidate.
+- Candidates you add by hand with `--or`: once they are all in, mark the parent `state:edit "<parent>" --refinement complete`. `state:choices` does this for you; without it, the last line asks for the test to pass on every candidate.
 
 ## Faces and builders
 
-A face is an expert the state consults: it proposes the children of a premise and the candidates of a choice, and steers the decisions that judge and weigh them. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
+A face is an expert the state consults: it proposes the candidates of a choice, and steers the decisions that check a split and weigh candidates. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
 
 A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every claim its agent holds (`state:claim --release --agent <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
@@ -79,9 +79,9 @@ hwai state:edit "<key>"                        changes only what it is given; re
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the history keeps it
 hwai state:claim "<key>" <who> | --release [--agent <who>]   claims a branch, or releases it (--agent: every claim that agent holds)
-hwai state:refine "<key>" --face @owner~alias [-r [--depth N|all]]   refines it: conditions, candidates ranked, one test, or a question for the human; -r goes on down its branches, breadth first (3 levels by default), billing every level, and its last line gives the calls, the dollars and the branches waiting
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
+hwai maestro:decide --face @owner~alias --causal-state <id> --keys "<key>" --question "<yes or no>"   the decide check: p of yes, written to the log (hwai 0.1.0 or later)
 hwai state:hud [on|off|auto] [--goal "<key>"]     the three-line summary the hooks show
 hwai state:close                                 ends the state for good: no more writes, and it can no longer be read (ask the user first)
 hwai face:list --for "<task>"                    the faces that fit a task, best first

@@ -18,7 +18,7 @@ A causal state is an **event log**: every write, appended in time order, never r
 | `context` | you | what the premise was written from, by reference: log items by id (a message, a tool result, an option, a choices record, a decision), an authority's words (`said`), or a note |
 | `status` | the server | `open`, `verified`, `refuted` |
 | `author`, `claimed_by`, times | the server | who wrote the reading in force, who holds a claim, when |
-| `complete` | you or refine | whether what is under it is enough. It never affects status |
+| `complete` | you | whether what is under it is enough. It never affects status |
 
 There are no numbers and no outline positions: a premise is always named by its key.
 
