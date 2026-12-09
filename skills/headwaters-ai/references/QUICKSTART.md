@@ -44,8 +44,8 @@ with `hwai state:hud --stop on` (`--stop off` turns it off again). Some harnesse
 as an alert ("Stop says: ..."): tell the user it is a summary of the state, not an error.
 
 **The skill alone** works in any agent and costs nothing until it is used. Without hooks, run
-`hwai state:hud` yourself at the start of each turn. In Codex, the hooks come from
-`hooks/codex.toml` instead (`SETUP.md`).
+`hwai state:hud` yourself at the start of each turn. In Codex, the plugin brings the hooks too;
+the user trusts them once with `/hooks` (`SETUP.md`).
 
 **Ask**, in your own words, for example: *"Headwaters comes as a plugin, the skill plus hooks
 that keep the task's causal state in view (about 260 tokens per session), or as the skill alone.
@@ -59,7 +59,7 @@ Then install what they chose:
 claude plugin marketplace add Headwaters-AI/skill
 claude plugin install headwaters-ai@headwaters-skill
 
-# the plugin (Codex): the skill; its hooks come from hooks/codex.toml (SETUP.md)
+# the plugin (Codex): the skill and the hooks; then trust the hooks with /hooks in Codex
 codex plugin marketplace add Headwaters-AI/skill
 codex plugin add headwaters-ai@headwaters-skill
 
@@ -174,7 +174,7 @@ The options come strongest first, in the face's own terms. For a state longer th
 
 So that you, and the next session, see where the work stands without having to remember to look:
 
-1. **The hooks.** If the user chose the plugin in step 0, they are in. If they chose the skill alone in Claude Code, offer the plugin once more only if they ask how to keep the state in view. In Codex, add `hooks/codex.toml` to `~/.codex/config.toml` (see `SETUP.md`).
+1. **The hooks.** If the user chose the plugin in step 0, they are in. If they chose the skill alone in Claude Code, offer the plugin once more only if they ask how to keep the state in view. In Codex, the plugin brings them once the user trusts them with `/hooks` (see `SETUP.md`).
 2. **Offer the status line** (Claude Code only; a plugin cannot set it). It shows the HUD in one line at the bottom of the terminal, for the user: it costs no tokens, since you never see it. With the user's OK, add this to `~/.claude/settings.json` (or a project's `.claude/settings.json`), merging with what is there:
 
 ```json
