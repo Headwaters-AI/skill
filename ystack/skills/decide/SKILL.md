@@ -44,7 +44,7 @@ The ranking is written on each candidate, naming the decision it came from. `hwa
 
 ## Not a completeness check
 
-Decide is for quick picks and ranking. It does not show that a split is complete: asked whether a goal's parts make it true, it passed incomplete splits at 87% to 99%. To find what a split leaves out, the **refine** skill asks a face through chat.
+Decide is for quick picks and ranking. It does not show that a split is complete: in our tests it passed incomplete splits with high confidence. To find what a split leaves out, the **refine** skill asks a face through chat.
 
 **Ranking routes.** Under an OR, ask which candidate settles the goal on its own and is most likely to work. A ranking says what to try first. It never rules a route out.
 

@@ -46,9 +46,9 @@ Still missing, as I read the goal:
 - Essential vendors (catering, etc.) are confirmed, if the wedding can't happen without them.
 ```
 
-- **The face will always find something.** In a test of eight splits it named the real gap in 7 of the 8 replies on splits with one, and also named "missing" conditions for every split that was already complete. Read the reply as candidates, not a verdict.
+- **The face will always find something.** In our tests it found real gaps but also named gaps in splits that were complete, and never said nothing was missing. Read the reply as candidates, not a verdict.
 - Judge each candidate. Add it (as a condition or a test) only when the goal's own wording requires it; otherwise leave it. That keeps invented gaps from turning into endless sub-conditions.
-- Decide does not check a split: asked whether the parts make the goal true, it passed incomplete splits at 87% to 99%. Choices does not either: asked what a plan leaves out, it proposes actions.
+- Decide does not check a split: in our tests it passed incomplete splits with high confidence. Choices does not either: asked what a plan leaves out, it proposes actions.
 - Only a test with evidence verifies a premise. Each reply is written to the state's log.
 - Each branch has its own task, so its best face can differ from the root's.
 
