@@ -32,14 +32,14 @@ It goes in `state` on `/v1/choices` and `/v1/systemone`, and in `input` on `/v1/
 
 **A model can read a causal state** (CLI 0.1.0 or later). Name it with `--causal-state <id>` and say which parts to send: `--graph` (every premise), `--log` (the log, newest first, as much as fits), `--keys "<key>"` (those premises and what relates to them), `--query "<text>"` (the closest premises by meaning) or `--synopsis` (each goal and what can be worked on now), at least one. Over HTTP it is `causal_state: {id, graph, log, query, keys, synopsis}` on choices, decisions, System One and the three chat routes; `id` alone is a `422`. The model reads the parts beside its own input, and what the call produces (the options, each decision, the chat turn) is written into the state's log. `hwai state:get --keys "<key>" --input` shows the exact text a model would read.
 
-Inside a causal state, `state:choices`, `state:decide` and `state:refine` do this for you, and also write the candidates and their ranking into the tree. Outside one, send the state as `--state` or `--state-file`, in any format including JSON. When the graph parts you ask for do not fit beside your own input, the call is a `413` and costs nothing: ask for `--keys` or a `--query` instead of `--graph`.
+Inside a causal state, `state:choices` and `state:decide` do this for you, and also write the candidates and their ranking into the tree. Outside one, send the state as `--state` or `--state-file`, in any format including JSON. When the graph parts you ask for do not fit beside your own input, the call is a `413` and costs nothing: ask for `--keys` or a `--query` instead of `--graph`.
 
 **In practice** (details in each section below):
 
 - **Ask before you act for good.** Ask the user first, every time, before `face:publish` (every account can then use the face), `face:delete`, `state:close`, `key:revoke` (anything using the key stops working), `account:topup`, `account:activate` or `account:plan` (these charge the card).
 - **Use a causal state** when the user set two or more conditions, when you will choose between options that matter to them, or when something only they can settle. Skip it for one-step work.
 - **At a fork, ask `choices`.** When the next moves are not obvious and nothing lists them, choices narrows that open space to the few that are viable, strongest first, as a face sees them: one or more, and a face may propose only one. One call, a fraction of a cent, in about 5 to 25 seconds. When the options are already known, a decision ranks them; when they are not, choices finds them. Use it before you commit to a path: what to try next, how to read an ambiguous request, what to ask the user. Leave out `--question` and the face proposes the question it would ask.
-- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. For choices, even a weakly fitting face gives one view worth having: use it, and say how well it fits. To refine a state, make or pick a face that fits well instead: a weak one splits a goal along the wrong lines. A close ranking means the choice is the user's.
+- **For a judgement call,** find a face with `hwai face:list --for "<the judgement>"`, ask `choices` for the options, then a decision to rank them. For choices, even a weakly fitting face gives one view worth having: use it, and say how well it fits. To check how you split a goal (see [Refining a goal](#refining-a-goal)), make or pick a face that fits well instead: a weak one judges the split along the wrong lines. A close ranking means the choice is the user's.
 - **Farm out simple work, and keep what you learn.** When a task has many small pieces, ask `@head~dispatcher` which model each should go to and send them with `maestro:chat --decoder`, keeping the hard parts for yourself. When a model's work needs fixing, or does better than expected, write it down as a lesson and compile it into your own dispatcher, so the next dispatch knows.
 - **Run `--help`** before a flag you have not used.
 
@@ -56,7 +56,7 @@ state ─▶ [ face ▸ Maestro ] ─why code ─▶ decoder ─▶ choices · d
 | --------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`face`](#face)       | mask                     | `face:create`, `face:list`, `face:compile`, `face:publish`, `face:share`, `face:edit`, `face:delete`                                                               |
 | [`maestro`](#maestro) | inference                | `maestro:choices`, `maestro:decide`, `maestro:chat`                                                                                                                               |
-| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:refine`, `state:choices`, `state:decide`, `state:items`, `state:list`, `state:rename`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
+| [`state`](#state)     | memory                   | `state:create`, `state:use`, `state:get`, `state:hud`, `state:add`, `state:edit`, `state:delete`, `state:claim`, `state:choices`, `state:decide`, `state:items`, `state:list`, `state:rename`, `state:close` (ends the state for good: it takes no more writes and can no longer be read) |
 | `group`               | faces that work together | `group:create`, `group:add`, `group:remove`, `group:members`, `group:list`, `group:get`, `group:edit`, `group:delete`                                                             |
 | [`account`](#account) | sign-in, plan and credit | `account:register`, `account:login`, `account:whoami`, `account:balance`, `account:topup`, `account:usage`, `account:subscription`, `account:activate`, `account:plan`, `account:connect`, `account:show` |
 | [`key`](#key)         | API keys                 | `key:create`, `key:list`, `key:edit`, `key:revoke`                                                                                                                                |
@@ -93,7 +93,7 @@ Reading and writing it is free, and its output is short. A state expires 30 days
 
 A one-step task with a single right answer does not need one.
 
-**Start light.** A state costs nothing to build by hand, and it is fast: add the goal, then **the conditions before the facts**, one premise per condition the user set, and a test for each condition you can check. A goal whose only child is a stated fact reads "Proved." at once, so write what is still open first. Refine (paid, and slower) only where you do not yet know what the goal needs. Weigh options with `state:choices --rank` so the ranking is kept in the state.
+**Start light.** A state costs nothing to build by hand, and it is fast: add the goal, then **the conditions before the facts**, one premise per condition the user set, and a test for each condition you can check. A goal whose only child is a stated fact reads "Proved." at once, so write what is still open first. Split a goal further only where you cannot settle it in one step (see [Refining a goal](#refining-a-goal)). Weigh options with `state:choices --rank` so the ranking is kept in the state.
 
 Give each state a `name` and a `description` so you can find it again: `hwai state:create --name "<name>" --description "<what it is for>"`, or `hwai state:rename` later (`""` clears one). `hwai state:list --search <words>` finds a state by its name or description.
 
@@ -102,46 +102,48 @@ hwai state:create --use
 hwai state:add "the dinner is planned" "A dinner for six on Friday" --kind goal --said "<their words>"
 hwai state:add "the menu" "Starter, main and dessert everyone can eat" --and "the dinner is planned"
 hwai state:add "the guests" "Six; one vegan, one with a nut allergy" --kind fact --and "the dinner is planned" --said "<their words>"
-hwai state:choices "the menu" --face @owner~home-cook --question "Which menu?" --rank   # candidates under "the menu", ranked
+hwai state:choices "the menu" --face @seed~operations-manager --question "Which menu?" --rank   # candidates under "the menu", ranked
 hwai state:get
 ```
 
-`state:get` prints the tree. The candidates are the face's own and differ from run to run; this run, under a face that fits the task poorly, proposed one menu and two to-do items:
+`state:get` prints the tree. The candidates are the face's own and differ from run to run; this live run, under a face that fits the task poorly, proposed four ways to set a menu:
 
 ```
-[ ] 1 the dinner is planned (not refined)  AND
-[ ]   1.1 the menu  OR
-[ ]     1.1.1 Vegan, nut-free three courses (p 0.58, next to try)
-[ ]     1.1.2 Check Friday's calendar before committing (p 0.35)
-[ ]     1.1.3 Confirm the menu with the host first (p 0.07)
-[x]   1.2 the guests (axiom)
+[ ] the dinner is planned (not refined)  AND
+[ ]   the menu  OR
+[ ]     Fixed three-course menu (p 0.66, next to try)
+[ ]     Simple dietary-safe menu (p 0.25)
+[ ]     Pre-order from a short set (p 0.08)
+[ ]     Tasting-style limited menu (p 0.01)
+[x]   the guests (fact)
 
-Open. Next to try: 1.1.1 (p 0.58). Proved when 1.1.1 is refined or tested.
+Open. Next to try: [[Fixed three-course menu]] (p 0.66). Verified when [[Fixed three-course menu]] is verified.
 ```
 
-Read what comes back. Delete what is not an option, rename what is too generic or holds a comma (a key with a comma must be quoted inside `--reads`), then put a test under the candidate it checks, reading what it checks, and record the result:
+Read what comes back. Delete what you will not try (the log keeps it), rename what is too generic or holds a comma (a key with a comma must be quoted inside `--reads`), then put a test under the candidate it checks, reading what it checks, and record the result:
 
 ```bash
-hwai state:delete "Check Friday's calendar before committing"
-hwai state:delete "Confirm the menu with the host first"
-hwai state:edit "Vegan, nut-free three courses" --key "the vegan nut-free menu"
+hwai state:delete "Tasting-style limited menu"
+hwai state:edit "Fixed three-course menu" --key "the three-course menu"
 hwai state:add "every dish is vegan and nut-free" "true if no dish has animal products or nuts" \
-  --kind test --and "the vegan nut-free menu" --reads "the vegan nut-free menu,the guests"
+  --kind test --and "the three-course menu" --reads "the three-course menu,the guests"
 hwai state:edit "every dish is vegan and nut-free" --status verified --context "<what you checked>"
 hwai state:get
 ```
 
 ```
-[x] 1 the dinner is planned (refinement incomplete)  AND
-[x]   1.1 the menu  OR
-[x]     1.1.1 the vegan nut-free menu (p 0.58, not refined)  AND
-[x]       1.1.1.1 test: every dish is vegan and nut-free
-[x]   1.2 the guests (axiom)
+[x] the dinner is planned (not refined)  AND
+[x]   the menu  OR
+[x]     the three-course menu (p 0.66, not refined)  AND
+[x]       test: every dish is vegan and nut-free
+[ ]     Simple dietary-safe menu (p 0.25)
+[ ]     Pre-order from a short set (p 0.08)
+[x]   the guests (fact)
 
-Proved.
+Verified.
 ```
 
-"Proved." here is not "done": `(refinement incomplete)` on the goal (`(not refined)` on a goal never marked either way) says no one has checked that the menu and the guests are all a dinner needs. Once you have (a time, a place?), add what is missing, then mark it: `hwai state:edit "the dinner is planned" --complete`.
+"Verified." here is not "done": `(not refined)` on the goal says no one has judged that the menu and the guests are all a dinner needs. Check the split (see [Refining a goal](#refining-a-goal)), add what is missing (a time, a place?), then mark it: `hwai state:edit "the dinner is planned" --complete`.
 
 A face may propose a single candidate. `--rank` then stops with exit code 1 and charges nothing for the ranking: the candidate is written, and one candidate needs no ranking, so test it as it is.
 
@@ -173,41 +175,53 @@ Keep the state honest and current as information arrives, tasks are assigned, te
 
 A premise's status follows from what it needs: an AND is verified when all of its parts are, an OR when any one is, and either is refuted when that can no longer happen. A goal or condition with nothing under it is open. A fact is verified by being written. A test is what its last result says (`--status verified` or `--status refuted`, with `--context` saying what the run showed), and open again when something it reads changes. An authority's verdict outranks the rest: `--status` on a premise that is not a test is their verdict and needs `--said`; without it, `refuted` is refused and `verified` does not count.
 
-**Proved is not complete.** "Proved" says that what is written under a goal holds. It never says that enough is written: a goal whose only child is a stated fact reads proved. `complete` is the separate claim that the children are sufficient. `state:refine` sets it when its gap check finds nothing missing; set it yourself with `--complete` only when you have checked, and `state:get` then says it was marked by hand. A goal's new `--value` sets it back to not complete. **A goal is done when it is proved and complete,** and the outline shows `(not refined)` or `(refinement incomplete)` until it is complete.
+**Proved is not complete.** "Proved" says that what is written under a goal holds. It never says that enough is written: a goal whose only child is a stated fact reads proved. `complete` is the separate claim that the children are sufficient, and only you set it: `--complete` when you judge the children are enough, with the decide check as one input (see [Refining a goal](#refining-a-goal)). A goal's new `--value` sets it back to not complete. **A goal is done when it is proved and complete,** and the outline shows `(not refined)` or `(refinement incomplete)` until it is complete.
 
 Probabilities rank OR candidates so you know what to try first. They never establish truth. Only a passing test or an authority's confirmation does. A failing test refutes the candidate it sits under, and the next one becomes the one to try.
 
 **Prove a candidate through its tests, not by editing it.** Choosing a candidate does not prove it, and neither does its rank. Put a test under it (`--and "<candidate>"`) that reads it, run the test, and record the result on the test. Setting a candidate's own status to `verified` skips the check the state exists to make, and without an authority's `--said` it does not count.
 
-Let `hwai state:refine` judge completeness where you can (`-r` refines a whole branch, billing every level).
-
 ### Discerning
 
 Discerning is the process of completely refining a goal and then verifying a necessary and sufficient set of its leaves. Use it for tasks with no one right answer (such as tradeoffs), for cornerstones of larger tasks, and wherever proof matters. Skip it for rote or trivial work.
 
-**What goes in the goal.** The goal holds what the user wants and the conditions they set. Leave out instructions about your own work, such as a budget for paid tools or where to save files: refine would read them as conditions of the task.
+**What goes in the goal.** The goal holds what the user wants and the conditions they set. Leave out instructions about your own work, such as a budget for paid tools or where to save files: a face reading the state would take them as conditions of the task.
 
 **Goals and conditions.** Give `--kind goal` only to what still needs breaking down. A condition you will check with a test (it fits in three hours, every dish is nut-free) is a `condition` under its parent, with a test under it that reads it. A goal with nothing under it stays open.
 
-**Read what refine adds.** It proposes conditions under a face; some will be off or repeated, and it can split along the wrong operator. Delete what does not belong and add what is missing before you build on it.
+### Refining a goal
+
+**Refining a goal is your job.** No command does it for you. Split a goal only when you cannot settle it in one step. Write the fewest sub-goals that together prove it, usually 2 to 5, each a claim that is true or false, narrower than its parent, with one check that would settle it. Use AND (`--and "<parent>"`) when all are needed, OR (`--or "<parent>"`) when one is enough. A candidate under an OR must be enough on its own.
+
+**Check the split with a decide query.** Pick the face whose method fits the branch (`hwai face:list --for "<the branch>"`). For an AND of X and Y under Z, ask the face a yes-or-no question about Z: "If X and Y were both true, would Z necessarily be true?". A live run, on the dinner from Start light before its time and place were added:
 
 ```bash
-hwai state:create --use                                  # a new state, used by every hwai call in this directory
-hwai state:add "the dinner is planned" "A dinner for six on Friday" --kind goal --said "<their words>"
-hwai state:refine "the dinner is planned" --face @owner~face   # one level: a few billed calls
-hwai state:get                                           # the tree, and what to do next
-hwai state:edit "<test>" --status verified --context "<what the run showed>"
+hwai maestro:decide --face @seed~operations-manager --causal-state <fs_...> --keys "the dinner is planned" \
+  --question 'If "the menu" and "the guests" were both true, would "the dinner is planned" necessarily be true?'
 ```
 
-`state:get` prints the tree in the same form as in Start light. Read it, then refine the branches that still need it, one at a time. `-r` goes on down every branch, three levels by default, and every level is billed.
+```
+Asking @seed~operations-manager. Decision model: jev-latest. This usually takes 10 to 20 seconds, sometimes a minute or more.
+answer: yes 97.0%
+  yes   97.0%  ###################
+  no     3.0%  #
+Read from fs_...: 7 premises, 0 log items, 506 tokens.
+Written to its log: dec_...
+```
 
-**The tree is yours.** Refine is only as good as what the state tells it, so check every split it writes against the task. Where it is wrong, fix it: `state:edit "<key>" --op and` (or `--op or`) switches all of a premise's children between sub-goals that are all needed and alternatives where one settles it; `state:edit "<key>" --and "<parent>"` (or `--or`) moves a premise under another parent, keeping its own children; `--needs` says exactly what a premise needs; `state:edit` and `state:delete` change or remove the rest.
+Each answer is written to the state's log, and each call is billed like any decision. Go on only at p 0.9 or above. A pass lets you go on. It does not show the split is sufficient: this one passed with no time or place for the dinner yet, so read the goal and the user's words for what the children leave out as well. Below 0.9, ask a second face the same question. If the two disagree, or both are unsure, treat it as a gap: add the missing condition or a test. To check for padding, ask "Is X needed?". A decide answer is a smell test, never evidence: only a test with evidence verifies a premise. Mark the goal complete (`state:edit "<goal>" --complete`) when you judge the children are enough; the check is one input.
+
+**Ranking routes.** Under an OR, `state:decide "<key>" --face @owner~face` ranks the candidates by how likely each is to work. To ask it yourself, give `maestro:decide` an `--option` per route and ask which one settles the goal on its own and is most likely to work. A ranking says what to try first. It never rules a route out.
+
+**The tree is yours.** Where a split is wrong, fix it: `state:edit "<key>" --op and` (or `--op or`) switches all of a premise's children between sub-goals that are all needed and alternatives where one settles it; `state:edit "<key>" --and "<parent>"` (or `--or`) moves a premise under another parent, keeping its own children; `--needs` says exactly what a premise needs; `state:edit` changes the rest.
+
+**A premise you no longer need:** delete it (`state:delete "<key>"`). The log keeps it. Do not park it under another premise.
 
 ### Halting
 
 After each query, every open box falls into one of three groups:
 
-- **Something you can settle now:** refine it, run its test, or weigh its candidates.
+- **Something you can settle now:** refine it yourself (add what it needs), run its test, or weigh its candidates.
 - **Something to wait for:** it awaits the environment or a running test.
 - **Something only the human knows:** it awaits their answer.
 
@@ -223,6 +237,10 @@ Waiting on one branch never blocks work on the others. "Proved" means what is wr
 - `hwai state:get --graph --at <log id>` reads the tree as it stood after that entry.
 
 Nothing restores the tree to an earlier point. Work from the current tree.
+
+**What choices is for.** Choices is a cheap, fast brainstorm of competing approaches. It shines on hairy problems with no single right answer, where the options trade off against each other: the ones that sit on a Pareto frontier. It can be used in other ways, and with no question it gives the question a face would ask first. It is not for listing the parts a goal needs: that is refining, and it is yours.
+
+**Who does what.** You manage the tree: you plan, refine, record evidence and keep it honest. The server keeps status honest, from the formula and the tests. A face gives a point of view, decide gives a quick, cheap decision, and choices gives the question a face would raise, or the question and its options.
 
 ### Dispatch and parallel work
 
@@ -323,7 +341,7 @@ hwai maestro:chat    --face @owner~face --decoder <chat model> --message "<…>"
 
 Run `hwai <topic>:<command> --help` before using a flag you have not seen.
 
-**How long calls take,** roughly: state reads and writes about a second; choices 5 to 25 seconds; a decision 10 to 25 seconds; a chat reply from a small model under 10 seconds; refine half a minute to a few minutes a level, more with `-r`; a small compile with `--rush` about a minute.
+**How long calls take,** roughly: state reads and writes about a second; choices 5 to 25 seconds; a decision 10 to 25 seconds; a chat reply from a small model under 10 seconds; a small compile with `--rush` about a minute.
 
 **Write the state for a person.** Could a smart person, shown only this state and this question, answer quickly? If not, fix the state before the wording. Give what a person would look at (who said what, names rather than raw IDs), keep every part relevant, ask one judgement per question, and name options by what they are.
 
@@ -382,7 +400,7 @@ hwai face:list --for "<…>" --public                        # including publish
 hwai face:list --public --search "<words>" --sort usage    # most-used published faces that match
 ```
 
-Fit scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. If the best fit is near the unrelated range, make a face before you refine with it. Each branch of a causal state has its own task, so its best face can differ from the root's.
+Fit scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. If the best fit is near the unrelated range, make a face before you check a split with it. Each branch of a causal state has its own task, so its best face can differ from the root's.
 
 ### Make one
 
