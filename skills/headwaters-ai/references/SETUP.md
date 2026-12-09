@@ -7,7 +7,7 @@ npm install -g @headwaters-ai/cli     # needs Node 20 or later; the command is h
 hwai --version
 ```
 
-The state commands and the hooks need `hwai` 0.0.8 or later. If `hwai --version` shows an older one, run `npm install -g @headwaters-ai/cli@latest`.
+The state commands and the hooks need `hwai` 0.0.8 or later, and the flags the skill now uses (`--kind`, `--needs`, `--reads`, `--context`, `--complete`, `--causal-state`, and the parts on `state:get`) need 0.1.0 or later. If `hwai --version` shows an older one, run `npm install -g @headwaters-ai/cli@latest`.
 
 ## A key
 
@@ -73,7 +73,7 @@ In an empty project directory:
 
 ```
 hwai state:create --use
-hwai state:add "it works" "The CLI reaches the API" --role goal
+hwai state:add "it works" "The CLI reaches the API" --kind goal
 hwai state:get
 ```
 

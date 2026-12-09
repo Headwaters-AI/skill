@@ -13,7 +13,7 @@ hwai account:subscription                          # the plan you are on (read o
 hwai account:activate --plan connect               # subscribe from Free (charges the card)
 hwai account:plan pro                              # switch a subscription (charges the difference)
 hwai key:create --name "my-key"                    # a key for programs and agents, used as HEADWATERS_API_KEY
-hwai key:create --name "app" --face home-cook      # limited to one face: it can use, read and delete only that face
+hwai key:create --name "app" --face home-cook      # limited to one face: it can use, read and delete only that face, and write its owner's states
 hwai key:list
 hwai key:edit <id> --budget 5                      # a cap on the key's credit spend, in USD
 hwai key:revoke <id>
