@@ -33,14 +33,16 @@ claude plugin marketplace add Headwaters-AI/skill
 claude plugin install headwaters-ai@headwaters-skill
 ```
 
-**Codex: install the plugin** the same way (the hooks still come from `hooks/codex.toml`, below):
+**Codex: install the plugin** the same way. It is the skill and the hooks too:
 
 ```
 codex plugin marketplace add Headwaters-AI/skill
 codex plugin add headwaters-ai@headwaters-skill
 ```
 
-**Any other agent: install the skill.**
+Then run `/hooks` in Codex to review and trust the plugin's hooks: Codex runs no plugin hook until you do, and asks again when an update changes them.
+
+**Any other agent: install the skill.** An agent that reads the open Agent Plugins format can also install the repo as a plugin; there it brings the skill, not the hooks.
 
 ```
 npx skills add headwaters-ai/skill
@@ -65,7 +67,7 @@ The hooks keep an agent aware of its causal state. None of them ever blocks the 
 
 **Claude Code:** the hooks come with the plugin (above). `npx skills add` does not install them.
 
-**Codex:** add the hooks from the skill repo's `hooks/codex.toml` to `~/.codex/config.toml`, pointing at where you cloned the repo, then approve them when Codex asks. Codex's sandbox needs network access for the CLI to reach the API: under `[sandbox_workspace_write]`, set `network_access = true`.
+**Codex:** the hooks come with the plugin (above), once you trust them with `/hooks`. Codex's sandbox needs network access for the CLI to reach the API: under `[sandbox_workspace_write]`, set `network_access = true`.
 
 ## Checking it works
 
