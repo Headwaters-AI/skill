@@ -244,7 +244,7 @@ Waiting on one branch never blocks work on the others. "Proved" means what is wr
 
 Nothing restores the tree to an earlier point. Work from the current tree.
 
-**What choices is for.** Choices is a cheap, fast brainstorm of competing approaches. It shines on hairy problems with no single right answer, where the options trade off against each other: the ones that sit on a Pareto frontier. It can be used in other ways, and with no question it gives the question a face would ask first. It is not for listing the parts a goal needs: that is refining, and it is yours.
+**What choices is for.** Choices is a cheap, fast brainstorm of competing approaches. It shines on hairy problems with no single right answer, where the options trade off against each other: the ones that sit on a Pareto frontier. It can be used in other ways, and with no question it gives the question a face would ask first. It is not for listing the parts a goal needs: that is refining, and it is yours. When an option's specifics must be correct (a named construction, theorem, product or figure), treat the option as a direction only and get the specifics from a face in chat on a strong chat decoder: choices is fast, and can attach confident but wrong names to a sound direction.
 
 **Who does what.** You manage the tree: you plan, refine, record evidence and keep it honest. The server keeps status honest, from the formula and the tests. A face gives a point of view, decide gives a quick, cheap decision, and choices gives the question a face would raise, or the question and its options.
 
