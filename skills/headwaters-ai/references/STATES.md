@@ -2,7 +2,7 @@
 
 Causal state lets you work under the direction of a human the way a mathematician works on a proof over time. The human gives you the problem, often in pieces. Maestro helps you assemble those pieces into a state: a probabilistic AND/OR tree that shows at once what you are trying to prove and how much of it is proved so far.
 
-The tree follows goal-oriented requirements engineering (KAOS). A goal is refined into sub-goals that must all hold (AND), or into alternatives of which one is enough (OR). A refinement is complete when its children together are sufficient, and minimal when none of them can be dropped. Every box in the tree is proved, refuted or open, and truth flows upward: an AND is proved when all its children are, and an OR when any one is.
+The tree follows goal-oriented requirements engineering (KAOS). A goal is refined into sub-goals that must all hold (AND), or into alternatives of which one is enough (OR). A refinement is complete when its children together are sufficient, and minimal when none of them can be dropped. Every box in the tree is proved, refuted or open, and truth flows upward: an AND is proved when all its children are, and an OR when any one is. Completeness is a separate flag, and it never changes a status: proved is not complete.
 
 The work follows Peirce's cycle, with refinement before it:
 
@@ -19,41 +19,46 @@ Every task becomes part of a proof in progress. Your job is to complete it, and 
 
 ## Reading the tree
 
-`hwai state:get` prints the tree, one box per line:
+The commands here need `hwai` 0.1.0 or later. `hwai state:get` prints the tree, one box per line. A dinner, after the first menu's test failed and the second passed (a live run):
 
 ```
-[ ] 1 the dinner is planned (not refined)  AND
+[x] 1 the dinner is planned (not refined)  AND
 [x]   1.1 the guests (axiom)
-[ ]   1.2 the menu  OR
-[-]     1.2.1 curry, quinoa salad, sorbet (p 0.71)
-[ ]     1.2.2 pie, garlic bread, brownies (p 0.21, next to try)
-[ ]   1.3 test: every dish is vegan and nut-free (failed on 1.2.1)
+[x]   1.2 the menu (not refined)  OR
+[-]     1.2.1 the curry menu (not refined)  AND
+[-]       1.2.1.1 test: each guest can eat each dish
+[x]     1.2.2 the pasta menu (not refined)  AND
+[x]       1.2.2.1 test: each guest can eat each pasta dish
 
-Open. Next to try: 1.2.2 (p 0.21). Proved when 1 is refined and 1.3 passes on 1.2.2.
+Proved.
 ```
 
-This is the dinner from Start light in `SKILL.md`, after the test failed on the first menu (its curry sauce had cashews).
-
-- `[x]` proved, `[ ]` open, `[-]` refuted. The operator is written once, on the parent: AND or OR.
+- `[x]` proved, `[ ]` open, `[-]` refuted. The operator is written once, on the parent: AND or OR. A parent whose needs mix them shows the expression on its line (`needs 1.1 AND 1.2 AND (2 OR 3)`).
 - The numbers belong to the view and change as the tree changes. Every command names a premise by its key, the text after the number.
-- A box the human stated is an axiom: true because they said it, and it is one only when it was added with `--said` carrying their words. Never add a box with `--origin human` and no `--said`. A box with children is proved only once its refinement is complete, and then by its children. A box you or a face wrote with no children is open until a test that reads it passes.
-- An OR's candidates are listed highest p first. p is how likely each one is, which says which to try first; it never rules one out. A candidate is refuted when a test run on it fails, or when the human turns it down, and the next one becomes the one to try.
-- A test is proved or refuted by its runs. A test that reads an OR records each run against the candidate it ran on.
+- A fact an authority stated is an axiom: verified because they said it, and it is one only when it was added with `--kind fact` and `--said` carrying their words. Never add a box with `--origin human` and no `--said`.
+- A box with children is proved by them: all of an AND, one of an OR. A goal or condition with nothing under it is open. A test is proved or refuted by its result, and sits under the premise it proves.
+- **Proved is not complete.** `(not refined)` or `(refinement incomplete)` says no one has checked that the children are all the box needs: "Proved." on such a goal is not done. Check it, add what is missing, then `state:edit "<goal>" --complete`.
+- An OR's candidates are listed highest p first. p is how likely each one is, which says which to try first; it never rules one out. A candidate is refuted when its test fails, or when an authority turns it down, and the next one becomes the one to try.
 - A box that waits says on what: `awaits human`, `awaits environment`, or the test it waits for. A claimed box names who holds it.
-- The last line is the whole state in one sentence: proved, refuted and why, or open, with the next candidate to try and the open boxes whose proof would prove the root. The work is done when the root is proved. Each open box on that line is either something the state can settle (refine it, run its test, weigh its candidates) or something only the human knows, and waiting on one branch leaves the others free to go on.
+- The last line is the whole state in one sentence: proved, refuted and why, or open, with the next candidate to try and the open boxes whose proof would prove the root. Each open box on that line is either something the state can settle (refine it, run its test, weigh its candidates) or something only the human knows, and waiting on one branch leaves the others free to go on.
 
-`state:get "<key>"` shows one box and its branch the same way, then every message linked to it in full: what the human said, notes, and the evidence of each run. `--query "<text>"` on either finds the boxes that best match by meaning. `--context` prints the same selection written for a model (each box with its role, status and what it says, then its messages): send that, not the outline, as the state to `maestro:choices` or `maestro:decide`.
+`state:get "<key>"` shows one box and its branch the same way, then every message linked to it in full. `--query "<text>"` finds the boxes that best match by meaning.
+
+**Reading by parts.** The parts a model call can read are read here too: `--graph` (every premise, with its kind, needs, status and context), `--log` (the log, newest first; `--limit`, `--after`, `--order asc`), `--keys "<key>"` (those premises and what relates to them), `--query "<text>"`, `--synopsis` (each goal, the facts, and what can be worked on now). `--at <log id>` reads them as they stood after that entry. `--input` prints the exact text a model would read for the parts named (`--chat` for the chat messages). To hand the state to a model, use `--causal-state <id>` with the same parts on `maestro:choices`, `maestro:decide` or `maestro:chat`, rather than pasting text.
+
+**What a write says.** Every write answers with what it changed, the value it replaced (`was:`) and what it reopened (`Reopened by this: ...`): run the tests among them again. A change to anything a test reads reopens the test.
 
 ## What the human says, in the state
 
-- A task is a goal: `state:add "<key>" "<value>" --role goal --said "<their words>"`. A condition they set on it (a budget, a deadline, a must) is a plain premise under it, `--and "<the task's key>"`, with a test that reads it (`--on`) when it can be checked. Give `--role goal` only to what still needs breaking down: a goal with no children stays open, however its tests turn out.
-- A fact they give (what they have, who is coming, what is true) is a box with no role, linked to their words with `--said`, placed under what needs it (`--and`) or read by what uses it (`--on`).
-- Their answer to a box that waits on them fills it: `state:edit "<key>" --value "<the answer>" --await none --said "<their words>"`. Filled with their words, it is their fact.
+The human who set the task is the authority here: their words are ground truth.
+
+- A task is a goal: `state:add "<key>" "<value>" --kind goal --said "<their words>"`. A condition they set on it (a budget, a deadline, a must) is a `condition` under it, `--and "<the task's key>"`, with a test under it (`--kind test --and "<the condition>" --reads "<the condition>"`) when it can be checked. Add the conditions before the facts: a goal whose only child is a fact reads proved at once.
+- A fact they give (what they have, who is coming, what is true) is `--kind fact`, linked to their words with `--said`, placed under what needs it (`--and`).
+- Their answer to a box that waits on them fills it: `state:edit "<key>" --value "<the answer>" --await none --said "<their words>"`. `--said msg_...` names a message of theirs already in the log.
 - An explanation, a part of an answer or a metaphor is linked to the box it is about: `state:edit "<key>" --said "<their words>"`. It changes nothing else.
 - A question about progress is answered from the tree; reading it writes nothing.
-- A change to the task itself is a new value on its goal (`state:edit "<the goal's key>" --value "<new value>" --said "<their words>"`). Its refinement becomes incomplete, and the next `state:refine` checks its children against the new value. A new name is `state:edit "<key>" --key "<new key>"`; everything that named it follows.
-- A candidate they turn down: `state:edit "<candidate>" --status invalidated --said "<their words>"`.
-- Candidates you add by hand with `--or`: once they are all in, mark the parent `state:edit "<parent>" --refinement complete`. `state:choices` and `state:refine` do this for you; without it, the last line asks for the test to pass on every candidate.
+- A change to the task itself is a new value on its goal (`state:edit "<the goal's key>" --value "<new value>" --said "<their words>"`). It is no longer complete, and the next `state:refine` checks its children against the new value. A new name is `state:edit "<key>" --key "<new key>"`; everything that named it follows.
+- A candidate they turn down: `state:edit "<candidate>" --status refuted --said "<their words>"`. Their verdict outranks what the box needs; without `--said`, an agent's `--status refuted` on anything but a test is refused.
 
 ## Faces and builders
 
@@ -61,7 +66,9 @@ A face is an expert the state consults: it proposes the children of a premise an
 
 A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every claim its agent holds (`state:claim --release --agent <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
-A test run is recorded on the test: `state:edit "<test>" --status verified|invalidated --tested "<candidate>" --evidence "<what the run showed>"`. `--tested` names the candidate the run was on, when the test reads an OR. A run that cannot happen yet is `--await environment`, or `--await "<the test it needs first>"`.
+A test result is recorded on the test: `state:edit "<test>" --status verified|refuted --context "<what the run showed, or the id of a log item>"`. The test proves the premise it sits under. A run that cannot happen yet is `--await environment`, or `--await "<the test it needs first>"`.
+
+A write carries its author (`--as <name>`, shown as `author` in `--graph`).
 
 ## Commands
 
@@ -69,15 +76,17 @@ A test run is recorded on the test: `state:edit "<test>" --status verified|inval
 hwai state:create --use                          a new state for this directory (.headwaters/state); it expires 30 days after it was last used
 hwai state:use <id>                              point this directory at a state
 hwai state:get [--query "<text>"] [--json|--problog|--dot]   the tree and its last line
+hwai state:get --graph|--log|--keys "<k>"|--query "<t>"|--synopsis [--at <id>] [--input [--chat]]   the parts a model reads
 hwai state:add "<key>" "<value>"               a new box; refused if the key exists
-    --role goal|test   --and "<parent>" | --or "<parent>"   --on "<a>,<b>"
-    --said "<their words>"   --await human|environment|<test key>   --origin   --status   --description   --as <who>
+    --kind goal|condition|fact|test   --needs '<expression>'   --and "<parent>" | --or "<parent>"
+    --reads "<a>,<b>" (a test)   --said "<their words>|msg_..."   --context "<id or text>"
+    --await human|environment|<test key>   --origin   --status   --description   --as <who>
 hwai state:edit "<key>"                        changes only what it is given; refused if the key does not exist
-    --value   --key "<new key>"   --status   --description   --await ...|none   --note "<text>"
-    --evidence "<text>"   --tested "<candidate>"   --on "<a>,<b>"   --said "<their words>"   --refinement complete|incomplete   --as <who>
+    --value   --key "<new key>"   --kind   --needs   --reads   --status verified|refuted|open
+    --said   --context   --description   --await ...|none   --note "<text>"   --complete|--no-complete   --as <who>
     --op and|or (all its children become sub-goals or alternatives)   --and|--or "<parent>" (moves it there)
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
-hwai state:delete "<key>"                      removes it and its edges; the history keeps it
+hwai state:delete "<key>"                      removes it and its edges; the log keeps it
 hwai state:claim "<key>" <who> | --release [--agent <who>]   claims a branch, or releases it (--agent: every claim that agent holds)
 hwai state:refine "<key>" --face @owner~alias [-r [--depth N|all]]   refines it: conditions, candidates ranked, one test, or a question for the human; -r goes on down its branches, breadth first (3 levels by default), billing every level, and its last line gives the calls, the dollars and the branches waiting
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
@@ -87,6 +96,8 @@ hwai state:close                                 ends the state for good: no mor
 hwai face:list --for "<task>"                    the faces that fit a task, best first
 ```
 
-**Naming and finding states.** A state takes a `name` (up to 128 characters) and a `description` (up to 1024) so it can be found again: `hwai state:create --name "Dinner party" --description "Planning a dinner for six on Friday"`, or later `hwai state:rename --name ... --description ...` (`""` clears one). `hwai state:list` lists your open states, newest first (`--limit`, `--after`, `--all`), and `hwai state:list --search "friday dinner"` finds the ones whose name or description holds every word (any case, up to 10 words, names first). In the API: `name` and `description` on `POST /v1/states` or `PATCH /v1/states/{id}`, and `GET /v1/states?q=...`. A key limited to some faces cannot list or rename states.
+The older flags still work: `--role`, `--on`, `--tested`, `--evidence`, `--refinement complete|incomplete`, and the older status words.
+
+**Naming and finding states.** A state takes a `name` (up to 128 characters) and a `description` (up to 1024) so it can be found again: `hwai state:create --name "Dinner party" --description "Planning a dinner for six on Friday"`, or later `hwai state:rename --name ... --description ...` (`""` clears one). `hwai state:list` lists your open states, newest first (`--limit`, `--after`, `--all`), and `hwai state:list --search "friday dinner"` finds the ones whose name or description holds every word (any case, up to 10 words, names first). In the API: `name` and `description` on `POST /v1/states` or `PATCH /v1/states/{id}`, and `GET /v1/states?q=...`. A key limited to some faces can create a state, write to it and name it in `--causal-state`, but cannot list, read, rename or close states (`403`).
 
 `hwai state --help` lists every state command, and `hwai state:<command> --help` every flag.

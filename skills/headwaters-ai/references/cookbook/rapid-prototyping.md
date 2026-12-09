@@ -4,7 +4,7 @@ The user sets one loose goal, you build fast, and they react to what they see, i
 
 ## Loop
 
-1. Add the goal: `hwai state:add "<goal>" "<their words>" --role goal --said "<their words>"`.
+1. Add the goal: `hwai state:add "<goal>" "<their words>" --kind goal --said "<their words>"`.
 2. Sketch and build the smallest version that runs (`state:refine` for the first sub-goals), then show it.
 3. File each comment with the user's words (`--said`):
    - a small fix: a new premise under the part it touches (`--and "<part>"`);

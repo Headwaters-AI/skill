@@ -12,5 +12,5 @@ An autonomous circuit of three parts, each steered by one face: choices is the d
 
 - Fan out to several faces and compare their selections; automate only where they agree.
 - Gate on the decision's probability; route low ones to a person.
-- Feed back through a causal state: write each decision back as an item and read `GET /v1/states/{state_id}/items?format=context` for the next pass.
+- Feed back through a causal state: name it in `causal_state` on each HTTP call, with the parts to read, and each call's output is written into it for the next pass (the SDKs do not send `causal_state` yet).
 - Any stage takes text and returns text or numbers, so it can be swapped without touching the rest.
