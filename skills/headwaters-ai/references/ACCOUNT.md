@@ -34,4 +34,4 @@ Every account has a face of its own, aliased **`me`**. Compile the user's own wr
 
 **Plans.** Free pays as you go, with no monthly fee. Connect and Pro add monthly allowances for compiling and for Maestro. Eligible chat models run on a linked ChatGPT plan (`hwai account:connect openai`).
 
-**Cost.** Choices, decisions and chat are billed per token the encoder processes, plus the decoder's own price for decisions and chat. Compiling is billed per source token. Building and reading a causal state is free; refining it runs billed choices and decisions. For current prices, plans and limits, use `GET /v1/rates` and `GET /v1/models`.
+**Cost.** Choices, decisions and chat are billed per token the encoder processes, plus the decoder's own price for decisions and chat. Compiling is billed per source token. Building, refining and reading a causal state is free; asking a face (choices, decisions) is billed. For current prices, plans and limits, use `GET /v1/rates` and `GET /v1/models`.
