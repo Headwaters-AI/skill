@@ -23,7 +23,7 @@ This skill only routes. Each skill below is small, works alone, and can be turne
 |---|---|
 | `hwai` is missing, a call answers 401 or 402, sign-in, keys, plans, cost | **setup** |
 | The work has two or more conditions, a choice that matters, or something only an authority can settle | **state** |
-| You have a goal and do not know what it depends on | **refine** |
+| You have a goal and do not know what it depends on: split it yourself, then ask a face what it leaves out | **refine** |
 | You are at a fork and the options are not listed anywhere | **choices** |
 | The options are known and you need them ranked, or a yes or no, or a grade | **decide** |
 | Chaining choices into a decision into chat; picking a decoder; model strings | **cascade** |
@@ -42,7 +42,7 @@ A skill that is not installed is simply not there: say which one is missing and 
 ## The usual path
 
 1. **state**: write the goal, each condition an authority set, and a test for each condition you can check.
-2. **refine** only where you do not know what a goal depends on. **choices** at a fork. **decide** to rank.
+2. **refine** (split it yourself, ask a face what it leaves out) only where you do not know what a goal depends on. **choices** at a fork. **decide** to rank.
 3. Do the work. Record each test result in the causal state as you get it.
 4. **check** before you say it is done.
 
@@ -58,6 +58,6 @@ Skip steps freely. Each skill says what it reads, what it writes and where to go
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->

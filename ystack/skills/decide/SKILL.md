@@ -42,6 +42,12 @@ hwai state:decide "<the premise>" --face @owner~alias
 
 The ranking is written on each candidate, naming the decision it came from. `hwai state:get` then shows the candidates highest first and names the next to try.
 
+## Not a completeness check
+
+Decide is for quick picks and ranking. It does not show that a split is complete: in our tests it passed incomplete splits with high confidence. To find what a split leaves out, the **refine** skill asks a face through chat.
+
+**Ranking routes.** Under an OR, ask which candidate settles the goal on its own and is most likely to work. A ranking says what to try first. It never rules a route out.
+
 ## Reading the answer
 
 - A probability is how likely the answer is right, as this face judges it. For a yes or no, 0.7 and 0.3 are fair starting thresholds; give the band between them its own outcome.
@@ -70,6 +76,6 @@ The ranking is written on each candidate, naming the decision it came from. `hwa
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->

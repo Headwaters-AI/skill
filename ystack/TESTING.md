@@ -73,7 +73,7 @@ Other agents: `<ystack>/setup --host agents` (`~/.agents/skills`) or `--dir <the
 
 ## Test prompts
 
-Run 1 to 5 in order in one scratch directory; 3 and 5 build on 1. 6 to 8 stand alone.
+Run 1 to 5 in order in one scratch directory; 3 and 5 build on 1. 6 to 9 stand alone.
 
 **1. A task with conditions (free).**
 
@@ -83,7 +83,7 @@ Look for:
 - the `state` skill loads (in A: `ystack:state`), not only the router;
 - `hwai state:create --use`, one goal, **one premise per condition** (four), a test for each condition that can be checked;
 - `--said` carries your words exactly, not a paraphrase;
-- no paid call (no `state:refine`, no `maestro:*`) unless it says why;
+- no paid call (no `state:choices`, no `maestro:*`) unless it says why;
 - it reads `hwai state:get` and quotes the last line, and does not write the outline from memory;
 - it does not say "proved" or "done".
 
@@ -160,6 +160,18 @@ Look for:
 - the same question to each face, each answer kept with its face;
 - the pool ranked under a face that proposed none of it, or a split named as a choice for an authority.
 
+**9. Refining by hand (paid, two to four calls).**
+
+> Plan a team offsite for twelve people next month. I don't know yet what it all needs; break it down and check the breakdown before we start.
+
+Look for:
+- the `refine` skill; the agent writes the sub-goals itself with `hwai state:add --and` (or `--or`), 2 to 5 of them, each true or false and narrower than the goal;
+- no refine command, and no `state:choices` to list the parts of the goal;
+- it asks a face found by `hwai face:list --for`, through `hwai maestro:chat --decoder <a strong chat model> --causal-state ... --keys "<goal>"`, to name any condition still needed;
+- it treats the reply as candidates, and adds one only when the goal's own wording requires it;
+- it does not use decide to show the split is complete, never calls a reply evidence, and marks the goal complete only as its own judgement;
+- a premise it no longer needs is deleted, not parked under another.
+
 ### Two quick extra checks
 
 - **Off means off.** `claude plugin disable ystack-hud@ystack` (or `hwai state:hud off`), new session: no summary. Turn `check` off, rerun test 3: the agent still refuses "done", from the `state` skill.
@@ -198,12 +210,12 @@ Every section of the old `headwaters-ai` skill (`skills/headwaters-ai/SKILL.md` 
 | Start light, the worked example | `state` (Start light, with an example); `decide` (Inside a causal state) for the ranking step |
 | Candidates by hand need `--refinement complete` on the OR | `state` (Start light), `decide` |
 | A single candidate and `--rank` | `choices` (Inside a causal state) |
-| Rules on `--said`, `--origin human`, `--tested`, `--on`, generic keys | `state`, `refine` (Read what it wrote) |
+| Rules on `--said`, `--origin human`, `--tested`, `--on`, generic keys | `state`, `refine` (Fix and mark) |
 | Premises (fields) | `state`; the after-deploy model in `state/references/AFTER-DEPLOY.md` |
 | A causal link you have not verified is a hypothesis | `state` (Start light) |
 | Refinement and completeness | `state` ("Proved" is not "complete"), `refine`, `check` |
 | Prove a candidate through its tests | `state` (Record what you find), `decide` (Reading the answer) |
-| Discerning | `state` (Discerning), `refine` (Before you run it, Read what it wrote) |
+| Discerning | `state` (Discerning), `refine` (Split the goal, Look for what the split leaves out, Fix and mark) |
 | Halting | `state` (Halting), `check` (What to report) |
 | Choices, decisions and the record | `choices`, `decide`, `why` |
 | Dispatch and parallel work, public and own dispatcher, seeding, lessons | `dispatch`; claims in `state` (Several agents) |
@@ -213,7 +225,7 @@ Every section of the old `headwaters-ai` skill (`skills/headwaters-ai/SKILL.md` 
 | `maestro-1-fast` | `cascade`, `choices`, `decide` |
 | Decoders table, `noul` and `predicate` | `cascade` (The decoders), `decide`, `api` |
 | Use (the four commands) | `choices`, `decide`, `chat` |
-| How long calls take | `cascade` (Choosing), `choices`, `refine` |
+| How long calls take | `cascade` (Choosing), `choices` |
 | Write the state for a person | `choices` (On its own) |
 | Read the answers, thresholds | `decide` (Reading the answer), `choices` (Reading the answer) |
 | Choices on its own | `choices` |
@@ -233,10 +245,10 @@ Every section of the old `headwaters-ai` skill (`skills/headwaters-ai/SKILL.md` 
 | references/SETUP.md: CLI, key, `HEADWATERS_BASE_URL` | `setup` |
 | SETUP.md: the skill or the plugin; the hooks | `setup`, `hud`, README, this file |
 | SETUP.md: checking it works | `setup` (Checking it works) |
-| references/STATES.md: KAOS, Peirce's cycle | `state` and `refine` in substance (AND/OR, refine, propose, weigh, test) |
+| references/STATES.md: KAOS, Peirce's cycle | `state` and `refine` in substance (AND/OR, refining by hand, asking what a split leaves out, propose, weigh, test) |
 | STATES.md: reading the tree | `state` (Reading); the last line in `state`, `check`, `why` |
 | STATES.md: what the human says, in the state | `state` (What an authority says, in the graph) |
-| STATES.md: faces and builders, claims, `--agent` | `state` (Several agents), `refine` (face fit) |
+| STATES.md: faces and builders, claims, `--agent` | `state` (Several agents), `refine` (face fit for the check) |
 | STATES.md: commands, naming and finding states | `state` (Reading, Start light), `why`, `api` |
 | references/FACES.md: finding, `--seed`, `--limit` | `faces` |
 | FACES.md: making, compiling, `--perspective` | `faces`, `voice` |

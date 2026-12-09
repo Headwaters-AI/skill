@@ -11,7 +11,7 @@ ystack is the why layer for AI: small skills that let a coding agent keep what m
 | `decide` | known options to rank, a yes or no, a grade | what you send, or a premise | a ranking on the candidates | lean |
 | `check` | about to say "done" | `state:get`, `state:items` | results you already hold | lean |
 | `hud` | keep the summary in view; hooks; status line | `.headwaters/state`, `.headwaters/hud` | `.headwaters/hud` | lean |
-| `refine` | a goal whose conditions are unknown | the goal and what it reads | premises under the goal | full |
+| `refine` | a goal whose conditions are unknown: split it yourself, ask a face what it leaves out | the goal and what it reads | premises you write; a chat turn per question | full |
 | `cascade` | options, then a ranking, then words; model strings and decoders | what you send | nothing | full |
 | `chat` | talk with a face | your messages | a local thread file | full |
 | `voice` | write in a person's own voice; styles | the face's own writing | uploads and style builds | full |

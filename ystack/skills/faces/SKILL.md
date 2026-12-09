@@ -34,7 +34,7 @@ hwai face:list --seed                                               # the publis
 hwai face:get @owner~alias
 ```
 
-`--for` ranks and never filters, and the fit is a rough guide: a face made for the task has scored about 0.7 to 0.85, an unrelated one about 0.4 to 0.5. A weak fit is fine for one view from the **choices** skill; for the **refine** skill make or pick a face that fits well. Each branch of a causal state has its own task, so its best face can differ from the root's. Your own faces are listed by alias alone but are always written with your username when used: `@<username>~alias`.
+`--for` ranks and never filters, and the fit is a rough guide: a face made for the task has scored about 0.7 to 0.85, an unrelated one about 0.4 to 0.5. A weak fit is fine for one view from the **choices** skill; to ask what a split leaves out (the **refine** skill), make or pick a face that fits well. Each branch of a causal state has its own task, so its best face can differ from the root's. Your own faces are listed by alias alone but are always written with your username when used: `@<username>~alias`.
 
 ## Make one
 
@@ -71,7 +71,7 @@ hwai face:unpublish <alias>
 
 **Ask the account owner before `face:publish`, `face:share` and `face:delete`, every time.** A face made from someone's writing is theirs to decide about: do not publish or share it without their word. Others name a shared face with its owner: `@<you>~alias`.
 
-**Next:** **choices**, **decide** or **chat** to use the face; **groups** to use several together; **refine** to break a goal down through it.
+**Next:** **choices**, **decide** or **chat** to use the face; **groups** to use several together; **refine** to ask what a split you wrote leaves out.
 
 <!-- ystack:contract -->
 **Shared by every ystack skill** (the same lines in each, so any one works alone):
@@ -83,6 +83,6 @@ hwai face:unpublish <alias>
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->

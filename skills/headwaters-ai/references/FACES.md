@@ -11,7 +11,7 @@ hwai face:list --public --search "<words>" --sort usage  # the most used publish
 hwai face:list --seed                                    # the official seed faces
 ```
 
-`--for` ranks faces by how well their description and specialty fit the task, with a fit score beside each. The scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. A weak best fit still gives one view worth having for choices; to refine a state, make or pick a face that fits well. `--limit N` shows more than the top 10.
+`--for` ranks faces by how well their description and specialty fit the task, with a fit score beside each. The scores are rough guides, measured on only a few tasks: a face made for the task has scored up to about 0.7 to 0.85, and an unrelated one about 0.4 to 0.5. A weak best fit still gives one view worth having for choices; to ask what a split leaves out, make or pick a face that fits well. `--limit N` shows more than the top 10.
 
 Each branch of a causal state has its own task, so its best face can differ from the root's.
 

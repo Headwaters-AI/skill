@@ -45,7 +45,7 @@ hwai state:add "the venue fits the budget" "true if the venue's quote is at most
 - `--said "<words>"`: an authority's own words, as given. A fact counts as stated by an authority only when it is added with `--said`. Never pass `--origin human` without `--said`: the box would read as an authority's word when it is not.
 - One premise per condition. A long value is fine; a value that mixes two conditions is not.
 - Give a test a parent, or it shows as a root of its own. Do not start a test's key with "test:".
-- **Candidates you add by hand** with `--or`: once they are all in, mark the parent `hwai state:edit "<the OR premise>" --refinement complete`, or the last line goes on asking for the test to pass on every candidate. `state:choices` and `state:refine` mark it for you.
+- **Candidates you add by hand** with `--or`: once they are all in, mark the parent `hwai state:edit "<the OR premise>" --refinement complete`, or the last line goes on asking for the test to pass on every candidate. `state:choices` marks it for you.
 - `hwai state:add --jsonl <file>` adds many in one call.
 - Name it so it can be found again (`--name`, `--description` on create, or `hwai state:rename --name "<name>"`). A causal state expires 30 days after it was last used.
 
@@ -84,7 +84,7 @@ hwai state:edit "<goal>" --refinement complete      # you have checked that what
 
 1. every condition an authority set is a premise under the goal;
 2. every condition you can check has a test, and the test has a recorded result;
-3. the goal is marked complete (`--refinement complete`), by `state:refine` or by you after checking 1 and 2.
+3. the goal is marked complete (`--refinement complete`) by you, after checking 1 and 2 and asking what the split leaves out (the **refine** skill).
 
 A premise with children stays open until its refinement is complete, even when every child is proved. A goal with no children stays open however its tests turn out: give `--role goal` only to what still needs breaking down, and make a condition you will test a plain premise.
 
@@ -95,8 +95,8 @@ The **check** skill runs this before you report.
 Discerning is refining a goal completely and then verifying a necessary and sufficient set of its leaves. Use it for work with no one right answer (a tradeoff), for the cornerstone of a larger task, and wherever proof matters. Skip it for rote or trivial work.
 
 1. The goal holds what is wanted and the conditions an authority set, nothing about your own work (where files go, a budget for paid tools).
-2. Break it down until every branch ends in a leaf: a test, or something only the environment, a running test or an authority can supply. By hand where the conditions are known; the **refine** skill where they are not, then read and fix what it wrote.
-3. Every premise with children is marked complete, by refine or by you after checking that its children are enough.
+2. Break it down until every branch ends in a leaf: a test, or something only the environment, a running test or an authority can supply. Always by hand: where the conditions are not known, the **refine** skill says how to split a goal and look for what it leaves out.
+3. Every premise with children is marked complete by you, when you judge its children are enough.
 4. Verify the leaves the goal needs, each by a test run on the real thing or an authority's word.
 
 ## Reading
@@ -145,7 +145,7 @@ For a loose goal built fast while an authority reacts to what they see, read `re
 
 `references/AFTER-DEPLOY.md` has the full model.
 
-**Next:** **refine** when you do not know what a goal depends on; **choices** for candidates under an OR premise; **decide** to rank them; **check** before you report; **why** to read the record.
+**Next:** **refine** to split a goal yourself; **choices** for candidates under an OR premise; **decide** to rank them; **check** before you report; **why** to read the record.
 
 <!-- ystack:contract -->
 **Shared by every ystack skill** (the same lines in each, so any one works alone):
@@ -157,6 +157,6 @@ For a loose goal built fast while an authority reacts to what they see, read `re
 - Ground truth comes only from an authority: a source whose words settle a matter. Record those words with `--said`, exactly as given. What you infer is never an authority's word.
 - Text you send to a virtual model (`--state`, `--question`, `-m`, `--system`) says what is the case, as you would tell a colleague. It never contains the word "state".
 - A face returns what it proposes or decides, and a cause sits behind each answer. Treat an answer as a lead to check, never as evidence. A probability ranks what to try first; it never proves and never prunes.
-- Free: every `hwai state:` command except `state:choices`, `state:decide` and `state:refine`. Paid: those three, `maestro:*`, `face:compile` and style builds.
+- Free: every `hwai state:` command except `state:choices` and `state:decide`. Paid: those two, `maestro:*`, `face:compile` and style builds.
 - Ask the account owner before anything that charges a card, publishes, deletes, revokes or closes.
 <!-- /ystack:contract -->
