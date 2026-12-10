@@ -181,6 +181,8 @@ Probabilities rank OR candidates so you know what to try first. They never estab
 
 **Prove a candidate through its tests, not by editing it.** Choosing a candidate does not prove it, and neither does its rank. Put a test under it (`--and "<candidate>"`) that reads it, run the test, and record the result on the test. Setting a candidate's own status to `verified` skips the check the state exists to make, and without an authority's `--said` it does not count.
 
+**Check against truth you did not make.** A test proves something only if what it compares with came from outside your own work: labelled or self-describing cases in the input (rows whose ids or labels say what they are), the examples in the spec, a reference output, or an authority. Expected values computed from your own reading of a rule prove only that the code does what you meant, not that you read the rule right. Before you write an audit, look for such cases; if there are none, build them from the spec's own words, never from your code. When a rule can be read more than one way, add one OR candidate per reading and test each against those cases. A mismatch means your reading is wrong until shown otherwise, not that the data is noisy.
+
 ### Discerning
 
 Discerning is the process of completely refining a goal and then verifying a necessary and sufficient set of its leaves. Use it for tasks with no one right answer (such as tradeoffs), for cornerstones of larger tasks, and wherever proof matters. Skip it for rote or trivial work.
