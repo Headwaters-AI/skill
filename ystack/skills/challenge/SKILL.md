@@ -33,8 +33,10 @@ Record the challenge as a test that reads every rival, so the state can see it w
 
 ```
 hwai state:add "challenge: <claim, in a few words>" "<case: what rival A predicts; what rival B predicts>" --kind test --reads "<rival A>" --reads "<rival B>"
-hwai state:edit "challenge: <claim, in a few words>" --status verified --tested "<winning rival>" --evidence "<command> -> <path of the raw output>"
+hwai state:edit "challenge: <claim, in a few words>" --status verified --evidence "<winning rival> matched: <command> -> <path of the raw output>"
 ```
+
+Then put the verdict on the losers: a test under each losing rival (`--and "<rival B>"`) with `--status refuted --evidence "challenge: <claim, in a few words>"`. An inconclusive challenge gets no result at all: leave it open, and the state keeps saying the challenge is due.
 
 Run `hwai state:add --help` and `hwai state:edit --help` first: the help is the contract.
 
