@@ -9,6 +9,7 @@ ystack is the why layer for AI: small skills that let a coding agent keep what m
 | `state` | two or more conditions, a choice that matters, something only an authority can settle | `.headwaters/state`, `state:get` | premises and test results | lean |
 | `choices` | a fork with no listed options | what you send, or a premise | candidates under a premise | lean |
 | `decide` | known options to rank, a yes or no, a grade | what you send, or a premise | a ranking on the candidates | lean |
+| `challenge` | "Challenge due", or a choice between readings to settle | `state:get`, the given input | a head-to-head test and its result | lean |
 | `check` | about to say "done" | `state:get`, `state:items` | results you already hold | lean |
 | `hud` | keep the summary in view; hooks; status line | `.headwaters/state`, `.headwaters/hud` | `.headwaters/hud` | lean |
 | `refine` | a goal whose conditions are unknown: split it yourself, ask a face what it leaves out | the goal and what it reads | premises you write; a chat turn per question | full |

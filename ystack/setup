@@ -4,8 +4,8 @@
 # (each carries a .ystack marker). It never installs hooks: see plugins/hud.
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-ALL="ystack setup state refine choices decide cascade chat voice faces groups check why dispatch api hud"
-LEAN="ystack setup state choices decide check hud"
+ALL="ystack setup state refine choices decide cascade chat voice faces groups challenge check why dispatch api hud"
+LEAN="ystack setup state choices decide challenge check hud"
 
 usage() {
   cat <<'USAGE'
@@ -14,7 +14,7 @@ Usage: ./setup [options]
   --host <name>      claude (default: ~/.claude/skills), codex (~/.codex/skills),
                      agents (~/.agents/skills)
   --dir <path>       Any other skills folder, such as <project>/.claude/skills
-  --pack lean|full   lean (default): ystack setup state choices decide check hud
+  --pack lean|full   lean (default): ystack setup state choices decide challenge check hud
                      full: lean plus refine cascade chat voice faces groups why
                      dispatch api
   --only a,b         Install exactly these skills
