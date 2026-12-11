@@ -3,12 +3,12 @@
   "default_pack": "lean",
   "packs": {
     "lean": {
-      "description": "The core loop: route, set up, keep a causal state, ask at a fork, rank, check before done, keep it in view.",
-      "skills": ["ystack", "setup", "state", "choices", "decide", "check", "hud"]
+      "description": "The core loop: route, set up, keep a causal state, ask at a fork, rank, challenge a claim head to head, check before done, keep it in view.",
+      "skills": ["ystack", "setup", "state", "choices", "decide", "challenge", "check", "hud"]
     },
     "full": {
       "description": "Everything: lean plus refine, cascade, chat, voice, faces, groups, why, dispatch and api.",
-      "skills": ["ystack", "setup", "state", "refine", "choices", "decide", "cascade", "chat", "voice", "faces", "groups", "check", "why", "dispatch", "api", "hud"]
+      "skills": ["ystack", "setup", "state", "refine", "choices", "decide", "cascade", "chat", "voice", "faces", "groups", "challenge", "check", "why", "dispatch", "api", "hud"]
     }
   }
 }

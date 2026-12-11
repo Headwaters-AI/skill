@@ -31,6 +31,7 @@ This skill only routes. Each skill below is small, works alone, and can be turne
 | Writing in a person's own voice; building or undoing a face's style | **voice** |
 | Finding, making, compiling or sharing a face | **faces** |
 | A named set of faces, a panel, or faces combined into one | **groups** |
+| "Challenge due" in the state, or a choice between readings to settle | **challenge** |
 | You are about to say the work is done | **check** |
 | "Why did we choose this", picking work up again, catching up | **why** |
 | Many small pieces of work that cheaper models could do | **dispatch** |
@@ -43,7 +44,7 @@ A skill that is not installed is simply not there: say which one is missing and 
 
 1. **state**: write the goal, each condition an authority set, and a test for each condition you can check.
 2. **refine** (split it yourself, ask a face what it leaves out) only where you do not know what a goal depends on. **choices** at a fork. **decide** to rank.
-3. Do the work. Record each test result in the causal state as you get it.
+3. Do the work. Record each test result in the causal state as you get it. When the state says "Challenge due", **challenge** the premise it names.
 4. **check** before you say it is done.
 
 Skip steps freely. Each skill says what it reads, what it writes and where to go next.
