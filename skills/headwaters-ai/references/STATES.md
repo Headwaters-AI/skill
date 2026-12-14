@@ -39,7 +39,7 @@ Proved.
 - A box with children is proved by them: all of an AND, one of an OR. A goal or condition with nothing under it is open. A test is proved or refuted by its result, and sits under the premise it proves.
 - **Proved is not complete.** `(not refined)` or `(refinement incomplete)` says no one has checked that the children are all the box needs: "Proved." on such a goal is not done. Look for what the split leaves out, add what is missing, then `state:edit "<goal>" --complete` when you judge the children are enough.
 - An OR's candidates are listed highest p first. p is how likely each one is, which says which to try first; it never rules one out. A candidate is refuted when its test fails, or when an authority turns it down, and the next one becomes the one to try.
-- A box that waits says on what: `awaits human`, `awaits environment`, or the test it waits for. A claimed box names who holds it.
+- A box that waits says on what: `awaits human`, `awaits environment`, or the test it waits for. A tasked box names who holds it.
 - The last line is the whole state in one sentence: proved, refuted and why, or open, with the next candidate to try and the open boxes whose proof would prove the root. Each open box on that line is either something the state can settle (refine it, run its test, weigh its candidates) or something only the human knows, and waiting on one branch leaves the others free to go on.
 
 `state:get "<key>"` shows one box and its branch the same way, then every message linked to it in full. `--query "<text>"` finds the boxes that best match by meaning.
@@ -64,11 +64,17 @@ The human who set the task is the authority here: their words are ground truth.
 
 A face is an expert the state consults: it proposes the candidates of a choice, and steers the decisions that weigh candidates, and in chat names what a split may leave out. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
 
-A builder is a subagent that works one branch. `state:claim "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Any write into the branch by anyone else is refused until the claim is released (`state:claim "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every claim its agent holds (`state:claim --release --agent <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
+A builder is a subagent that works one branch. `state:task "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Give the task the prompt you gave the builder (`--prompt`), the faces or virtual models it may call (`--model`, repeatable), the cookbooks it reads (`--cookbook`, repeatable) and rules for using them (`--rules`), so whoever reads the state sees what each builder was asked to do. Any write into the branch by anyone else is refused until the task is released (`state:task "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every task its agent holds (`state:task --release --author <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
 A test result is recorded on the test: `state:edit "<test>" --status verified|refuted --context "<what the run showed, or the id of a log item>"`. The test proves the premise it sits under. A run that cannot happen yet is `--await environment`, or `--await "<the test it needs first>"`.
 
 A write carries its author (`--as <name>`, shown as `author` in `--graph`).
+
+## Who is in a state, and who else works it
+
+A state's premises name the people and things they are about. Write a face as `@owner~alias` in a premise ("@you~david approves the deck"): the state's read lists every face its premises name, with the keys that name each, so nothing has to be declared in advance. Tell Headwaters which of your faces a name, email, phone number or handle means with `hwai face:identity:add <face> email <address>`, and `hwai face:whois <address>` finds the face again, for example from the sender of a message.
+
+A state is its owner's until shared. `hwai state:share --add <account>` lets another account read it, write it and take tasks on it; `--everyone` does that for every account. `hwai state:publish --yes` lets every account read it by its id and fork it, but not write it: a write is refused with a pointer to fork it. Only the owner renames, closes, shares or publishes it. Dropping someone from the share releases their tasks. `hwai state:watch` prints each write as it lands, so you can follow others working the same state.
 
 ## Commands
 
@@ -87,7 +93,10 @@ hwai state:edit "<key>"                        changes only what it is given; re
     --op and|or (all its children become sub-goals or alternatives)   --and|--or "<parent>" (moves it there)
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the log keeps it
-hwai state:claim "<key>" <who> | --release [--agent <who>]   claims a branch, or releases it (--agent: every claim that agent holds)
+hwai state:task "<key>" <who> [--prompt "<p>"] [--model <m>]... [--cookbook <c>]... [--rules "<r>"] | --release [--author <who>]   gives a branch to an agent, or releases it (--author: every task that agent holds)
+hwai state:share --add <account> | --with <account>... | --everyone | --none | --list   who else reads and writes it (owner only)
+hwai state:publish [--off] --yes                 every account can read and fork it by its id (owner only)
+hwai state:watch [--json]                        print each write as it happens
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
 hwai maestro:chat --face @owner~alias --decoder <a strong chat model> --causal-state <id> --keys "<key>" -m "Name any condition still needed for <goal>, given <parts>"   candidates for what a split leaves out (it always names some)

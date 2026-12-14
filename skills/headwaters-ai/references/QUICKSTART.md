@@ -35,7 +35,7 @@ hooks keep it in front of you without being asked. They never block.
 | each user message | the HUD: the goal, how much is proved, the next step, what waits on whom |
 | during long runs | the HUD again after a state write, or every 15 tool calls |
 | when you stop | the state's last line |
-| session end | your claims on the state are released |
+| session end | your tasks on the state are released |
 
 Claude Code estimates its cost at about 260 tokens of context per session, plus the HUD's three
 short lines when they show. `hwai state:hud off` silences it in a directory, and
