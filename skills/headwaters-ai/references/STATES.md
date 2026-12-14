@@ -76,7 +76,7 @@ A state's premises name the people and things they are about. Write a face as `@
 
 A state is its owner's until shared. `hwai state:share --add <account>` lets another account read it, write it and take tasks on it; `--everyone` does that for every account. `hwai state:publish --yes` lets every account read it by its id and fork it, but not write it: a write is refused with a pointer to fork it. Only the owner renames, closes, shares or publishes it. Dropping someone from the share releases their tasks. `hwai state:watch` prints each write as it lands, so you can follow others working the same state.
 
-Name a thing a premise is about (a deck, a contract, a build) as `#handle`: "#deck is approved by @you~david". Never put a path or a URL in a premise; say where the thing lives with `hwai state:thing:location:add deck <url> --shared` (every reader sees it) or `hwai state:thing:location:add deck <path>` (only you see it). When the thing changes, record its new version: `hwai state:thing:version deck <content hash>`. Every premise read against an earlier version of it is open again until someone checks it and reads it again (`state:edit`). `hwai state:thing:list` shows each thing, the premises that name it, its versions and where it lives.
+Name a thing a premise is about (a deck, a contract, a build) as `#handle`: "#deck is approved by @you~david". Never put a path or a URL in a premise; say where the thing lives with `hwai state:thing:location:add deck <url> --shared` (every reader sees it) or `hwai state:thing:location:add deck <path>` (only you see it). When the thing changes, record its new version: `hwai state:thing:version deck <content hash>`. Or tether it to a file or folder on this machine, only if the person wants every saved change to count: `hwai state:thing:feed deck <path> --every 15m --settle 30m` records a version when the content changes and has held for 30 minutes; `--off` untethers it, `--list` shows the tethers. Every premise read against an earlier version of it is open again until someone checks it and reads it again (`state:edit`). `hwai state:thing:list` shows each thing, the premises that name it, its versions and where it lives.
 
 ## Commands
 
@@ -101,6 +101,7 @@ hwai state:publish [--off] --yes                 every account can read and fork
 hwai state:watch [--json]                        print each write as it happens
 hwai state:thing:list                            the #handle things its premises name, their versions and locations
 hwai state:thing:version <handle> <hash> [--note "<what changed>"]   a new version; reopens what was read against the old
+hwai state:thing:feed <handle> <path> [--every 15m] [--settle 30m]   tether it to a file or folder: changes become versions
 hwai state:thing:location:add <handle> <uri> [--label "<l>"] [--shared] | location:remove <handle> <loc_id>
 hwai state:choices "<key>" --face @owner~alias [--question "<q>"] [--rank]   candidates for it, from the face (one or more; --rank also ranks them, and stops at no charge if there is only one)
 hwai state:decide "<key>" --face @owner~alias       ranks its candidates
