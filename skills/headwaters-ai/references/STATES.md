@@ -64,11 +64,11 @@ The human who set the task is the authority here: their words are ground truth.
 
 A face is an expert the state consults: it proposes the candidates of a choice, and steers the decisions that weigh candidates, and in chat names what a split may leave out. `hwai face:list --for "<the task>"` ranks the faces that fit a task; each branch has its own task, so its best face can differ from the root's. Every command that consults a face takes it as `--face @owner~alias` and is billed per call.
 
-A builder is a subagent that works one branch. `state:task "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Give the task the prompt you gave the builder (`--prompt`), the virtual models it may call (`--model`, repeatable; whole, `@owner~face:maestro-1/<decoder>`, or any part: `@owner`, `@owner~face`, `<decoder>`, `@owner~face/<decoder>` and so on), the cookbooks it reads (`--cookbook`, repeatable) and rules for using them (`--rules`), so whoever reads the state sees what each builder was asked to do. Any write into the branch by anyone else is refused until the task is released (`state:task "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every task its agent holds (`state:task --release --author <name>` does the same by hand). A builder writes with `--as <name>`. `state:get "<key>"` is the branch as a builder reads it.
+A builder is a subagent that works one branch. `state:task "<key>" <name>` gives it the branch: the box and everything under it, never its inputs. Give the task the prompt you gave the builder (`--prompt`), the virtual models it may call (`--model`, repeatable; whole, `@owner~face:maestro-1/<decoder>`, or any part: `@owner`, `@owner~face`, `<decoder>`, `@owner~face/<decoder>` and so on), the cookbooks it reads (`--cookbook`, repeatable) and rules for using them (`--rules`), so whoever reads the state sees what each builder was asked to do. Any write into the branch by anyone else is refused until the task is released (`state:task "<key>" --release`) or expires after 30 minutes, and the session-end hook releases every task its agent holds (`state:task --release --author <name>` does the same by hand). A builder writes with `--author <name>`. `state:get "<key>"` is the branch as a builder reads it.
 
 A test result is recorded on the test: `state:edit "<test>" --status verified|refuted --context "<what the run showed, or the id of a log item>"`. The test proves the premise it sits under. A run that cannot happen yet is `--await environment`, or `--await "<the test it needs first>"`.
 
-A write carries its author (`--as <name>`, shown as `author` in `--graph`).
+A write carries its author (`--author <name>`, shown as `author` in `--graph`).
 
 ## Who is in a state, and who else works it
 
@@ -88,10 +88,10 @@ hwai state:get --graph|--log|--keys "<k>"|--query "<t>"|--synopsis [--at <id>] [
 hwai state:add "<key>" "<value>"               a new box; refused if the key exists
     --kind goal|condition|fact|test   --needs '<expression>'   --and "<parent>" | --or "<parent>"
     --reads "<a>,<b>" (a test)   --said "<their words>|msg_..."   --context "<id or text>"
-    --await human|environment|<test key>   --origin   --status   --description   --as <who>
+    --await human|environment|<test key>   --origin   --status   --description   --author <who>
 hwai state:edit "<key>"                        changes only what it is given; refused if the key does not exist
     --value   --key "<new key>"   --kind   --needs   --reads   --status verified|refuted|open
-    --said   --context   --description   --await ...|none   --note "<text>"   --complete|--no-complete   --as <who>
+    --said   --context   --description   --await ...|none   --note "<text>"   --complete|--no-complete   --author <who>
     --op and|or (all its children become sub-goals or alternatives)   --and|--or "<parent>" (moves it there)
 hwai state:get "<key>" [--depth N] [--up] [--query "<text>"]   one box, its branch, and its messages
 hwai state:delete "<key>"                      removes it and its edges; the log keeps it
