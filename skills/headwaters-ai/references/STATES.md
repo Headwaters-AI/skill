@@ -81,8 +81,9 @@ Name a thing a premise is about (a deck, a contract, a build) as `#handle`: "#de
 ## Commands
 
 ```
-hwai state:create --use                          a new state for this directory (.headwaters/state); it expires 30 days after it was last used
-hwai state:use <id>                              point this directory at a state
+hwai state:create --use                          a new state for this directory (.headwaters/state); it expires 30 days after it was last read or written
+hwai state:create --name "Me" --face me          a new state, and point the face me at it (the face's state)
+hwai state:use <id>|@you~me                      point this directory at a state, or at a face's state (the file keeps the state's id)
 hwai state:get [--query "<text>"] [--json|--problog|--dot]   the tree and its last line
 hwai state:get --graph|--log|--keys "<k>"|--query "<t>"|--synopsis [--at <id>] [--input [--chat]]   the parts a model reads
 hwai state:add "<key>" "<value>"               a new box; refused if the key exists
@@ -112,6 +113,8 @@ hwai face:list --for "<task>"                    the faces that fit a task, best
 ```
 
 The older flags still work: `--role`, `--on`, `--tested`, `--evidence`, `--refinement complete|incomplete`, and the older status words.
+
+**A face's state.** A face can point to one state: `hwai face:edit me --state fs_...` (or `hwai state:create --face me`), and `--state ""` clears it. Your `~me` face's state is your own map; a team's faces can all point to the team's state. Wherever a state goes (`--state-id`, `state:use`), a face written in full, `@you~me`, names the state it points to. Write the face in full: `me`, `~me` and `@~me` are refused (a shell expands a leading `~`). `hwai face:get` shows a face's state, and reading a state lists the faces pointing to it that you can see. Pointing a face at a state grants nothing: sharing a state never shares a face that points to it, and a state published to you stays read-only through your own face. A state a face points to does not expire.
 
 **Naming and finding states.** A state takes a `name` (up to 128 characters) and a `description` (up to 1024) so it can be found again: `hwai state:create --name "Dinner party" --description "Planning a dinner for six on Friday"`, or later `hwai state:rename --name ... --description ...` (`""` clears one). `hwai state:list` lists your open states, newest first (`--limit`, `--after`, `--all`), and `hwai state:list --search "friday dinner"` finds the ones whose name or description holds every word (any case, up to 10 words, names first). In the API: `name` and `description` on `POST /v1/states` or `PATCH /v1/states/{id}`, and `GET /v1/states?q=...`. A key limited to some faces can create a state, write to it and name it in `--causal-state`, but cannot list, read, rename or close states (`403`).
 
