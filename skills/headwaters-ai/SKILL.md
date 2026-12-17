@@ -225,6 +225,8 @@ Still missing, as I read the goal:
 
 **A premise you no longer need:** delete it (`state:delete "<key>"`). The log keeps it. Do not park it under another premise.
 
+**A goal you found but the person has not asked for:** propose it (`state:add "<key>" "<value>" --kind goal --status proposed`) and leave the choice to them. Nothing works on it until they accept it (`state:edit "<key>" --status stated`, no `--said`); `state:delete` dismisses it. Never accept one yourself.
+
 ### Halting
 
 After each query, every open box falls into one of three groups:
