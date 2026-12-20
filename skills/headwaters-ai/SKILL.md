@@ -464,7 +464,7 @@ One flat folder. Read a reference when its line fits what you are doing.
 | `references/decide-and-chat-calls.md` | writing options, levels and chat threads well; undoing a compile |
 | `references/feeds.md` | connecting the person's Messages, mail, WhatsApp, Signal, Telegram, Calendar or notes; setting one up; modes; search; contacts |
 | `references/build-a-feed.md` | the person wants a feed hwai does not read yet (another chat app, an export): write a helper |
-| `references/goals-from-feeds.md` | "the state reflects the feeds" is open: turning feed evidence into goals |
+| `references/goals-from-feeds.md` | "the state reflects the feeds" is open: closing what feed evidence settles, and turning the rest into goals |
 | `references/write-for-someone.md` | work on the person's goals needs an email or a message drafted or sent for them |
 | `references/me-dev.md` | building `@you~me-dev`, the user's developer face, from their sessions and instruction files, to make taste calls while they are away |
 | `references/rapid-prototyping.md` | building from a loose goal while the user reacts, with the causal state as the living design |
