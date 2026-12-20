@@ -2,17 +2,17 @@
 name: headwaters-ai
 license: MIT
 description: >
-  Headwaters tools (the `hwai` CLI and API): a causal state that tracks a task as a proof you can check,
-  Maestro inference steered by faces (masks compiled from someone's writing), and dispatch of work to
-  the model that suits it. Use whenever: work spans several steps, constraints or sessions and you
-  need to know what is settled, assumed or still open (planning an event, a migration, a project); you
-  are at a fork where the next moves are not obvious and want the few viable options before
-  committing; you want a choice judged through a named point of view (a skeptical CFO, a lawyer, a
-  designer) or several side by side; you want a person's writing or your own hard-won lessons turned
-  into a face that judges like them; you want routine pieces of work sent to cheaper models, and to
-  remember which models did well; or the user mentions Headwaters, Maestro, `hwai`, `hwai state:*` output
-  or a face handle like `@owner~face`, including code that calls the API. Skip one-shot tasks with a
-  single obvious answer.
+  Headwaters tools (the `hwai` CLI and API): a causal state that tracks a task as a proof you can
+  check, Maestro inference steered by faces (masks compiled from someone's writing), and dispatch of
+  work to the model that suits it. Use whenever: work spans several steps, constraints or sessions and
+  you need to know what is settled, assumed or still open (an event, a migration, a project); you are
+  at a fork where the next moves are not obvious and want the few viable options before committing;
+  you want a choice judged through a named point of view (a skeptical CFO, a lawyer) or several side
+  by side; you want a person's writing or your own lessons turned into a face that judges like them;
+  you want routine work sent to cheaper models; you connect a person's messages or mail as feeds,
+  turn them into goals, or draft for them; or the user mentions Headwaters, Maestro, `hwai`,
+  `hwai state:*` output or a face handle like `@owner~face`, including code that calls the API. Skip
+  one-shot tasks with a single obvious answer.
 ---
 # Headwaters
 
@@ -235,7 +235,7 @@ After each query, every open box falls into one of three groups:
 - **Something to wait for:** it awaits the environment or a running test.
 - **Something only the human knows:** it awaits their answer.
 
-Waiting on one branch never blocks work on the others. "Proved" means what is written under the goal holds, not that enough has been written. Before treating a goal as done, check that it is complete and that its conditions and their tests are in. The work is done when the root is proved and complete. Short of that, stop when every open box is waiting on something. Ask the human only for what only they can tell you.
+Waiting on one branch never blocks work on the others. Before you report the work done, run through `references/check-before-done.md`; when a reply says a challenge is due, `references/challenge-a-reading.md`. "Proved" means what is written under the goal holds, not that enough has been written. Before treating a goal as done, check that it is complete and that its conditions and their tests are in. The work is done when the root is proved and complete. Short of that, stop when every open box is waiting on something. Ask the human only for what only they can tell you.
 
 ### Choices, decisions and the record
 
@@ -445,16 +445,26 @@ Sign-up, keys, plans and cost are in `references/ACCOUNT.md`.
 
 ## References
 
+One flat folder. Read a reference when its line fits what you are doing.
 
-| file                       | covers                                                                                         |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `references/API.md`        | building with the HTTP API: docs, auth, hosts, error codes                                     |
-| `references/ACCOUNT.md`    | sign-up, keys, plans, spending caps and cost                                                   |
-| `references/QUICKSTART.md` | from nothing to a first answer: install, sign up or in, a key, your own face, a first question |
-| `references/SETUP.md`      | installing `hwai`, keys, and the plugin hooks for Claude Code and Codex                          |
-| `references/STATES.md`     | the causal state in full: reading the tree, refinement, every `state:` command                 |
-| `references/FACES.md`      | distilling, compiling, finding, combining and sharing faces                                    |
-| `references/MODELS.md`     | the decoders you can name, the encoder's two speeds, and how to choose among them              |
-| `references/cookbook/me-dev.md` | building `@you~me-dev`, the user's developer face, from their sessions and instruction files, to make taste calls while they are away |
-| `references/cookbook/rapid-prototyping.md` | building from a loose goal while the user reacts, with the causal state as the living design |
-| `references/cookbook/nlsp.md` | autonomous circuits: choices, then a decision, then chat, each steered by a face; LangGraph wiring |
+| file | read it when |
+| --- | --- |
+| `references/QUICKSTART.md` | starting from nothing: install, sign up or in, a key, your own face, a first question |
+| `references/SETUP.md` | installing `hwai`, keys, and the plugin hooks for Claude Code and Codex |
+| `references/ACCOUNT.md` | sign-up, keys, plans, spending caps and cost |
+| `references/API.md` | building with the HTTP API: docs, auth, hosts, error codes |
+| `references/STATES.md` | the causal state in full: reading the tree, refinement, every `state:` command |
+| `references/check-before-done.md` | about to say work is done, hand it back, open a pull request or stop a long run |
+| `references/challenge-a-reading.md` | a reply ends with "Challenge due", or you are about to settle a choice between readings or mark an inference verified |
+| `references/why-from-the-record.md` | "why did we", "who said that", "where were we", picking work up or handing it off |
+| `references/FACES.md` | distilling, compiling, finding, combining and sharing faces |
+| `references/groups-and-panels.md` | a named set of faces, a panel that compares views, or a composite |
+| `references/build-a-voice.md` | drafts that should sound like a person: styles built from their own writing |
+| `references/MODELS.md` | the decoders you can name, the encoder's two speeds, and how to choose among them |
+| `references/decide-and-chat-calls.md` | writing options, levels and chat threads well; undoing a compile |
+| `references/feeds.md` | connecting the person's Messages, mail, Signal or notes; modes; search; contacts |
+| `references/goals-from-feeds.md` | "the state reflects the feeds" is open: turning feed evidence into goals |
+| `references/write-for-someone.md` | work on the person's goals needs an email or a message drafted or sent for them |
+| `references/me-dev.md` | building `@you~me-dev`, the user's developer face, from their sessions and instruction files, to make taste calls while they are away |
+| `references/rapid-prototyping.md` | building from a loose goal while the user reacts, with the causal state as the living design |
+| `references/nlsp.md` | autonomous circuits: choices, then a decision, then chat, each steered by a face; LangGraph wiring |

@@ -1,0 +1,51 @@
+# Feeds: the person's own writing, kept current
+
+A feed reads what the person writes where they already write it, on their own machine, and keeps their face and its state current. What a feed reads stays on the machine until a pull sorts it: the writing worth learning from goes to the face, and what it says about their goals goes to the state's log as evidence.
+
+| feed | reads | can write |
+| --- | --- | --- |
+| `imessage` | Messages on this Mac (iMessage and SMS) | yes |
+| `mail` | Apple Mail on this Mac | yes |
+| `gmail` | Gmail, through a Google sign-in in the browser | yes |
+| `outlook` | Outlook.com, Hotmail or Microsoft 365 mail, through a Microsoft sign-in | yes |
+| `signal` | Signal for Mac, linked to the phone with its history; needs `brew install sqlcipher` | no |
+| `notes` | Apple Notes on this Mac | no |
+| `sessions` | the person's own coding-agent sessions | no |
+
+The Mac feeds need Full Disk Access for the app that runs `hwai`. `hwai feed:list` says which feeds this machine can read, and why not.
+
+## Connect and sync
+
+```sh
+hwai feed:list --json                          # every feed, whether it is connected, its mode
+hwai feed:connect gmail --face me              # signs in where the feed needs it; the first pull reads 365 days back
+hwai feed:connect imessage --exclude "<a contact or chat to leave out>"
+hwai feed:pull --all --face me                 # read what is new and sort it
+hwai feed:status --face me --json              # the last pull, when the next is due, and what failed
+hwai feed:disconnect gmail --face me           # stops reading and forgets the sign-in on this machine
+```
+
+A pull reads only what is new since the last one. `--window` sets how far back the first pull reads (365 days by default). `hwai feed:pull --plan` prints the sorting work as JSON so your own model can do it, and `--apply` finishes it with your answers. `--unattended` is for a schedule: it never bills credits.
+
+## Modes: what agents may do with a feed
+
+Each feed that can write has a mode, kept on this machine and set only by the person:
+
+- **read** (the default): agents may read it, never write through it.
+- **drafts**: agents write drafts; the person sends them.
+- **full**: agents send. Meant for an account that belongs to the agent, not the person's own.
+
+`hwai feed:mode <feed>` shows a feed's mode. Changing it, and sending a draft (`hwai feed:release`), are the person's alone: never do either yourself, and never look for a way around an app that refuses them. Gmail and Outlook sign in again in the browser when the person moves between reading and writing. Writing for the person is in `write-for-someone.md`.
+
+## Search and contacts
+
+```sh
+hwai feed:search gmail "<words>" --from "<them>" --json        # the person's own messages, on this machine
+hwai feed:contacts "<name, number or address>" --json           # who someone is, from the Contacts on this Mac
+```
+
+Search reads the feed itself, not only what reached the face, so it finds what a pull left out. Contacts tells apart two people with the same first name: never guess between them.
+
+## From feeds to goals
+
+Each pull writes what it found to the face state's log and reopens the premise "the state reflects the feeds". Working that evidence into goals is in `goals-from-feeds.md`.
