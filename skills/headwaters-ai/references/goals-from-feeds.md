@@ -9,7 +9,7 @@ hwai state:get --state-id <id> --synopsis          # what the state already hold
 hwai state:get --state-id <id> --log --json        # the log, a page at a time (--after <last id> while has_more)
 ```
 
-Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet: each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (commitment, plan, booking, open_loop_on_self, open_loop_on_other, deadline, fact), the people, the dates, the source ids, and sometimes the person's exact words.
+Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet: each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (a promise, a plan, a booking, an open loop on the person or on someone else, a deadline, a fact), the people, the dates, the source ids, and sometimes the person's exact words.
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
@@ -17,7 +17,7 @@ A person named only by a number or an address, or a first name two people share:
 
 **Goals are big outcomes with many parts, never a to-do list.** First read every goal and proposal already in the state (`hwai state:get --state-id <id> --json`: a proposal has status `proposed`, and its parts have it as `parent`). Then group pieces that share a topic, a place, people and time, and look for the larger outcome each group serves: "the March booking goes ahead" and "the signed contract is in hand" are parts of "Run the venue rentals", not goals of their own. A candidate that would sit under a goal or proposal already there is a part of that one.
 
-Score each group on recency, the person's own effort (what they did and said counts above what was sent to them), commitments, future dates and explicit statements, and sort it:
+Score each group on recency, the person's own effort (what they did and said counts above what was sent to them), promises, future dates and explicit statements, and sort it:
 
 - **active goal:** an outcome being pursued now;
 - **ongoing responsibility:** kept up, never done;
@@ -28,11 +28,11 @@ Use 90 days for activity, 12 months for recurring patterns, and anything dated i
 
 ## 3. Write
 
-Write each goal as an outcome, and **propose** it: `--kind goal --status proposed`. Only the person accepts a goal or dismisses it (in 3rdI, SPAWN or DISMISS); you never write one as accepted, and never accept one. A proposed goal is worked on by nobody until it is accepted, so propose only what clears the bar: a commitment or a written plan, plus recent effort of the person's own. An unclear one is proposed with its doubt in `--description`. A weak one is not written.
+Write each goal as an outcome, and **propose** it: `--kind goal --status proposed`. Only the person accepts a goal or dismisses it (in 3rdI, SPAWN or DISMISS); you never write one as accepted, and never accept one. A proposed goal is worked on by nobody until it is accepted, so propose only what clears the bar: a promise or a written plan, plus recent effort of the person's own. An unclear one is proposed with its doubt in `--description`. A weak one is not written.
 
 - **One goal, one proposal.** A goal or proposal already there gets the new evidence, never a second proposal, however differently you would word it ("the child starts at the new school" and "Move the child to the new school" are one): an accepted goal as premises under it, a proposal as new parts under it or an edit (`--context`, `--description`, or `--key` to name it better).
 - **Read again right before each new goal or proposal.** Another run may have added one since you first read: compare your candidate with every goal and proposal by what it means, not its words or its case. If one matches, add to it. If the server answers that a premise with this key already exists, add to the one it names.
-- **A proposal carries its parts.** Add each part under it with `--and <proposal>` (or `--or` for an alternative): its sub-goals (`--kind goal`), its commitments and open loops as conditions, the facts it rests on, and what only the person can settle (`--await authority`). Leave out `--status`: a part is proposed, accepted and dismissed with its goal. A proposal with no parts is a small goal: fold it into a bigger one, or leave it out.
+- **A proposal carries its parts.** Add each part under it with `--and <proposal>` (or `--or` for an alternative): its sub-goals (`--kind goal`), its promises and open loops as conditions, the facts it rests on, and what only the person can settle (`--await authority`). Leave out `--status`: a part is proposed, accepted and dismissed with its goal. A proposal with no parts is a small goal: fold it into a bigger one, or leave it out.
 - A dismissed proposal is deleted; propose it again only if new evidence changes it.
 - Every key is a statement that can be true or false. Never a question or a command.
 - Cite every proposal's evidence: the log ids in `--context`, a paraphrase in `--note`. Use `--said` only for the person's exact words.
