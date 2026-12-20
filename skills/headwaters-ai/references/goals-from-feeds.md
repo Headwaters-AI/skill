@@ -49,6 +49,7 @@ Write each goal as an outcome, and **propose** it: `--kind goal --status propose
 - A dismissed proposal is deleted; propose it again only if new evidence changes it.
 - Every key is a statement that can be true or false. Never a question or a command.
 - Cite every proposal's evidence: the log ids in `--context`, a paraphrase in `--note`. Use `--said` only for the person's exact words.
+- Evidence from a file carries `refs` (its `file://` URI). Give each premise written from it `--ref <that uri>` (repeatable): when the file changes, the next sync opens that premise again, to be checked against what the file says now.
 - A date goes in the value ("by 17 December"). Mark each open loop by what waits on it: only the person can make it true (a decision, a payment, a message they send) → `--await authority`; only someone else or the world can (an answer, a delivery, a date passing) → `--await environment`, with the value naming who ("not yet: the school's answer"); an agent could do it → no `--await`, so it can be tasked. A wait on someone else usually hides a step that is the person's (follow up with them): add that step as its own part, `--await authority`, once the wait has run a week or past its due date; while the person's own request is newer than that, the wait alone is enough.
 - Present-moment facts: the person's current role and base (the latest evidence wins; when unclear, challenge rather than guess).
 - Write in bulk: `hwai state:add --jsonl <file> --state-id <id>`.

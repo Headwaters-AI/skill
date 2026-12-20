@@ -14,6 +14,7 @@ A feed reads what the person writes where they already write it, on their own ma
 | `calendar` | the events in Calendar on this Mac, a year back and a year ahead | no |
 | `notes` | Apple Notes on this Mac | no |
 | `sessions` | the person's own coding-agent sessions | no |
+| `files` | folders and files on this machine the person chooses: text, Markdown, Word, RTF, HTML, OpenDocument (PDF with `pdftotext`) | no |
 
 The Mac feeds need Full Disk Access for the app that runs `hwai`. `hwai feed:list` says which feeds this machine can read, and why not.
 
@@ -26,6 +27,7 @@ When `hwai feed:list` gives a feed a problem, walk the person through it, one st
 - **Telegram:** Telegram keeps its data encrypted, so the person exports it from Telegram Desktop (telegram.org/apps): Settings > Advanced > Export Telegram data, with Personal chats (and Private groups if they want them) and the format Machine-readable JSON, saved in `~/.headwaters/feeds/telegram`. A new export later adds what is new.
 - **Signal:** Signal for Mac, linked to the phone with its message history, and `brew install sqlcipher`. Connecting asks macOS once for Signal's key: the person chooses Allow.
 - **Gmail, Outlook:** nothing to install; connecting opens a sign-in in the browser.
+- **Files:** ask which folders hold the person's own writing and plans, then `hwai feed:connect files --path <folder>` (repeatable); `hwai feed:paths files --add <folder>` or `--remove <folder>` changes the list later. Skip folders of other people's documents, downloads and code: what Files reads becomes the person's own words. Only text is read, a file that did not change is never read again, and a changed one sends only its new paragraphs.
 
 For a source not in the table, see `build-a-feed.md`.
 
