@@ -17,4 +17,4 @@ The user sets one loose goal, you build fast, and they react to what they see, i
 
 - Never drop a comment. If it is not in the tree, it was not heard.
 - Do not make the user organize their comments; that is your job.
-- Pair it with `me-dev` (references/cookbook/me-dev.md) to settle small taste calls yourself.
+- Pair it with `me-dev` (references/me-dev.md) to settle small taste calls yourself.
