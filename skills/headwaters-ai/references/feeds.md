@@ -9,10 +9,25 @@ A feed reads what the person writes where they already write it, on their own ma
 | `gmail` | Gmail, through a Google sign-in in the browser | yes |
 | `outlook` | Outlook.com, Hotmail or Microsoft 365 mail, through a Microsoft sign-in | yes |
 | `signal` | Signal for Mac, linked to the phone with its history; needs `brew install sqlcipher` | no |
+| `whatsapp` | WhatsApp for Mac, or chats exported from the phone | no |
+| `telegram` | chats exported from Telegram Desktop as JSON | no |
+| `calendar` | the events in Calendar on this Mac, a year back and a year ahead | no |
 | `notes` | Apple Notes on this Mac | no |
 | `sessions` | the person's own coding-agent sessions | no |
 
 The Mac feeds need Full Disk Access for the app that runs `hwai`. `hwai feed:list` says which feeds this machine can read, and why not.
+
+## Setting a feed up
+
+When `hwai feed:list` gives a feed a problem, walk the person through it, one step at a time, and run `hwai feed:list` again after each:
+
+- **Full Disk Access** (Messages, Mail, Notes, Calendar, WhatsApp for Mac): System Settings > Privacy & Security > Full Disk Access, add the app that runs `hwai` (the terminal, or the desktop app), then reopen it.
+- **WhatsApp:** best is WhatsApp for Mac from the App Store, linked to the phone (open it, scan the code with the phone): it is read fresh on every pull. Without it, the person exports each chat from the phone (open the chat, More > Export chat, Without media) and saves the files in `~/.headwaters/feeds/whatsapp`. With only one exported chat, hwai cannot tell which sender is the person: ask their name as WhatsApp shows it and write `{"me": "<that name>"}` to `~/.headwaters/feeds/whatsapp.json`.
+- **Telegram:** Telegram keeps its data encrypted, so the person exports it from Telegram Desktop (telegram.org/apps): Settings > Advanced > Export Telegram data, with Personal chats (and Private groups if they want them) and the format Machine-readable JSON, saved in `~/.headwaters/feeds/telegram`. A new export later adds what is new.
+- **Signal:** Signal for Mac, linked to the phone with its message history, and `brew install sqlcipher`. Connecting asks macOS once for Signal's key: the person chooses Allow.
+- **Gmail, Outlook:** nothing to install; connecting opens a sign-in in the browser.
+
+For a source not in the table, see `build-a-feed.md`.
 
 ## Connect and sync
 
