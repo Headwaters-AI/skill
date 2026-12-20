@@ -12,7 +12,7 @@ A feed reads what the person writes where they already write it, on their own ma
 | `notes` | Apple Notes on this Mac | no |
 | `sessions` | the person's own coding-agent sessions | no |
 
-The Mac feeds need Full Disk Access for the app that runs `hwai`. `hwai feed:list` says which feeds this machine can read, and why not.
+The Mac feeds need Full Disk Access for the app that runs `hwai`. `hwai feed:list` says which feeds this machine can read, and why not. For a source not in this list, see `references/build-a-feed.md`.
 
 ## Connect and sync
 

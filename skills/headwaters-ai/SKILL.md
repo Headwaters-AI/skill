@@ -463,6 +463,7 @@ One flat folder. Read a reference when its line fits what you are doing.
 | `references/MODELS.md` | the decoders you can name, the encoder's two speeds, and how to choose among them |
 | `references/decide-and-chat-calls.md` | writing options, levels and chat threads well; undoing a compile |
 | `references/feeds.md` | connecting the person's Messages, mail, Signal or notes; modes; search; contacts |
+| `references/build-a-feed.md` | the person wants a feed hwai does not read yet (another chat app, an export): write a helper |
 | `references/goals-from-feeds.md` | "the state reflects the feeds" is open: turning feed evidence into goals |
 | `references/write-for-someone.md` | work on the person's goals needs an email or a message drafted or sent for them |
 | `references/me-dev.md` | building `@you~me-dev`, the user's developer face, from their sessions and instruction files, to make taste calls while they are away |
