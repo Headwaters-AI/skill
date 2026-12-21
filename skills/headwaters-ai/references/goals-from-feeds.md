@@ -21,6 +21,8 @@ Each evidence piece carries `goals`, what the person lets agents do to their goa
 - **`settle`:** write only the closing of a step the person's **own act** shows: their own sent message or action (a payment they sent, a reply they wrote), saying it is done, with nothing in doubt. Propose everything else.
 - **`edit`:** write what you find.
 
+A proposal waits for the person: never accept your own (`state:proposals --accept`). Anyone who can write to the state could, so the queue holds only because agents leave it to the person. A state holds at most 50 open proposals; when it is full, a proposal is refused until the person accepts or dismisses some, so write fewer and fold related changes into one.
+
 Sign everything you write or propose from a piece with its feed, `--author feed:<the piece's feed>` (for files, `feed:files`, and give its `--ref` too): that is how the person sees which feed or folder each proposal came from, and where to review it. A document is never the person's act: a plan, a draft or a clause in a file says what was written, not what was done or what they hold to, so under `settle` a file settles nothing. When several pieces with different settings bear on one change, the strictest wins. New goals are always proposed (`--status proposed`, below), and parts added under a proposal need no `--propose`: the proposal itself waits for the person. Before proposing, read what is already proposed (`hwai state:proposals --state-id <id> --json`) and never propose the same change twice. A proposed change counts as worked in.
 
 ## 2. Close what the evidence settles
