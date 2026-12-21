@@ -13,23 +13,29 @@ Evidence messages are the log's messages whose content is JSON with a `"feed"` f
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
-## What you may write: each piece's `goals`
+## What you may write: each piece's `trust`
 
-Each evidence piece carries `goals`, what the person lets agents do to their goals with what its feed or folder shows. It decides whether a change to a goal that **already exists** (accepted, not proposed) is written or proposed:
+Each evidence piece carries `trust`, how far the person trusts agents with what its feed or folder shows (`hwai feed:trust`). It decides whether a change to a goal that **already exists** (accepted, not proposed) is written or proposed, and whether ready work starts:
 
-- **`ask`:** propose every such change. Add `--propose "<why, in a line: the evidence>"` to the `state:add`, `state:edit` or `state:delete` you would have run; for a change of several writes (moving parts, folding two goals) put them in one `hwai state:propose --ops <file> --why "<why>" --state-id <id>`.
-- **`settle`:** write only the closing of a step the person's **own act** shows: their own sent message or action (a payment they sent, a reply they wrote), saying it is done, with nothing in doubt. Propose everything else.
-- **`edit`:** write what you find.
+- **`none`:** propose every such change. Add `--propose "<why>"` to the `state:add`, `state:edit` or `state:delete` you would have run; for a change of several writes (moving parts, folding two goals) put them in one `hwai state:propose --ops <file> --why "<why>" --state-id <id>`.
+- **`some`:** write only the closing of a step the person's **own act** shows: their own sent message or action (a payment they sent, a reply they wrote), saying it is done, with nothing in doubt. Propose everything else.
+- **`full`:** write what you find, and start the ready work it opens (section 6). Even here, propose a change you are not sure of, and block a step on the person (section 5) when it needs what only they can give.
+
+Older pieces carry `goals` instead: `ask` is `none`, `settle` is `some`, `edit` is `full`.
+
+**The why is for the person, in a line:** what the evidence shows and when ("your email of 19 Dec to the school says the letter was sent"), never a note about your own work ("evidence worked in", "already reflected").
+
+**Never propose only a citation.** A piece that a premise already reflects gets linked to it directly (`hwai state:edit "<key>" --context <log id> --state-id <id>`): a link changes nothing the person decides, and the server refuses a proposal that only cites.
 
 A proposal waits for the person: never accept your own (`state:proposals --accept`). Anyone who can write to the state could, so the queue holds only because agents leave it to the person. A state holds at most 50 open proposals; when it is full, a proposal is refused until the person accepts or dismisses some, so write fewer and fold related changes into one.
 
-Sign everything you write or propose from a piece with its feed, `--author feed:<the piece's feed>` (for files, `feed:files`, and give its `--ref` too): that is how the person sees which feed or folder each proposal came from, and where to review it. A document is never the person's act: a plan, a draft or a clause in a file says what was written, not what was done or what they hold to, so under `settle` a file settles nothing. When several pieces with different settings bear on one change, the strictest wins. New goals are always proposed (`--status proposed`, below), and parts added under a proposal need no `--propose`: the proposal itself waits for the person. Before proposing, read what is already proposed (`hwai state:proposals --state-id <id> --json`) and never propose the same change twice. A proposed change counts as worked in.
+Sign everything you write or propose from a piece with its feed, `--author feed:<the piece's feed>` (for files, `feed:files`, and give its `--ref` too): that is how the person sees which feed or folder each proposal came from, and where to review it. A document is never the person's act: a plan, a draft or a clause in a file says what was written, not what was done or what they hold to, so under `some` a file settles nothing. When several pieces with different trust bear on one change, the lowest wins. New goals are always proposed (`--status proposed`, below), and parts added under a proposal need no `--propose`: the proposal itself waits for the person. Before proposing, read what is already proposed (`hwai state:proposals --state-id <id> --json`) and never propose the same change twice. A proposed change counts as worked in.
 
 ## 2. Close what the evidence settles
 
 Do this first: it is what a sync is for. Compare every new piece with every open premise already in the state (unresolved, or waiting with `await`), under goals and proposals alike, by what it means, not its words. The person's own sent messages are the strongest evidence: "I wired the deposit today" settles "the deposit is paid", and a reply saying the application was accepted settles "the school confirms the application".
 
-- **Now true** (written or proposed, by its `goals`): `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`.
+- **Now true** (written or proposed, by its `trust`): `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`.
 - **Will not happen** (cancelled, refused, replaced): the same, with `--status refuted`.
 - **Moved on but not done** (the school says it will answer by Friday): edit the value and leave it open.
 - A premise that waited on the one you closed ("once the fee is paid") gets its value updated to say it can go ahead.
@@ -77,6 +83,10 @@ Read those already blocked on the person first: one already there is not added a
 ## 6. Fold duplicates
 
 Before you verify, read the state again and compare every proposal with every goal and every other proposal by what it means. Two that would be done by the same work are one, even when one names a person or a date the other leaves out. The same holds for two parts under one goal. For each pair keep the one with more parts (the older, when even): write each part the other has and the kept one lacks again under it, add its sources to `--context` and anything new to `--description`, and rename the kept one (`--key`) if a better name covers both. Then delete the other, its parts first (`hwai state:delete "<key>" --state-id <id>`). Folding two accepted goals is a change to goals that exist: unless every piece behind it is `edit`, propose it as one `state:propose`. A duplicate you notice is folded or proposed in this run, never only reported.
+
+## Ready work: propose a task
+
+A step the evidence just unblocked, with nothing left to decide (it is open, waits on no one, nobody holds it, and says what done looks like), is ready to work on. Propose it as a task: `hwai state:propose --task "<key>" --prompt "<what to do, in a line>" --why "<what made it ready>" --state-id <id>` (the person presses START). Under `full` trust, start it instead: task it to a subagent as the 3rdi skill says. Never propose a task for a step that still needs the person, and never for the person's own act (a payment, a signature).
 
 ## 7. Verify
 
