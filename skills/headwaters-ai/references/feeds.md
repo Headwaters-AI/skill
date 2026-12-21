@@ -58,6 +58,10 @@ Each folder of `files` has its own mode (`--path <folder>`): in **drafts** an ag
 
 Each feed, and each folder, also has a **goals** setting, kept the same way and set only by the person: what agents may do to the person's goals with what it shows. `ask` proposes every change, `settle` settles a step the person's own act shows and proposes the rest, `edit` writes what it finds; files default to `ask`, other feeds to `settle`. `hwai feed:goals <feed> [--path <folder>]` shows it; changing it is the person's alone. How the goal step follows it is in `goals-from-feeds.md`.
 
+The person sets both at once as a feed's **trust** (`hwai feed:trust <feed> [--path <folder>]` shows it): `none` is read and ask, `some` is drafts and settle, `full` is full and edit, and it reads back as the lower of the two. Changing it is the person's alone, like the mode.
+
+`hwai feed:every <feed>` shows nothing; it sets how often a connected feed is synced (4 hours unless the person chose otherwise, `hwai account:preferences feed_sync_seconds`). Set it only when the person asks.
+
 ## Search and contacts
 
 ```sh
