@@ -13,11 +13,21 @@ Evidence messages are the log's messages whose content is JSON with a `"feed"` f
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
+## What you may write: each piece's `goals`
+
+Each evidence piece carries `goals`, what the person lets agents do to their goals with what its feed or folder shows. It decides whether a change to a goal that **already exists** (accepted, not proposed) is written or proposed:
+
+- **`ask`:** propose every such change. Add `--propose "<why, in a line: the evidence>"` to the `state:add`, `state:edit` or `state:delete` you would have run; for a change of several writes (moving parts, folding two goals) put them in one `hwai state:propose --ops <file> --why "<why>" --state-id <id>`.
+- **`settle`:** write only the closing of a step the person's **own act** shows: their own sent message or action (a payment they sent, a reply they wrote), saying it is done, with nothing in doubt. Propose everything else.
+- **`edit`:** write what you find.
+
+A document is never the person's act: a plan, a draft or a clause in a file says what was written, not what was done or what they hold to, so under `settle` a file settles nothing. When several pieces with different settings bear on one change, the strictest wins. New goals are always proposed (`--status proposed`, below), and parts added under a proposal need no `--propose`: the proposal itself waits for the person. Before proposing, read what is already proposed (`hwai state:proposals --state-id <id> --json`) and never propose the same change twice. A proposed change counts as worked in.
+
 ## 2. Close what the evidence settles
 
 Do this first: it is what a sync is for. Compare every new piece with every open premise already in the state (unresolved, or waiting with `await`), under goals and proposals alike, by what it means, not its words. The person's own sent messages are the strongest evidence: "I wired the deposit today" settles "the deposit is paid", and a reply saying the application was accepted settles "the school confirms the application".
 
-- **Now true:** `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`.
+- **Now true** (written or proposed, by its `goals`): `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`.
 - **Will not happen** (cancelled, refused, replaced): the same, with `--status refuted`.
 - **Moved on but not done** (the school says it will answer by Friday): edit the value and leave it open.
 - A premise that waited on the one you closed ("once the fee is paid") gets its value updated to say it can go ahead.
@@ -64,7 +74,7 @@ Read those already blocked on the person first: one already there is not added a
 
 ## 6. Fold duplicates
 
-Before you verify, read the state again and compare every proposal with every goal and every other proposal by what it means. Two that would be done by the same work are one, even when one names a person or a date the other leaves out. The same holds for two parts under one goal. For each pair keep the one with more parts (the older, when even): write each part the other has and the kept one lacks again under it, add its sources to `--context` and anything new to `--description`, and rename the kept one (`--key`) if a better name covers both. Then delete the other, its parts first (`hwai state:delete "<key>" --state-id <id>`). A duplicate you notice is folded in this run, never only reported.
+Before you verify, read the state again and compare every proposal with every goal and every other proposal by what it means. Two that would be done by the same work are one, even when one names a person or a date the other leaves out. The same holds for two parts under one goal. For each pair keep the one with more parts (the older, when even): write each part the other has and the kept one lacks again under it, add its sources to `--context` and anything new to `--description`, and rename the kept one (`--key`) if a better name covers both. Then delete the other, its parts first (`hwai state:delete "<key>" --state-id <id>`). Folding two accepted goals is a change to goals that exist: unless every piece behind it is `edit`, propose it as one `state:propose`. A duplicate you notice is folded or proposed in this run, never only reported.
 
 ## 7. Verify
 
@@ -72,5 +82,5 @@ When every evidence message is worked in and no duplicate is left:
 
 ```sh
 hwai state:edit "the state reflects the feeds" --status verified \
-  --evidence "<n> evidence messages through <date>: <premises closed>, <goals added>, <updated>, <duplicates folded>, <left blocked on the person>" --state-id <id>
+  --evidence "<n> evidence messages through <date>: <premises closed>, <goals added>, <updated>, <changes proposed>, <duplicates folded>, <left blocked on the person>" --state-id <id>
 ```

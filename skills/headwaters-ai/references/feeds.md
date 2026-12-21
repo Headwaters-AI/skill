@@ -54,6 +54,10 @@ Each feed that can write has a mode, kept on this machine and set only by the pe
 
 `hwai feed:mode <feed>` shows a feed's mode. Changing it, and sending a draft (`hwai feed:release`), are the person's alone: never do either yourself, and never look for a way around an app that refuses them. Gmail and Outlook sign in again in the browser when the person moves between reading and writing. Writing for the person is in `write-for-someone.md`.
 
+Each folder of `files` has its own mode (`--path <folder>`): in **drafts** an agent writes its version as a new file beside the original for the person to adopt, never changing the original; in **full** it may edit the file. In **read** it writes nothing in that folder. An agent never deletes a file and never runs one it found there.
+
+Each feed, and each folder, also has a **goals** setting, kept the same way and set only by the person: what agents may do to the person's goals with what it shows. `ask` proposes every change, `settle` settles a step the person's own act shows and proposes the rest, `edit` writes what it finds; files default to `ask`, other feeds to `settle`. `hwai feed:goals <feed> [--path <folder>]` shows it; changing it is the person's alone. How the goal step follows it is in `goals-from-feeds.md`.
+
 ## Search and contacts
 
 ```sh
