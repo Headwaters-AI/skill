@@ -37,12 +37,13 @@ hwai group:invite <team id> <email>                     # emails a one-time code
 hwai group:join <code>                                  # takes an emailed invite
 hwai group:invite <team id> --list                      # open invites (--cancel <id> withdraws)
 hwai state:create --team <team id> --name "<the work>"    # a state the team writes
-hwai group:edit <team id> --manager <username>            # hand it over; its states go with it
+hwai group:admin <team id> <username>                   # another admin (--remove: a member again)
+hwai group:edit <team id> --manager <username>            # hand your own admin role over
 ```
 
 - A group's kind is set when it is made and never changes. A collection shares nothing.
 - A face is shared with the team only when **its owner** put it there. An invited account joins by adding a face of its own; `group:list` shows the teams it is invited to, and `group:invite <team id> --cancel <id>` declines. An email invite sends a code, which works once, with an account made with any email; an address is emailed at most once per team in 10 days, and if the email does not arrive, it may be in spam.
-- Members write the team's states; the manager owns them. A state belongs to a face or a team, never both.
+- Members write the team's states; its admins own them. A team can have several admins, each of whom can invite, edit and delete it; the last admin cannot be removed. A state belongs to a face or a team, never both.
 - A team that still owns states cannot be deleted: take each one back (`state:rename --team ""`) or close it first.
 
 ## A panel
