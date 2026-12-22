@@ -4,7 +4,8 @@ Three ways to use faces together, for different needs:
 
 | Need | Use |
 |---|---|
-| Keep a set of faces by project, client or team, and find them again | a **group** |
+| Keep a set of faces by project or client, and find them again | a **collection** (a group) |
+| Work with other people: share faces with them and keep goals together | a **team** (a group) |
 | Hear each view apart and compare them | a **panel**: the same call to each face |
 | One judgement that draws on several faces at once | a **composite** in the model string |
 
@@ -25,6 +26,22 @@ hwai group:remove <group id> @owner~alias
 - `--protocol` (at most 1,000 words) says how the faces work together: who proposes, who ranks, who has the last word. Write it before a panel runs, so the next session runs it the same way.
 - A member whose owner unpublishes or stops sharing it is kept and marked unreachable: say so rather than drop it silently.
 - `hwai face:groups <alias> --group <id>` **replaces** all of a face's memberships; use `group:add` to add one. `group:delete` removes the group, never the faces: ask the account owner first.
+
+## A team
+
+```sh
+hwai group:create --name "<name>" --kind team
+hwai group:add <team id> --face @me~<your face>          # shared with everyone on the team
+hwai group:invite <team id> <username>                  # invites that account
+hwai group:invite <team id> --list                      # open invites (--cancel <id> withdraws)
+hwai state:create --team <team id> --name "<the work>"    # a state the team writes
+hwai group:edit <team id> --manager <username>            # hand it over; its states go with it
+```
+
+- A group's kind is set when it is made and never changes. A collection shares nothing.
+- A face is shared with the team only when **its owner** put it there. An invited account joins by adding a face of its own; `group:list` shows the teams it is invited to, and `group:invite <team id> --cancel <id>` declines. Invites by email open soon.
+- Members write the team's states; the manager owns them. A state belongs to a face or a team, never both.
+- A team that still owns states cannot be deleted: take each one back (`state:rename --team ""`) or close it first.
 
 ## A panel
 
