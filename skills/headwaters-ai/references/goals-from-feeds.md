@@ -13,6 +13,15 @@ Evidence messages are the log's messages whose content is JSON with a `"feed"` f
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
+## Your teams' goals count too
+
+The face may be on teams, each with a state of its own (in `hwai state:list --json`, a state with a `team` is a team's). Read each of those as you read this one (`hwai state:get --state-id <team state> --json`) and compare the evidence with their goals too, in every step below. A piece that bears on a team's goal or step belongs to that team's state, never to a new goal here:
+
+- write it there, `--state-id <team state>`, when its `trust` lets you write;
+- else propose it from here for the team: `hwai state:propose --ops <file> --why "<why>" --target <team state> --state-id <id>` (one op is enough), which the person accepts into the team.
+
+A goal a team already has is never proposed again here, however it is worded.
+
 ## What you may write: each piece's `trust`
 
 Each evidence piece carries `trust`, how far the person trusts agents with what its feed or folder shows (`hwai feed:trust`). It decides whether a change to a goal that **already exists** (accepted, not proposed) is written or proposed, and whether ready work starts:
@@ -61,8 +70,8 @@ Use 90 days for activity, 12 months for recurring patterns, and anything dated i
 
 Write each goal as an outcome, and **propose** it: `--kind goal --status proposed`. Only the person accepts a goal or dismisses it (in 3rdI, SPAWN or DISMISS); you never write one as accepted, and never accept one. A proposed goal is worked on by nobody until it is accepted, so propose only what clears the bar: a promise or a written plan, plus recent effort of the person's own. An unclear one is proposed with its doubt in `--description`. A weak one is not written.
 
-- **One goal, one proposal.** A goal or proposal already there gets the new evidence, never a second proposal, however differently you would word it ("the child starts at the new school" and "Move the child to the new school" are one): an accepted goal as premises under it, a proposal as new parts under it or an edit (`--context`, `--description`, or `--key` to name it better).
-- **Read again right before each new goal or proposal.** Another run may have added one since you first read: compare your candidate with every goal and proposal by what it means, not its words or its case. If one matches, add to it. If the server answers that a premise with this key already exists, add to the one it names.
+- **One goal, one proposal.** A goal or proposal already there (here or in a team's state) gets the new evidence, never a second proposal, however differently you would word it ("the child starts at the new school" and "Move the child to the new school" are one): an accepted goal as premises under it, a proposal as new parts under it or an edit (`--context`, `--description`, or `--key` to name it better).
+- **Read again right before each new goal or proposal.** Another run may have added one since you first read: compare your candidate with every goal and proposal, here and in your teams' states, by what it means, not its words or its case. If one matches, add to it. If the server answers that a premise with this key already exists, add to the one it names.
 - **A proposal carries its parts.** Add each part under it with `--and <proposal>` (or `--or` for an alternative): its sub-goals (`--kind goal`), its promises and open loops as conditions, the facts it rests on, and what only the person can settle (`--await authority`). Leave out `--status`: a part is proposed, accepted and dismissed with its goal. A proposal with no parts is a small goal: fold it into a bigger one, or leave it out.
 - A dismissed proposal is deleted; propose it again only if new evidence changes it.
 - Every key is a statement that can be true or false. Never a question or a command.
