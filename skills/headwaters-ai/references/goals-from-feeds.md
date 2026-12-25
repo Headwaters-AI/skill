@@ -34,6 +34,10 @@ Each evidence piece carries `trust`, how far the person trusts agents with what 
 - **`some`:** write only the closing of a step the person's **own act** shows: their own sent message or action (a payment they sent, a reply they wrote), saying it is done, with nothing in doubt. Propose everything else.
 - **`full`:** write what you find, and start the ready work it opens ("Ready work", below). Even here, propose a change you are not sure of, and block a step on the person (section 5) when it needs what only they can give.
 
+A piece may also carry `goal` (`{"key", "state"}`): the person said its feed is about that goal. Look there first, and when `state` is not this one (a team's), hold what you propose for it with `--target <that state>`. Leave the piece out when it does not bear on the goal.
+
+A `github:` piece says what happened on a repository, not who did it: agents post under a person's account there. A merge or a closed issue settles that it was merged or closed, and a comment under the person's name is never their own act or words (`--said`).
+
 Older pieces carry `goals` instead: `ask` is `none`, `settle` is `some`, `edit` is `full`.
 
 **The why is for the person, in a line:** what the evidence shows and when ("your email of 3 May to the supplier says the order was placed"), never a note about your own work ("evidence worked in", "already reflected").
