@@ -14,12 +14,12 @@ Name it in a premise that can be true or false, then say where it is and which v
 
 ```sh
 hwai state:add "the main branch of #<handle> builds and its tests pass" "at <short commit>" --kind test --and "<the goal or project>" --state-id <id>
-hwai state:thing:location:add <handle> "$(git remote get-url origin)" --shared --state-id <id>   # only when everyone who reads the state may see it
+hwai state:thing:location:add <handle> https://<host>/<owner>/<repo> --shared --state-id <id>   # only when everyone who reads the state may see it
 hwai state:thing:location:add <handle> "$(git rev-parse --show-toplevel)" --state-id <id>         # this machine's copy, seen by the person alone
 hwai state:thing:version <handle> $(git rev-parse HEAD) --note "<what changed, in a line>" --state-id <id>
 ```
 
-An address that carries a password or token (`https://user:token@...`) is never written: strip it to `https://host/owner/repo` first.
+Write the address as `https://<host>/<owner>/<repo>`, whatever `git remote get-url origin` says: never one that carries a password or token (`https://user:token@...`).
 
 Record a new version when something a goal rests on has landed, not on every commit: each new version opens again what was read against the last one.
 
