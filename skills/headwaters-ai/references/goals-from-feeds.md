@@ -81,7 +81,7 @@ A goal is not a basket either. "Things to do with Alex" and "January" hold unrel
 
 ### When two answers are still open, ask the person's face
 
-Settle the clear cases yourself. When you have read everything that bears on a piece and it could truly go two ways, ask the face the state belongs to. Two questions are worth asking: **which goal it serves**, and **whether it matters to them at all**.
+Settle the clear cases yourself. When you have read everything that bears on a piece and it could truly go two ways, ask the face the state belongs to. Two questions are worth asking, each on its own: **which goal it serves**, and **whether it is worth their attention**. The first does not answer the second: a thing can belong to a goal and still not matter.
 
 Only when the face's trust is `some` or `full` (`hwai face:get <alias> --json`, `trust`), and the piece's own `trust` is not `none`. Five questions a run at most, the ones where most hangs on the answer. If the face has nothing compiled, or a call fails, decide without it.
 
@@ -93,9 +93,11 @@ hwai maestro:decide --face @<owner>~<alias> --type choice --json \
   --option 'none="None of these: it can be left out"'
 ```
 
+For the second, the same file and other options: `--question "Is this worth their attention: \"<it, in a line>\"?"`, `--option raise="Yes: put it in front of them, they would want to decide on it"`, `--option note="Keep it as a note under its goal, and do not ask them anything"`, `--option leave="No: leave it out, they would not miss it"`.
+
 - **The file holds what a judge would need:** each goal that could apply, with its description, and the few steps nearest to the piece (`hwai state:get --query "<the piece>" --state-id <id>`). Never the whole state. Leave out your own view, passwords and account numbers.
 - **Never `--causal-state` here:** it would write the question into the person's own state.
-- Options are two to four, worded evenly, and always include leaving it out.
+- Options are two to four, worded evenly, and always include leaving it out. Put the news itself at the end of the file, with its date and who it is from.
 
 **The answer is advice.** It breaks a tie; it never outweighs what the evidence says, never settles a step, and never lets you write more than the piece's `trust` does. Under half on its first choice (read `probabilities`, not `confidence`) is no answer: decide as you would have. When the face says to leave a piece out, leave it out only if you were already in doubt, and count it in your last line. When its answer decided something, say so at the end of the why, in the person's terms: "your face would put this under the bakery (72%)". Never say it when it did not.
 

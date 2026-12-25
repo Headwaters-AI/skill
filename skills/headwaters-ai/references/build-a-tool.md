@@ -29,7 +29,8 @@ D=~/.headwaters/tools/<handle>; mkdir -p "$D/data" && cd "$D" && git init -q
 ```
 
 - **`README.md`:** the goal and the step it serves, what it reads, what each reading means, how to remove it.
-- **`check`:** an executable that needs no arguments, finishes in under a minute, and prints one line of JSON: `{"holds": true, "reading": "<what it saw, in plain words, with the numbers>", "at": "<ISO time>"}`. `holds` is true, false, or null when it could not tell. **Null is never true:** a missing file or a parse error is null.
+- **`check`:** an executable that needs no arguments, finishes in under a minute, and prints one line of JSON: `{"holds": true, "reading": "<what it saw, in plain words, with the numbers>", "at": "<ISO time>"}`. `holds` is true, false, or null when it could not tell. **Null is never true:** a missing file, a parse error, or data that stopped being updated is null.
+- **One optional argument:** the place to read instead of the real one, so it can be tested on made-up cases.
 - **`page.html`** only if the person would look at it: one file, opened from disk, nothing loaded from the web.
 - Use what the machine has (Python 3, Node, a shell). No packages to install, no server, no database: a file in `data/`.
 - **Copy in only what it needs,** and no passwords, keys or account numbers.
@@ -55,7 +56,7 @@ hwai state:thing:version <handle> $(git -C ~/.headwaters/tools/<handle> rev-pars
 hwai state:add "#<handle> shows <what it senses>" "not run yet" --kind test --and "<the step or goal it serves>" --ttl <seconds a reading stays good> --state-id <id>
 ```
 
-The first two write nothing until a premise names `#<handle>`, so add the test first if they say so. At trust `some` the test is a new step, so add `--propose`; a tool built before the person accepts it waits, unrun.
+The first two write nothing until a premise names `#<handle>`, so add the test first if they say so. When the step is already there (a proposal the person accepted), make it the test instead of adding one: `hwai state:edit "#<handle> shows <what it senses>" --kind test --ttl <seconds> --state-id <id>`. At trust `some` the test is a new step, so add `--propose`; a tool built before the person accepts it waits, unrun.
 
 ## 4. Run it
 
@@ -63,12 +64,14 @@ A tool is due when its test is open or its last reading has run out. Run it in t
 
 ```sh
 hwai state:edit "#<handle> shows <what it senses>" --status verified --evidence "<the reading>" --state-id <id>   # holds: true
-hwai state:edit "#<handle> shows <what it senses>" --status refuted  --evidence "<the reading>" --state-id <id>   # holds: false
+hwai state:edit "#<handle> shows <what it senses>" --status open --value "<the reading>" --evidence "<the reading>" --state-id <id>   # holds: false
 ```
 
-On null, leave the status, say why in `--note`, and mend the tool. A reading that turned false is news: look at the step it serves, and bring it to the person only if it needs them.
+**Never record a false reading as `refuted`:** that says the goal itself has failed, for one bad week. Open says it does not hold now, and keeps the tool due.
 
-You run it when you tend the goals. **It never runs by itself** (launchd, cron, a login item) unless the person said yes to that.
+On null, leave the status as it is, say why in `--note`, and mend the tool. A reading that turned false is news: look at the step it serves, and bring it to the person only if it needs them.
+
+You run it when you tend the goals, however often the proposal said it would report. **It never runs by itself** (launchd, cron, a login item) unless the person said yes to that.
 
 ## 5. Keep it, change it, end it
 
