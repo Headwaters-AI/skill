@@ -17,7 +17,7 @@ Read the log back to `through`. When that premise is not there yet, read the las
 
 **Only the person's own acts count.** Take:
 
-- **Proposals they answered.** A `proposal` item with an `outcome` (`accepted` or `dismissed`) and the author `person`. The item that opened it, with the same `proposal_id`, says what was offered and why.
+- **Proposals they answered.** A `proposal` item with an `outcome` (`accepted` or `dismissed`) and the author `person`. The item that opened it, whose `call_id` is that `proposal_id`, says what was offered and why.
 - **Goals they took or cleared.** A `premise` item by `person` that sets a proposed goal to `stated` (taken), and a `withdraw` item by `person` (cleared); its `key` names the goal, and the item that first added it says what it was.
 - **Their words.** Anything recorded with `said`, and the `said` of an evidence message (JSON with a `"feed"` field).
 - **Their own acts in evidence:** something they sent, paid, booked, agreed to or turned down.
@@ -36,14 +36,14 @@ A quick press with no words is weak evidence: a cleared proposal may only have b
 
 ## 3. Write it down
 
-One text for the night, about the person, by name (`hwai face:get me` has it), a short paragraph for each matter:
+One text for the night, about the person, by name (`hwai face:get me` has it; call them "they" unless the face says otherwise, and never guess from the name), a short paragraph for each matter:
 
 - the situation, so that someone who was not there follows it;
 - what the options were, including the ones passed over: those the record shows, or simply doing it or not, never ones you imagine;
 - what they chose, and the day (times only when they matter);
 - their exact words, in quotation marks, if there are any.
 
-**Record, never explain.** Write a reason only when they gave it, in their words. Do not say what the choice shows about them, what they are like or what they must have felt, and do not sum up. "She turned down the larger order and kept Saturdays free" is a record; "She values rest over money" is a guess.
+**Record, never explain.** Write a reason only when they gave it, in their words. Do not say what the choice shows about them, what they are like or what they must have felt, and do not sum up. "They turned down the larger order and kept Saturdays free" is a record; "They value rest over money" is a guess.
 
 Taking a suggested step is planning to do it, not having done it: say which. Say plainly when it is uncertain what they meant, but never write about the log, the feeds or the app. Leave out passwords, account and card numbers, and other people's private matters that the choice does not need.
 
@@ -92,9 +92,16 @@ If a compile is refused for lack of allowance or credit, stop there and say so.
 
 ```sh
 hwai state:edit "~me has learned from its person" --state-id <id> --value '{"through": "<the time you were started, ISO>"}' \
-  --status verified --evidence "<n> choices kept, <n> questions, <n> right, <n> texts compiled"
+  --status verified --evidence "<n> choices kept, <n> questions, <n> right, <n> texts sent to compile"
 ```
 
-If the premise is not there, add it with `state:add` and the same value, under "all feeds up to date" (`--and`) when that goal exists. Do this on a quiet night too, or the same day is read again.
+The first night the premise is not there. Add it instead, leaving out `--and` when the state has no goal "all feeds up to date":
 
-Reply with one line: choices kept, questions asked and how many were right, texts compiled.
+```sh
+hwai state:add "~me has learned from its person" '{"through": "<the time you were started, ISO>"}' --state-id <id> \
+  --kind test --status verified --and "all feeds up to date" --note "<n> choices kept, <n> questions, <n> right, <n> texts sent to compile"
+```
+
+Do this on a quiet night too, or the same day is read again.
+
+Reply with one line: choices kept, questions asked and how many were right, texts sent to compile (they compile on their own later that night).
