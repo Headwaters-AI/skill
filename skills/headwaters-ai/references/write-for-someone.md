@@ -14,12 +14,14 @@ hwai feed:list --json        # each feed's "mode" (read, drafts or full) and the
 
 Never change a mode and never send a draft yourself: an app that refuses either from an agent (3rdI does) is the person's safeguard, and a way around it breaks their trust.
 
+A connector feed (`connector:claude_ai_Gmail`) has a trust instead of a mode, shown as `trust` in `hwai feed:status --json`: `none` means read, `some` means drafts, `full` means full. You draft and send with the connector's own tools, within that trust.
+
 ## 1. Find the thread
 
 Answer on the channel the conversation already lives on. Find it in the person's own messages:
 
 ```sh
-hwai feed:search gmail "<words>" --from "<them>" --json    # or imessage, mail, outlook
+hwai feed:search mail "<words>" --from "<them>" --json    # or imessage, outlook; for a connector, its own search
 ```
 
 Each hit names its conversation (`conversation.id`). Reply into it with `--thread <id>`: a reply needs no `--to` or `--subject`, they come from the thread. Write to someone new with `--to` (an address; for Messages a number, or a name in their Contacts). Not sure who someone is, or which address to use? `hwai feed:contacts "<name, number or address>" --json`. Never guess between two people with the same name.
@@ -32,10 +34,12 @@ Read how they write to this person (the thread you found, and their own face) an
 
 ```sh
 hwai feed:send <feed> --thread <id> --body-file reply.txt --json
-hwai feed:send gmail --to sam@example.com --subject "Friday" --body "..." --json
+hwai feed:send mail --to sam@example.com --subject "Friday" --body "..." --json
 ```
 
 In drafts mode the reply holds `draft`, a pointer (`gmail-draft:<id>`, `outlook-draft:<id>`, or `outbox://<machine>/<id>` for a draft kept on this machine). The text itself never goes to Headwaters: never copy it into a state. `hwai feed:outbox` lists the drafts kept on this machine.
+
+Through a connector, make the draft with its own tool (Gmail's `create_draft`, with `replyToMessageId` for a reply). Its pointer is `connector:<server>-draft:<the draft's id>`.
 
 ## 4. Put the pointer on the premise
 
