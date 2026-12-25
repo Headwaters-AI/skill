@@ -30,7 +30,7 @@ Leave out whatever an agent or a face wrote, decided or accepted, whatever has n
 
 Most of a day is routine. Keep a matter only when there was a real alternative: they took one thing over another, turned something down, changed their mind, spent money or time where they need not have, or said what they think of something.
 
-A quick press with no words is weak evidence: a cleared proposal may only have been a duplicate or badly worded. Keep a lone press only when what was offered shows what was at stake (a price, a commitment, something given up), and never ask a question about it. Several of a kind mean something.
+A quick press with no words is weak evidence: a cleared proposal may only have been a duplicate or badly worded. Keep a lone press only when what was offered shows what was at stake (a price, a long contract, something given up), and never ask a question about it. Several of a kind mean something.
 
 **If nothing is worth keeping, write nothing.** Go to step 6. That is a normal night.
 
