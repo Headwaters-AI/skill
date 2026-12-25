@@ -13,7 +13,7 @@ hwai state:get --state-id <id> --synopsis          # what the state already hold
 hwai state:get --state-id <id> --log --json        # the log, a page at a time (--after <last id> while has_more)
 ```
 
-Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet: each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (a promise, a plan, a booking, an open loop on the person or on someone else, a deadline, a fact), the people, the dates, the source ids, and sometimes the person's exact words.
+Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet (the test "the state reflects the feeds" does not count): each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (a promise, a plan, a booking, an open loop on the person or on someone else, a deadline, a fact), the people, the dates, the source ids, and sometimes the person's exact words.
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
@@ -79,6 +79,28 @@ A goal is not a basket either. "Things to do with Alex" and "January" hold unrel
 
 **One goal, one truth.** Too broad is as useless as too small: "my life is in order" could hold everything, so it says nothing. Before joining two matters, ask: if one went badly, would the person say the *other* is in trouble too? If not, they are separate goals, even when they share people, a household or a place: "our home is sound" and "I am close to my brother" both concern family, and are two. A name that needs "and", or a description that lists unlike things, is usually two goals.
 
+### When two answers are still open, ask the person's face
+
+Settle the clear cases yourself. When you have read everything that bears on a piece and it could truly go two ways, ask the face the state belongs to. Two questions are worth asking, each on its own: **which goal it serves**, and **whether it is worth their attention**. The first does not answer the second: a thing can belong to a goal and still not matter.
+
+Only when the face's trust is `some` or `full` (`hwai face:get <alias> --json`, `trust`), and the piece's own `trust` is not `none`. Five questions a run at most, the ones where most hangs on the answer. If the face has nothing compiled, or a call fails, decide without it.
+
+```sh
+hwai maestro:decide --face @<owner>~<alias> --type choice --json \
+  --state-file <file> --question "A new piece of news: \"<it, in a line>\". Which part of their life does it serve?" \
+  --option 'bakery="the bakery is on solid ground: the shop, its people and its money"' \
+  --option 'strong="I am strong and well: training, sleep and food"' \
+  --option 'none="None of these: it can be left out"'
+```
+
+For the second, the same file and other options: `--question "Is this worth their attention: \"<it, in a line>\"?"`, `--option raise="Yes: put it in front of them, they would want to decide on it"`, `--option note="Keep it as a note under its goal, and do not ask them anything"`, `--option leave="No: leave it out, they would not miss it"`.
+
+- **The file holds what a judge would need:** each goal that could apply, with its description, and the few steps nearest to the piece (`hwai state:get --query "<the piece>" --state-id <id>`). Never the whole state. Leave out your own view, passwords and account numbers.
+- **Never `--causal-state` here:** it would write the question into the person's own state.
+- Options are two to four, worded evenly, and always include leaving it out. Put the news itself at the end of the file, with its date and who it is from.
+
+**The answer is advice.** It breaks a tie; it never outweighs what the evidence says, never settles a step, and never lets you write more than the piece's `trust` does. Under half on its first choice (read `probabilities`, not `confidence`) is no answer: decide as you would have. When the face says to leave a piece out, leave it out only if you were already in doubt, and count it in your last line. When its answer decided something, say so at the end of the why, in the person's terms: "your face would put this under the bakery (72%)". Never say it when it did not.
+
 Weigh each group on recency, the person's own effort (what they did and said counts above what was sent to them), promises, future dates and explicit statements.
 
 Use 90 days for activity, 12 months for recurring patterns, and anything dated in the future. A request from someone else is not the person's until they took it on.
@@ -94,7 +116,7 @@ Use 90 days for activity, 12 months for recurring patterns, and anything dated i
 - Every key is a statement that can be true or false. Never a question or a command.
 - Cite every proposal's evidence: the log ids in `--context`, a paraphrase in `--note`. Use `--said` only for the person's exact words.
 - Evidence from a file carries `refs` (its `file://` URI). Give each premise written from it `--ref <that uri>` (repeatable): when the file changes, the next sync opens that premise again, to be checked against what the file says now.
-- A date goes in the value ("by 17 December"). Mark each open loop by what waits on it: only the person can make it true (a decision, a payment, a message they send) → `--await authority`; only someone else or the world can (an answer, a delivery, a date passing) → `--await environment`, with the value naming who ("not yet: the supplier's answer"); an agent could do it → no `--await`, so it can be tasked. A wait on someone else usually hides a step that is the person's (follow up with them): add that step as its own part, `--await authority`, once the wait has run a week or past its due date; while the person's own request is newer than that, the wait alone is enough.
+- A date goes in the value ("by 17 December"). Mark each open loop by what waits on it: only the person can make it true (a decision, a payment, a message they send) → `--await authority`; only someone else or the world can (an answer, a delivery, a date passing) → `--await environment`, with the value naming who ("not yet: the supplier's answer"). When there is nothing to do about it before some day, add `--await-from <date>`: until then it is waiting and out of the person's way, and on that day it is theirs. Choose the first day they could usefully act, not the deadline: a review due on 25 March that needs an appointment starts two or three weeks before. Do the same for one already there with a date only in its value (`hwai state:edit "<key>" --await-from <date>`; it changes nothing they decided, so write it whatever the trust, unless you are unsure of the day). An agent could do it → no `--await`, so it can be tasked. A wait on someone else usually hides a step that is the person's (follow up with them): add that step as its own part, `--await authority`, once the wait has run a week or past its due date; while the person's own request is newer than that, the wait alone is enough.
 - Present-moment facts: the person's current role and base (the latest evidence wins; when unclear, challenge rather than guess).
 - Write in bulk: `hwai state:add --jsonl <file> --state-id <id>`.
 - A contradiction **edits** the premise it contradicts (`hwai state:edit`), keeping the source of the change; never add a second premise beside it.
@@ -102,9 +124,9 @@ Use 90 days for activity, 12 months for recurring patterns, and anything dated i
 
 ## 5. Block on the person only for what the evidence could not settle
 
-What only the person can settle is a condition with `--await authority`, under the goal or proposal it bears on, never loose in the state. **Write each as a statement, never a question:** the key is what would be true ("the signed lease is back", not "Has the signed lease come back?"), and the person's answer verifies or refutes it. Its value is the answer still missing ("not yet"); why it matters goes in `--note` or `--description`.
+**Blocked means it needs them now.** What only the person can settle is a condition with `--await authority` (and `--await-from` when its day is still to come), under the goal or proposal it bears on, never loose in the state. **Write each as a statement, never a question:** the key is what would be true ("the signed lease is back", not "Has the signed lease come back?"), and the person's answer verifies or refutes it. Its value is the answer still missing ("not yet"); why it matters goes in `--note` or `--description`.
 
-Read those already blocked on the person first: one already there is not added again. Proposals need no confirmation: accepting or dismissing them is the confirmation. Rank by how much the goal matters times how unsure you are times how much hangs on the answer. Block on the most valuable and stop when the next would change little: five at most. Block now only for what changes the next week; record the rest and raise it when that goal comes up. Record each answer with `--said`.
+Read those already blocked on the person first: one already there is not added again. Proposals need no confirmation: accepting or dismissing them is the confirmation. Rank by how much the goal matters times how unsure you are times how much hangs on the answer. Block on the most valuable and stop when the next would change little: five at most. Block now only for what changes the next week; give the rest the day it matters with `--await-from`. Record each answer with `--said`.
 
 ## 6. Consolidate: fewer, bigger goals
 
@@ -150,5 +172,5 @@ When every evidence message is worked in, no duplicate is left, and **everything
 
 ```sh
 hwai state:edit "the state reflects the feeds" --status verified \
-  --evidence "<n> evidence messages through <date>: <premises closed>, <steps added>, <goals proposed>, <consolidations proposed>, <top level: n goals, n moved by a proposal, 0 left over>, <duplicates folded>, <left out>, <left blocked on the person>" --state-id <id>
+  --evidence "<n> evidence messages through <date>: <premises closed>, <steps added>, <goals proposed>, <consolidations proposed>, <top level: n goals, n moved by a proposal, 0 left over>, <duplicates folded>, <questions put to the face>, <left out>, <left blocked on the person>" --state-id <id>
 ```
