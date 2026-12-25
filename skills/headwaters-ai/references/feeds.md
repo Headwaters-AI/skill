@@ -6,7 +6,9 @@ A feed reads what the person writes where they already write it, on their own ma
 | --- | --- | --- |
 | `imessage` | Messages on this Mac (iMessage and SMS) | yes |
 | `mail` | Apple Mail on this Mac | yes |
-| `gmail` | Gmail, through a Google sign-in in the browser | yes |
+| `connector:claude_ai_Gmail` | Gmail, through the connector in the person's agent app | yes, through the connector |
+| `connector:claude_ai_Google_Calendar` | Google Calendar, the same way, up to a year ahead | no |
+| `github:<owner>/<repo>` | a repository's issues and pull requests, with their `gh` sign-in | no |
 | `outlook` | Outlook.com, Hotmail or Microsoft 365 mail, through a Microsoft sign-in | yes |
 | `signal` | Signal for Mac, linked to the phone with its history; needs `brew install sqlcipher` | no |
 | `whatsapp` | WhatsApp for Mac, or chats exported from the phone | no |
@@ -26,7 +28,8 @@ When `hwai feed:list` gives a feed a problem, walk the person through it, one st
 - **WhatsApp:** best is WhatsApp for Mac from the App Store, linked to the phone (open it, scan the code with the phone): it is read fresh on every pull. Without it, the person exports each chat from the phone (open the chat, More > Export chat, Without media) and saves the files in `~/.headwaters/feeds/whatsapp`. With only one exported chat, hwai cannot tell which sender is the person: ask their name as WhatsApp shows it and write `{"me": "<that name>"}` to `~/.headwaters/feeds/whatsapp.json`.
 - **Telegram:** Telegram keeps its data encrypted, so the person exports it from Telegram Desktop (telegram.org/apps): Settings > Advanced > Export Telegram data, with Personal chats (and Private groups if they want them) and the format Machine-readable JSON, saved in `~/.headwaters/feeds/telegram`. A new export later adds what is new.
 - **Signal:** Signal for Mac, linked to the phone with its message history, and `brew install sqlcipher`. Connecting asks macOS once for Signal's key: the person chooses Allow.
-- **Gmail, Outlook:** nothing to install; connecting opens a sign-in in the browser.
+- **Gmail, Google Calendar:** the person adds the connector in their agent app (in Claude Code, `/mcp`) and signs in there; see Connectors below. The older `gmail` feed, with a browser sign-in of its own, goes on working where it is connected.
+- **Outlook:** nothing to install; connecting opens a sign-in in the browser.
 - **Files:** ask which folders hold the person's own writing and plans, then `hwai feed:connect files --path <folder>` (repeatable); `hwai feed:paths files --add <folder>` or `--remove <folder>` changes the list later. Skip folders of other people's documents, downloads and code: what Files reads becomes the person's own words. Only text is read, a file that did not change is never read again, and a changed one sends only its new paragraphs.
 
 For a source not in the table, see `build-a-feed.md`.
@@ -35,14 +38,26 @@ For a source not in the table, see `build-a-feed.md`.
 
 ```sh
 hwai feed:list --json                          # every feed, whether it is connected, its mode
-hwai feed:connect gmail --face me              # signs in where the feed needs it; the first pull reads 365 days back
+hwai feed:connect outlook --face me            # signs in where the feed needs it; the first pull reads 365 days back
 hwai feed:connect imessage --exclude "<a contact or chat to leave out>"
 hwai feed:pull --all --face me                 # read what is new and sort it
 hwai feed:status --face me --json              # the last pull, when the next is due, and what failed
-hwai feed:disconnect gmail --face me           # stops reading and forgets the sign-in on this machine
+hwai feed:disconnect outlook --face me         # stops reading and forgets the sign-in on this machine
 ```
 
 A pull reads only what is new since the last one. `--window` sets how far back the first pull reads (365 days by default). `hwai feed:pull --plan` prints the sorting work as JSON so your own model can do it, and `--apply` finishes it with your answers. `--unattended` is for a schedule: it never bills credits.
+
+## Connectors
+
+Any MCP server or plugin in the person's agent app can be a feed: `hwai feed:connect connector:<server>`. In 3rdI, ADD FEED connects it and 3rdI does the syncing. Elsewhere hwai holds no sign-in to it, so you make the calls:
+
+1. `hwai feed:pull connector:<server> --plan --given - --json`, with `[]` on stdin.
+2. When it answers `{"calls": [{"tool", "args"}]}`, make each call on that connector, then run step 1 again with every answer so far: `[{"tool", "args", "result"}]`. The calls only read.
+3. Once it answers with batches, sort them as for any feed, and give the same list to `--apply` as `given`. Keep none of it in a file.
+
+hwai reads Gmail and Google Calendar this way. Read any other connector yourself, for what bears on the person's plans, and record it with `hwai feed:mark`.
+
+`hwai feed:search` covers only the feeds hwai reads itself. To search a connector, use its own search.
 
 ## Modes: what agents may do with a feed
 
@@ -65,7 +80,7 @@ The person sets both at once as a feed's **trust** (`hwai feed:trust <feed> [--p
 ## Search and contacts
 
 ```sh
-hwai feed:search gmail "<words>" --from "<them>" --json        # the person's own messages, on this machine
+hwai feed:search mail "<words>" --from "<them>" --json         # the person's own messages, on this machine
 hwai feed:contacts "<name, number or address>" --json           # who someone is, from the Contacts on this Mac
 ```
 
