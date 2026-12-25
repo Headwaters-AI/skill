@@ -31,7 +31,7 @@ hwai runs it with one verb as its argument and a JSON request on stdin, and read
 | verb | request | answer |
 | --- | --- | --- |
 | `describe` | `{}` | `{"title", "from", "medium", "can": [...], "problem"?}` |
-| `read` | `{"self", "cursor", "since"?, "exclude", "limit"?}` | `{"chunks": [...], "next": {"imported_through"}, "counts": {}}` |
+| `read` | `{"self", "cursor", "since"?, "exclude", "limit"?}` | `{"chunks": [...], "next": {"imported_through"}, "counts": {"read", "mine"}}` |
 | `search` | `{"query": {"words", "since"?, "until"?, "from"?, "limit"}, "self"}` | `{"hits": [...]}` |
 | `sign-in`, `sign-out` | `{"write"}`, `{}` | `{}` |
 | `send` | `{"to"?, "body", "subject"?, "thread"?}` | `{"id"}` |
