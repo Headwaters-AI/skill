@@ -13,7 +13,7 @@ hwai state:get --state-id <id> --synopsis          # what the state already hold
 hwai state:get --state-id <id> --log --json        # the log, a page at a time (--after <last id> while has_more)
 ```
 
-Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet: each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (a promise, a plan, a booking, an open loop on the person or on someone else, a deadline, a fact), the people, the dates, the source ids, and sometimes the person's exact words.
+Evidence messages are the log's messages whose content is JSON with a `"feed"` field. Work only those no premise cites yet (the test "the state reflects the feeds" does not count): each premise you write lists the ids of the messages it rests on in `--context`, so a later run skips what is already worked in. Each piece has a kind (a promise, a plan, a booking, an open loop on the person or on someone else, a deadline, a fact), the people, the dates, the source ids, and sometimes the person's exact words.
 
 A person named only by a number or an address, or a first name two people share: look them up with `hwai feed:contacts "<name, number or address>" --json` and write the name Contacts gives. Never guess which of two people is meant.
 
@@ -97,7 +97,7 @@ hwai maestro:decide --face @<owner>~<alias> --type choice --json \
 - **Never `--causal-state` here:** it would write the question into the person's own state.
 - Options are two to four, worded evenly, and always include leaving it out.
 
-**The answer is advice.** It breaks a tie; it never outweighs what the evidence says, never settles a step, and never lets you write more than the piece's `trust` does. Under half for its first choice is no answer: decide as you would have. When the face says to leave a piece out, leave it out only if you were already in doubt, and count it in your last line. When its answer decided something, say so at the end of the why, in the person's terms: "your face would put this under the bakery (72%)". Never say it when it did not.
+**The answer is advice.** It breaks a tie; it never outweighs what the evidence says, never settles a step, and never lets you write more than the piece's `trust` does. Under half on its first choice (read `probabilities`, not `confidence`) is no answer: decide as you would have. When the face says to leave a piece out, leave it out only if you were already in doubt, and count it in your last line. When its answer decided something, say so at the end of the why, in the person's terms: "your face would put this under the bakery (72%)". Never say it when it did not.
 
 Weigh each group on recency, the person's own effort (what they did and said counts above what was sent to them), promises, future dates and explicit statements.
 
