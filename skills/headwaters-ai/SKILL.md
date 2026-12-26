@@ -467,6 +467,7 @@ One flat folder. Read a reference when its line fits what you are doing.
 | `references/goals-from-feeds.md` | "the state reflects the feeds" is open: closing what feed evidence settles, and working the rest into the person's few big, lasting goals |
 | `references/learn-each-night.md` | keeping a person's own face current: writing down what they chose each day, testing the face on it, then compiling it |
 | `references/tend-goals.md` | the nightly look at the person's goals: the one useful thing to do for each without them, or nothing |
+| `references/what-helps-most.md` | choosing, out of everything blocked on the person, the three things that set the most agent work free |
 | `references/build-a-tool.md` | a step of a goal has to be watched or worked out again and again: building a small local tool that reports into it, running it, retiring it |
 | `references/connect-a-repo.md` | a git repository serves a goal: the code as a `#thing`, its issues as a feed |
 | `references/write-for-someone.md` | work on the person's goals needs an email or a message drafted or sent for them |
