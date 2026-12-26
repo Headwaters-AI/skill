@@ -8,8 +8,11 @@ Run this after a sync, or when the state has changed. It chooses and explains; i
 
 ```sh
 hwai state:leverage --state-id <id> --json   # what the logic says of each step blocked on the person
-hwai state:get --state-id <id> --json        # the purpose, the goals, and what every step says
+hwai state:get --state-id <id>               # the purpose, the goals and every step, a line each
+hwai state:get "<key>" --state-id <id>       # one step in full: only for those you may choose
 ```
+
+Read the outline, take the ten or so steps that could matter, and read only those in full: a whole state in full is long.
 
 `state:leverage` gives, for each step:
 
@@ -58,7 +61,7 @@ The value:
 {"through": "<when you were started, ISO>", "base": "<the text you were given for it, if any>",
  "picks": [{"key": "<the step's key, exactly>", "do": "<what to do, up to 70 characters>",
             "frees": "<what happens next because of it, up to 110 characters>",
-            "minutes": 5, "cost": "<only if it costs money>", "needs": "<only if someone else must take part>"}]}
+            "minutes": 5, "cost": "<only if it costs money>", "needs": "<only who else must take part>"}]}
 ```
 
 - `picks` is best first, five at most. The first three are shown; the others take their place as those are settled.
