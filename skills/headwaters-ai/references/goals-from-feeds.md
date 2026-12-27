@@ -178,7 +178,7 @@ Before you verify, read the state again and compare every proposal with every go
 
 ## Ready work: propose a task
 
-A step the evidence just unblocked, with nothing left to decide (it is open, waits on no one, nobody holds it, and says what done looks like), is ready to work on. Propose it as a task: `hwai state:propose --task "<key>" --prompt "<what to do, in a line>" --why "<what made it ready>" --state-id <id>` (the person presses START). Under `full` trust, start it instead: task it to a subagent as the 3rdi skill says. Never propose a task for a step that still needs the person, and never for the person's own act (a payment, a signature).
+A step the evidence just unblocked, with nothing left to decide (it is open, waits on no one, nobody holds it, and says what done looks like), is ready to work on. Propose it as a task: `hwai state:propose --task "<key>" --prompt "<what to do>" --why "<what made it ready>" --state-id <id>` (the person starts it). Write the prompt like a git commit: its first line is what the person reads, under 80 characters, plain, with no ids ("read the supplier's thread and draft a reply"); everything the agent needs (ids, limits, what to show) goes on the lines after it. Under `full` trust, start it instead: task it to a subagent as the 3rdi skill says. Never propose a task for a step that still needs the person, and never for the person's own act (a payment, a signature).
 
 ## Offers: what would help a goal, beside the state
 

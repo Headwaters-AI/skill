@@ -49,7 +49,7 @@ hwai state:task "<key>" <your name> --release --state-id <id>
 - A new step is proposed (`--propose "<why>"`), even one your own work showed, unless the trust is `full`.
 - New files go in `~/Documents/3rdI/<goal, in a few words>/`, never among the person's own.
 - A "Challenge due" notice is for work done with the person: leave it at night.
-- If it turns out larger than an hour or so of work, stop and propose it as a task instead: `hwai state:propose --task "<key>" --prompt "<what to do>" --why "<what makes it worth it>"`.
+- If it turns out larger than an hour or so of work, stop and propose it as a task instead: `hwai state:propose --task "<key>" --prompt "<what to do>" --why "<what makes it worth it>"`. The prompt's first line is what the person reads: short, plain, no ids; the details go on the lines after it.
 
 **When a tool would do it better than you,** because the same thing must be watched or worked out again and again, build one: `references/build-a-tool.md`.
 
