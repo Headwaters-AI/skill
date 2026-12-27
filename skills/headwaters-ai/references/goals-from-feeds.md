@@ -6,6 +6,8 @@ Each `hwai feed:pull` writes what it found as evidence messages in the face stat
 
 **People are often lost in their goals and cannot name them, so finding them is your job.** Feeds show what demands the person's attention, which is not the same as what matters to them. A message is never a goal: ask what larger truth in their life it bears on.
 
+**The first sync of an empty state** (no goal in it, accepted or proposed, besides "all feeds up to date") does one thing: it proposes **one to three goals**, the largest truths the evidence supports, each with the few parts it shows. No tasks, no offers, no questions to the person, and never a fourth goal: these are the first things they see of their own life here, one at a time. One that is right beats three that fill the space. Put the strongest first, then go straight to section 8.
+
 ## 1. Read the evidence
 
 ```sh
@@ -35,6 +37,12 @@ Each evidence piece carries `trust`, how far the person trusts agents with what 
 - **`full`:** write what you find, and start the ready work it opens ("Ready work", below). Even here, propose a change you are not sure of, and block a step on the person (section 5) when it needs what only they can give.
 
 A piece may also carry `goal` (`{"key", "state"}`): the person said its feed is about that goal. Look there first, and when `state` is not this one (a team's), hold what you propose for it with `--target <that state>`. Leave the piece out when it does not bear on the goal.
+
+**An account that has never paid works on one goal.** Its state's JSON read has a `working_goal` (the goal's key, or `null` when none is chosen yet); any other state has no such field. The first change to an accepted goal chooses it, and the server refuses changes to the others until the account pays. So, whatever a piece's `trust`:
+
+- `null`: write nothing to an accepted goal, and start no work: propose it. The person chooses their goal by accepting, never you by writing. Linking a source is free.
+- a goal: write to that one as `trust` allows. For the others, propose as always: accepting is then what asks the person to join. Never retry a refused write another way.
+- New goals, with all their parts in one write, are always free.
 
 A `github:` piece says what happened on a repository, not who did it: agents post under a person's account there. A merge or a closed issue settles that it was merged or closed, and a comment under the person's name is never their own act or words (`--said`).
 
@@ -162,6 +170,8 @@ hwai state:propose --ops <file> --why "<what they have in common, in a line>" --
 
 **The warm-up.** For about the first week of a person's feeds, or while they have fewer than three accepted goals, you know little of their life. Go back over everything known on each run, not only the new pieces, and expect to redraw the set: a better broad goal now is worth more than three small ones kept.
 
+**A purpose emerges; it is never asked for.** When the state has three or more accepted goals, has none marked `purpose`, and one truth runs through all of them ("I build places where people gather"), propose it as the state's purpose, at most once: `[{"op": "add", "item": {"key": "<the truth>", "kind": "purpose", "value": "kept true", "description": "<how each goal serves it>"}}]`. It takes every goal under it. If you have to stretch to include one of them, there is no purpose yet. A dismissed one is not proposed again until the goals themselves have changed.
+
 ## 7. Fold duplicates
 
 Before you verify, read the state again and compare every proposal with every goal and every other proposal by what it means. Two that would be done by the same work are one, even when one names a person or a date the other leaves out. The same holds for two parts under one goal, and for a step that sits under two goals: keep it where it does the most to prove. For each pair keep the one with more parts (the older, when even): write each part the other has and the kept one lacks again under it, add its sources to `--context` and anything new to `--description`, and rename the kept one (`--key`) if a better name covers both. Then delete the other, its parts first (`hwai state:delete "<key>" --state-id <id>`). Folding two accepted goals or projects is always proposed, as one `state:propose`. A duplicate you notice is folded or proposed in this run, never only reported.
@@ -169,6 +179,26 @@ Before you verify, read the state again and compare every proposal with every go
 ## Ready work: propose a task
 
 A step the evidence just unblocked, with nothing left to decide (it is open, waits on no one, nobody holds it, and says what done looks like), is ready to work on. Propose it as a task: `hwai state:propose --task "<key>" --prompt "<what to do, in a line>" --why "<what made it ready>" --state-id <id>` (the person presses START). Under `full` trust, start it instead: task it to a subagent as the 3rdi skill says. Never propose a task for a step that still needs the person, and never for the person's own act (a payment, a signature).
+
+## Offers: what would help a goal, beside the state
+
+Sometimes a goal needs something that is not a step in it. Propose it as an offer, on its own; accepting it writes nothing, and whoever accepts does it:
+
+```sh
+hwai state:propose --offer <what> --name "<it, in a line>" --for "<the goal's key>" \
+  --text "<what is needed to do it>" --why "<what it would let them do>" --state-id <id>
+```
+
+- `create_face`: a face judges and writes from real texts by one person or on one subject: specialized intelligence for a goal. Offer one only when the texts exist and can be named (their own forty recipes, a published style guide), and say in `--text` where they are. Never one made from another private person's messages.
+- `update_face`: enough new writing of the person's own has come in to make their face sharper. Say how much.
+- `connect_feed`: the evidence keeps pointing to a place no feed reads ("see the calendar invite").
+- `create_team`: two or more people clearly work on the same goal.
+
+One new offer a run at most, and never while one of the same kind is still open. Read `hwai state:proposals` first: a dismissed offer is made again only when new evidence changes it.
+
+## Retire what no longer holds
+
+Read every open proposal (`hwai state:proposals --state-id <id> --json`). Dismiss one (`--dismiss <proposal id>`) when the evidence or the state has overtaken it: it no longer `applies`, its day has passed, or a newer one says it better. Never dismiss one because the person has not answered, or because you would have chosen otherwise.
 
 ## 8. Verify
 
