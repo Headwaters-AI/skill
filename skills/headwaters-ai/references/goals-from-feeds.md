@@ -60,7 +60,7 @@ Sign everything you write or propose from a piece with its feed, `--author feed:
 
 Do this first: it is what a sync is for. Compare every new piece with every open premise already in the state (unresolved, or waiting with `await`), under goals and proposals alike, by what it means, not its words. The person's own sent messages are the strongest evidence: "I wired the deposit today" settles "the deposit is paid", and a reply saying the application was accepted settles "the application is accepted".
 
-- **Now true** (written or proposed, by its `trust`): `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`.
+- **Now true** (written or proposed, by its `trust`): `hwai state:edit "<key>" --status verified --await none --value "<what happened, with its date>" --context <log id> --state-id <id>`, with `--said "<the person's exact words>"` when the piece quotes them, else `--note "<what the message shows>"`. Write the value as `<what it is now, with its date>: <why>`, for example "accepted on 21 May: the school took the deposit and sent the final documents". The part after the colon is one short sentence that makes sense after the word "because": that is how the person is told why the step is done.
 - **Will not happen** (cancelled, refused, replaced): the same, with `--status refuted`.
 - **Moved on but not done** (the supplier says it will answer by Friday): edit the value and leave it open.
 - A premise that waited on the one you closed ("once the fee is paid") gets its value updated to say it can go ahead.
