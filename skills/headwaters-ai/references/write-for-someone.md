@@ -37,16 +37,18 @@ hwai feed:send <feed> --thread <id> --body-file reply.txt --json
 hwai feed:send mail --to sam@example.com --subject "Friday" --body "..." --json
 ```
 
+Apple Mail holds several addresses. A reply goes from the one of theirs the conversation used. For a new message, choose with `--from <one of their addresses>` when it matters which one it comes from (a shared inbox, a work address). The reply's `from` says which it is.
+
 In drafts mode the reply holds `draft`, a pointer (`gmail-draft:<id>`, `outlook-draft:<id>`, or `outbox://<machine>/<id>` for a draft kept on this machine). The text itself never goes to Headwaters: never copy it into a state. `hwai feed:outbox` lists the drafts kept on this machine.
 
 Through a connector, make the draft with its own tool (Gmail's `create_draft`, with `replyToMessageId` for a reply). Its pointer is `connector:<server>-draft:<the draft's id>`.
 
 ## 4. Put the pointer on the premise
 
-The premise waits on the person, with the pointer as its value:
+The premise is the step of a goal this message serves: add it under that goal (`--and "<goal>"`) when it is not there yet. It waits on the person, with the pointer as its value:
 
 ```sh
 hwai state:edit "<key>" --state-id <fs_...> --author <your name> --value '{"draft":"<pointer>"}' --await authority --note "Drafted a reply to <who> on <feed>."
 ```
 
-The person sends it (in 3rdI, SEND on that premise), and the premise is verified. In full mode, once it is sent, give the premise back for their review with what you sent, to whom and when as its value.
+The person sends it (in 3rdI, SEND, on Home or on that premise), and the premise is verified. In full mode, once it is sent, give the premise back for their review with what you sent, to whom and when as its value.
