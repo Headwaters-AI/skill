@@ -192,7 +192,14 @@ hwai state:propose --offer <what> --name "<it, in a line>" --for "<the goal's ke
 - `create_face`: a face judges and writes from real texts by one person or on one subject: specialized intelligence for a goal. Offer one only when the texts exist and can be named (their own forty recipes, a published style guide), and say in `--text` where they are. Never one made from another private person's messages.
 - `update_face`: enough new writing of the person's own has come in to make their face sharper. Say how much.
 - `connect_feed`: the evidence keeps pointing to a place no feed reads ("see the calendar invite").
-- `create_team`: two or more people clearly work on the same goal.
+- `create_team`: the goal belongs to a group the person is part of (their company, a club, a project run with others), or two or more people clearly work on it, and none of their teams (`hwai group:list`) is that group. Propose the goal as usual, then the team, `--for` that goal: the person answers the team first, and the goal can then go to it. `--name` is the group's own name. `--text` is one or two sentences on what the group does, then, when the feeds show who works in it with them, a last line of up to eight addresses to suggest:
+
+  ```
+  Runs the Saturday stall: baking, selling and the books.
+  Invite: ben@example.com, cy@example.com
+  ```
+
+  Suggest only people who do the group's work with them. Never a customer, a supplier, a newsletter, or someone they only know privately. Nobody is invited until the person chooses them. A company they only buy from, or do one job for, is not their group.
 
 One new offer a run at most, and never while one of the same kind is still open. Read `hwai state:proposals` first: a dismissed offer is made again only when new evidence changes it.
 
