@@ -20,7 +20,7 @@ hwai key:create          # a key for programs
 
 For a new user, `QUICKSTART.md` walks through signing up, the plans and payment step by step.
 
-The user runs `account:register` and `account:login` themselves: each asks for the password without showing it. Never put a password on a command line. `account:login --device` asks for no password, so you can run it and show the user the link and code it prints; see `QUICKSTART.md`.
+The user runs `account:register` and `account:login` themselves: each asks for the password without showing it. Never put a password on a command line. `account:login --device` asks for no password, so you can run it (add `--no-browser`) and show the user the link and code it prints. It waits up to 10 minutes. This sign-in spends only the plan's allowance, never credits, and cannot reach billing, API keys or closing the account.
 
 Or set `HEADWATERS_API_KEY` in the environment that runs the agent. `hwai` keeps its settings and saved key in `~/.headwaters/config.json`. `HEADWATERS_BASE_URL` points the CLI at another API host; it defaults to the live API, `https://api.headwaters.ai`.
 
