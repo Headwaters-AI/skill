@@ -3,7 +3,7 @@
 ```bash
 npm install -g @headwaters-ai/cli@latest   # install or update hwai
 hwai account:register --email … --username … [--plan connect|pro]   # the user runs it; see references/QUICKSTART.md first
-hwai account:login                                 # a sign-in page in the user's browser, served by hwai on this computer (0.3.46+): you may run it
+hwai account:login                                 # a sign-in page in the user's browser, served by hwai on this computer (0.3.46+), going on into Headwaters Local (0.3.48+): you may run it
 hwai account:login <username or email>             # or the user runs it: it asks for the password, hidden
 hwai account:login --device                        # or the user approves a code on the website: allowance only, no billing or keys
 hwai account:logout                                # ends the sign-in, on the server too for --device
