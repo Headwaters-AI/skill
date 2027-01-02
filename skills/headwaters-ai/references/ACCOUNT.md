@@ -3,7 +3,8 @@
 ```bash
 npm install -g @headwaters-ai/cli@latest   # install or update hwai
 hwai account:register --email … --username … [--plan connect|pro]   # the user runs it; see references/QUICKSTART.md first
-hwai account:login <username or email>             # the user runs it: it asks for the password, hidden
+hwai account:login                                 # a sign-in page in the user's browser, served by hwai on this computer (0.3.46+): you may run it
+hwai account:login <username or email>             # or the user runs it: it asks for the password, hidden
 hwai account:login --device                        # or the user approves a code on the website: allowance only, no billing or keys
 hwai account:logout                                # ends the sign-in, on the server too for --device
 hwai account:whoami
@@ -20,7 +21,7 @@ hwai key:revoke <id>
 hwai config:set api_key <key>                      # save a key for hwai on this machine
 ```
 
-Never put a password on a command line, and never ask the user for one: they run `account:login` or `account:register` themselves, approve a code from `account:login --device`, or give you an API key (`hwai config:set api_key <key>`, or `HEADWATERS_API_KEY`).
+Never put a password on a command line, and never ask the user for one: you run `account:login` with no account, which opens a sign-in page in their browser where they log in or create an account (the password never passes through you); or they run `account:login <name>` or `account:register` themselves, approve a code from `account:login --device`, or give you an API key (`hwai config:set api_key <key>`, or `HEADWATERS_API_KEY`).
 
 A `--device` sign-in is a connected app: it spends only the plan's allowance, never credits, and waits for the reset when that runs out (`429`). Billing, API keys and closing the account refuse it; for those the user signs in with the password.
 
