@@ -17,6 +17,9 @@ hwai account:login                                                   # or a sign
 hwai account:login yourname                                          # or type the password here
 hwai account:login --device                                          # or approve a code on the website (Connect and Pro)
 hwai key:create          # a key for programs
+
+hwai local               # Headwaters Local: the Headwaters app on this computer, signed in through hwai (0.3.47+)
+hwai local --kill        # close it
 ```
 
 For a new user, `QUICKSTART.md` walks through signing up, the plans and payment step by step.
