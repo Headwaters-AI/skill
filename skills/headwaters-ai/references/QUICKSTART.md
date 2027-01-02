@@ -67,21 +67,17 @@ Never ask for the user's password, and never put one on a command line: it would
 
 > Type `/exit`, then run `claude --continue`. When we are back, type `/3rdI` and choose **LOGIN**.
 
-Say **SIGN UP** instead of LOGIN if they have no account. LOGIN opens Headwaters Local, the Headwaters app on their computer, in their browser on its log-in page, and goes on into it once they are in (3rdI 0.30.5 with hwai 0.3.47 or later).
+Say **SIGN UP** instead of LOGIN if they have no account. LOGIN signs them in on a page in their browser and goes on into Headwaters Local, the Headwaters app on their computer (hwai 0.3.48 or later opens Local for it).
 
-**With the tools, and an account:** they run this in their own terminal. It asks for the password without showing it:
-
-```bash
-hwai account:login USERNAME_OR_EMAIL
-```
-
-If they would rather use an API key, they run `hwai config:set api_key <key>` there.
-
-**With the tools, and no account:** ask for their email and the username they want, then give them the command to run in their own terminal. It asks for a password without showing it:
+**With the tools,** run this yourself. It opens a page in their browser, served by `hwai` on their own computer, where they log in, or create an account if they have none. The password goes from that page to `hwai` and never through you, and once they are in it opens Headwaters Local, the Headwaters app on their computer:
 
 ```bash
-hwai account:register --email USER_EMAIL --username USERNAME
+hwai account:login
 ```
+
+If they would rather type it in their own terminal: `hwai account:login USERNAME_OR_EMAIL` to log in, or `hwai account:register --email USER_EMAIL --username USERNAME` to sign up; both ask for the password without showing it. If they would rather use an API key, they run `hwai config:set api_key <key>` there.
+
+When they create an account:
 
 - The username is 3 to 32 characters: a lowercase letter, then lowercase letters, numbers or underscores. It is the owner name in every model string, `@username~face`, and it can never be changed, so help them pick one they will keep.
 - The password is 8 to 64 characters, with an uppercase letter, a lowercase letter, a digit and a special character (such as `!`, `@`, `#` or `-`).
