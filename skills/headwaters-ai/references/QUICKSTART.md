@@ -13,6 +13,8 @@ Say this before you install anything. Offer 3rdI only if you are Claude Code, th
 > **1. 3rdI (recommended).** The ultimate way to use Headwaters: an app beside our chat that aligns me to your own reason, taste, and judgment. It works with you to map your goals and uses me, your agent, to reach them.
 >
 > **2. Just the tools.** The `hwai` command line and the skill that teaches me to use it.
+>
+> Either way you also get Headwaters Local, the Headwaters app in your browser, running on your own computer.
 
 In any other agent, say the first paragraph, add that 3rdI, the Headwaters app, runs in Claude Code, and go on with the tools.
 
@@ -83,7 +85,11 @@ When they create an account:
 - The password is 8 to 64 characters, with an uppercase letter, a lowercase letter, a digit and a special character (such as `!`, `@`, `#` or `-`).
 - The account works at once, and causal states need no payment. Maestro and compiling do: the checkout link it prints adds the first credit, and a plan (`--plan connect` or `--plan pro`) adds monthly allowances. Check `GET /v1/rates` before you quote a price, and leave the choice to them.
 
-Check that it worked with `hwai account:whoami`. In Claude Code, now ask them to type `/exit` and run `claude --continue`, so the skill loads and you pick up where you left off.
+Check that it worked with `hwai account:whoami`, then tell them, in one message:
+
+> You are in. The page that opened is Headwaters Local, the Headwaters app on your own computer: your faces, your goals and your account, in your browser. Open it any time with `hwai local`, or ask me to; `hwai local --kill` closes it.
+
+In Claude Code, now ask them to type `/exit` and run `claude --continue`, so the skill loads and you pick up where you left off.
 
 Then ask what they want to do first. The rest of this page is what you can offer.
 
