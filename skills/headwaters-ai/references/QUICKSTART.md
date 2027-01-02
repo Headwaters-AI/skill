@@ -67,7 +67,7 @@ Never ask for the user's password, and never put one on a command line: it would
 
 > Type `/exit`, then run `claude --continue`. When we are back, type `/3rdI` and choose **LOGIN**.
 
-Say **SIGN UP** instead of LOGIN if they have no account.
+Say **SIGN UP** instead of LOGIN if they have no account. LOGIN opens Headwaters Local, the Headwaters app on their computer, in their browser on its log-in page, and goes on into it once they are in (3rdI 0.30.5 with hwai 0.3.47 or later).
 
 **With the tools, and an account:** they run this in their own terminal. It asks for the password without showing it:
 
