@@ -13,14 +13,15 @@ The state commands and the hooks need `hwai` 0.0.8 or later, and the flags the s
 
 ```
 hwai account:register --email you@example.com --username yourname   # a new account
-hwai account:login yourname                                          # or sign in to an existing one
+hwai account:login                                                   # or a sign-in page in your browser (log in or create an account)
+hwai account:login yourname                                          # or type the password here
 hwai account:login --device                                          # or approve a code on the website (Connect and Pro)
 hwai key:create          # a key for programs
 ```
 
 For a new user, `QUICKSTART.md` walks through signing up, the plans and payment step by step.
 
-The user runs `account:register` and `account:login` themselves: each asks for the password without showing it. Never put a password on a command line. `account:login --device` asks for no password, so you can run it (add `--no-browser`) and show the user the link and code it prints. It waits up to 10 minutes. This sign-in spends only the plan's allowance, never credits, and cannot reach billing, API keys or closing the account.
+`account:login` with no account (hwai 0.3.46 or later) opens a sign-in page in the user's browser, served by hwai on this computer, where they log in or create an account: you can run it, and it waits up to 10 minutes. The password goes from their browser to hwai, never through you. `account:register` and `account:login <name>` the user runs themselves: each asks for the password without showing it. Never put a password on a command line. `account:login --device` asks for no password, so you can run it (add `--no-browser`) and show the user the link and code it prints. It waits up to 10 minutes. This sign-in spends only the plan's allowance, never credits, and cannot reach billing, API keys or closing the account.
 
 Or set `HEADWATERS_API_KEY` in the environment that runs the agent. `hwai` keeps its settings and saved key in `~/.headwaters/config.json`. `HEADWATERS_BASE_URL` points the CLI at another API host; it defaults to the live API, `https://api.headwaters.ai`.
 
